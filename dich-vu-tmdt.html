@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đồng Hành &amp; Hỗ Trợ Đối Tác Phát Triển Kênh TMĐT Chính Ngạch - B.P.V</title>
+    <!-- Favicon & Chia sẻ mạng xã hội (Open Graph) -->
+    <link rel="icon" type="image/png" href="images/logo-bpv.png">
+    <link rel="apple-touch-icon" href="images/logo-bpv.png">
+    <meta name="description" content="Công ty TNHH B.P.V - Nhà nhập khẩu và phân phối chính ngạch các thương hiệu chăm sóc cá nhân Beauty Formulas (Anh Quốc), Bioxcin (Thổ Nhĩ Kỳ) và Body&Mind tại Việt Nam.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Công ty TNHH B.P.V">
+    <meta property="og:title" content="CÔNG TY TNHH B.P.V - Phân Phối Chính Ngạch Beauty Formulas, Bioxcin & Body&Mind">
+    <meta property="og:description" content="Hệ thống phân phối sản phẩm chăm sóc tóc và cơ thể nhập khẩu chính ngạch. Giá niêm yết đã bao gồm VAT, giao hàng COD toàn quốc.">
+    <meta property="og:url" content="https://bpvco.vn/">
+    <meta property="og:image" content="https://bpvco.vn/images/logo-bpv.png">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons@latest/iconfont/tabler-icons.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.3/dist/sweetalert2.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.3/dist/sweetalert2.all.min.js"></script>
+    <style>
+        html { scroll-behavior: smooth; }
+        :root {
+            --primary-green: #00ff88;
+            --primary-dark: #008542;
+            --bg-dark: #050505;
+            --text-light: #e0e0e0;
+            --font-main: 'Open Sans', sans-serif;
+        }
+
+        body { font-family: var(--font-main); background-color: var(--bg-dark); color: var(--text-light); margin: 0; overflow-x: hidden; }
+        h1, h2, h3, h4, h5, h6 { font-weight: 700; color: #ffffff; }
+
+        /* LIQUID BACKGROUND (GIỮ NGUYÊN MÀU NỀN CŨ) */
+        .liquid-bg { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -999; background-color: #030303; overflow: hidden; }
+        .blob { position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.5; animation: floatBlob 15s infinite alternate cubic-bezier(0.4, 0, 0.2, 1); }
+        .blob-1 { background: #008542; width: 45vw; height: 45vw; top: -10%; left: -10%; }
+        .blob-2 { background: #004F98; width: 40vw; height: 40vw; bottom: -10%; right: -5%; animation-delay: -5s; }
+        .blob-3 { background: #8B1A2B; width: 35vw; height: 35vw; top: 30%; left: 30%; animation-delay: -10s; }
+        @keyframes floatBlob { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(10vw, 15vh) scale(1.2); } }
+
+        /* GLASSMORPHISM */
+        .glass-panel {
+            background: rgba(20, 20, 25, 0.4) !important; backdrop-filter: blur(24px) saturate(120%);
+            -webkit-backdrop-filter: blur(24px) saturate(120%);
+            border: 1px solid rgba(255, 255, 255, 0.1) !important; border-top: 1px solid rgba(255, 255, 255, 0.2) !important;
+            border-left: 1px solid rgba(255, 255, 255, 0.15) !important; box-shadow: 0 30px 60px rgba(0,0,0,0.6) !important;
+            border-radius: 24px; color: #fff; transition: all 0.4s ease;
+        }
+        .glass-panel:hover { border: 1px solid rgba(0, 255, 136, 0.3) !important; box-shadow: 0 30px 60px rgba(0, 255, 136, 0.1) !important; transform: translateY(-5px); }
+
+        .text-green { color: #00ff88 !important; text-shadow: 0 0 10px rgba(0, 255, 136, 0.4); }
+        .btn-green-full { background: linear-gradient(135deg, var(--primary-dark), #00ff88); color: #050505; border: none; font-weight: 700; border-radius: 30px; padding: 12px 25px; box-shadow: 0 0 15px rgba(0, 255, 136, 0.3); transition: 0.3s; }
+        .btn-green-full:hover { background: #00ff88; color: #000; box-shadow: 0 0 25px rgba(0, 255, 136, 0.6); }
+
+        /* HEADER */
+        header {
+            position: fixed; top: 25px; left: 50%; transform: translateX(-50%); width: 90%; max-width: 900px; z-index: 999;
+            padding: 10px 25px; border-radius: 50px; background: rgba(15, 15, 20, 0.5) !important; backdrop-filter: blur(16px);
+            border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        header a { color: #aaa !important; font-weight: 600; transition: 0.3s; text-decoration: none; display: inline-flex; align-items: center; }
+        header a:hover { color: #fff !important; }
+
+        /* FORM CHẾ ĐỘ TỐI */
+        .glass-panel .form-label { color: #ffffff !important; font-weight: 700 !important; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+        .glass-panel p { color: #e2e8f0 !important; }
+        .form-control, .form-select {
+            background: rgba(255, 255, 255, 0.08) !important;
+            border: 1px solid rgba(255, 255, 255, 0.2) !important;
+            color: #ffffff !important;
+            padding: 15px;
+            border-radius: 12px;
+        }
+        .form-control:focus, .form-select:focus { border-color: var(--primary-green) !important; box-shadow: 0 0 15px rgba(0,255,136,0.2); }
+        .form-select option { background-color: #14281e; color: #ffffff; }
+        .form-control::placeholder { color: rgba(255, 255, 255, 0.6) !important; opacity: 1 !important; }
+
+        .form-check-input {
+            background-color: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            cursor: pointer;
+        }
+        .form-check-input:checked { background-color: var(--primary-dark); border-color: var(--primary-green); }
+        .form-check-label { color: #e2e8f0 !important; cursor: pointer; line-height: 1.5; }
+
+        .service-icon { font-size: 2.8rem; color: #00ff88; margin-bottom: 20px; background: rgba(0, 255, 136, 0.1); width: 80px; height: 80px; line-height: 80px; text-align: center; border-radius: 50%; border: 1px solid rgba(0, 255, 136, 0.3); filter: drop-shadow(0 0 10px rgba(0,255,136,0.3)); }
+        .process-number { font-size: 3rem; font-weight: 800; color: #00ff88; opacity: 0.85; margin-bottom: 10px; }
+
+        /* FOOTER CHUẨN SÁNG & TỐI */
+        footer {
+            background: rgba(15, 17, 23, 0.95);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 55px 0 25px;
+            margin-top: 80px;
+        }
+        footer .footer-logo { filter: brightness(0) invert(1); transition: 0.3s; }
+        footer h5, footer p, footer li, footer span, footer strong, footer a, .footer-copy {
+            color: #f1f5f9 !important;
+            opacity: 1 !important;
+        }
+        footer a:hover { color: var(--primary-green) !important; }
+
+        .policy-links li { margin-bottom: 9px; }
+        .policy-links a { text-decoration: none; font-size: 0.9rem; transition: all 0.3s ease; display: inline-block; }
+        .policy-links a:hover { transform: translateX(5px); }
+
+        /* POLICY MODAL */
+        .policy-modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(10px);
+            z-index: 9999; display: flex; align-items: center; justify-content: center;
+            opacity: 0; visibility: hidden; transition: all 0.3s ease;
+        }
+        .policy-modal-overlay.active { opacity: 1; visibility: visible; }
+        .policy-modal-box {
+            width: 92%; max-width: 720px; max-height: 82vh;
+            display: flex; flex-direction: column; padding: 32px 35px;
+            background: rgba(22, 24, 30, 0.96) !important; border: 1px solid rgba(0, 255, 136, 0.3) !important;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8); border-radius: 24px;
+            transform: translateY(20px) scale(0.95); transition: all 0.3s ease; color: #fff;
+        }
+        .policy-modal-overlay.active .policy-modal-box { transform: translateY(0) scale(1); }
+        .policy-modal-body { overflow-y: auto; padding-right: 12px; line-height: 1.75; font-size: 0.95rem; color: #f1f5f9; text-align: justify; }
+        .policy-modal-body h6 { color: var(--primary-green); font-weight: 700; margin-top: 18px; margin-bottom: 8px; }
+        #closePolicyModal {
+            width: 36px; height: 36px; border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1) !important; color: #ffffff !important;
+            display: flex; align-items: center; justify-content: center; transition: 0.2s;
+        }
+        #closePolicyModal:hover { background: var(--primary-green) !important; color: #000 !important; }
+
+        /* GIAO DIỆN SÁNG (LIGHT MODE) */
+        body.light-mode { background-color: #f4f7f9; color: #333; }
+        body.light-mode .liquid-bg { background-color: #eef2f5; }
+        body.light-mode .glass-panel, body.light-mode header {
+            background: rgba(255, 255, 255, 0.82) !important; border: 1px solid rgba(255, 255, 255, 0.92) !important; box-shadow: 0 10px 30px rgba(0,0,0,0.08) !important;
+        }
+        body.light-mode h1, body.light-mode h2, body.light-mode h3, body.light-mode h4, body.light-mode h5, body.light-mode h6 { color: #1a1a1a !important; text-shadow: none !important; }
+        body.light-mode p, body.light-mode li, body.light-mode .small, body.light-mode .lead { color: #4a4a4a !important; }
+        body.light-mode .text-green, body.light-mode .process-number { color: var(--primary-dark) !important; text-shadow: none !important; filter: none !important; }
+        body.light-mode .service-icon { color: var(--primary-dark) !important; filter: none !important; background: rgba(0, 133, 66, 0.1) !important; border-color: rgba(0, 133, 66, 0.3) !important; }
+        body.light-mode .text-white { color: #1a1a1a !important; }
+        body.light-mode .btn-green-full { background: var(--primary-dark) !important; color: #fff !important; box-shadow: 0 10px 20px rgba(0, 133, 66, 0.2) !important; }
+
+        body.light-mode .glass-panel .form-label { color: #1e293b !important; text-shadow: none !important; }
+        body.light-mode .glass-panel p, body.light-mode .form-check-label { color: #334155 !important; }
+        body.light-mode .form-control, body.light-mode .form-select { background: rgba(255, 255, 255, 0.95) !important; border: 1px solid rgba(0, 0, 0, 0.2) !important; color: #111 !important; }
+        body.light-mode .form-select option { background-color: #ffffff; color: #111111; }
+        body.light-mode .form-control::placeholder { color: #888 !important; }
+        body.light-mode .form-check-input { background-color: #ffffff; border-color: rgba(0, 0, 0, 0.3); }
+        body.light-mode .form-check-input:checked { background-color: var(--primary-dark); border-color: var(--primary-dark); }
+
+        body.light-mode header a { color: #555 !important; }
+        body.light-mode header a:hover { color: var(--primary-dark) !important; }
+        body.light-mode #themeToggle { color: #333 !important; border-color: rgba(0,0,0,0.2) !important; background: rgba(0,0,0,0.05) !important; }
+
+        body.light-mode footer { background: #ffffff !important; border-top: 1px solid rgba(0, 0, 0, 0.1) !important; }
+        body.light-mode footer .footer-logo { filter: brightness(0) saturate(100%) !important; }
+        body.light-mode footer h5, body.light-mode footer p, body.light-mode footer li, body.light-mode footer span, body.light-mode footer strong, body.light-mode footer a, body.light-mode .footer-copy {
+            color: #334155 !important;
+        }
+        body.light-mode footer a:hover { color: var(--primary-dark) !important; font-weight: 600; }
+
+        body.light-mode .policy-modal-box { background: #ffffff !important; color: #2c3e50 !important; border-color: rgba(0, 133, 66, 0.25) !important; }
+        body.light-mode .policy-modal-body { color: #2c3e50 !important; }
+        body.light-mode .policy-modal-body h6 { color: var(--primary-dark) !important; }
+        body.light-mode #closePolicyModal { background: #f1f5f9 !important; color: #333333 !important; }
+        body.light-mode #closePolicyModal:hover { background: var(--primary-dark) !important; color: #ffffff !important; }
+    </style>
+</head>
+<body>
+    <div class="liquid-bg"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div></div>
+
+    <header class="d-flex align-items-center justify-content-between">
+        <a href="index.html" class="text-decoration-none">
+            <i class="ti ti-arrow-left me-2"></i> Quay lại trang chủ
+        </a>
+        <button id="themeToggle" type="button" class="btn d-flex align-items-center justify-content-center" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #fff; border-radius: 50%; width: 42px; height: 42px;" title="Đổi giao diện Sáng / Tối">
+            <i class="ti ti-sun fs-5"></i>
+        </button>
+    </header>
+
+    <div class="container py-5" style="margin-top: 80px;">
+        <div class="text-center mb-5">
+            <h1 class="fw-bold text-green display-5">ĐỒNG HÀNH PHÁT TRIỂN KÊNH TMĐT CHÍNH NGẠCH</h1>
+            <p class="lead mt-3" style="color: #bbb;">Hỗ trợ Đại lý &amp; Đối tác phân phối của Công ty TNHH B.P.V xây dựng, chuẩn hóa pháp lý và tối ưu gian hàng trên Shopee, Lazada &amp; TikTok Shop</p>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <div class="col-lg-4">
+                <div class="glass-panel p-4 p-xl-5 text-center h-100">
+                    <div class="d-flex justify-content-center"><div class="service-icon"><i class="ti ti-certificate"></i></div></div>
+                    <h4 class="fw-bold text-white mt-2">Chuẩn Hóa Pháp Lý Gian Hàng</h4>
+                    <p class="mt-3 mb-0">Hỗ trợ đối tác phân phối của B.P.V hoàn thiện hồ sơ chứng từ nguồn gốc chính ngạch, Phiếu công bố sản phẩm mỹ phẩm và hóa đơn GTGT để đăng ký mở gian hàng thương hiệu trên các sàn TMĐT theo đúng quy định pháp luật.</p>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="glass-panel p-4 p-xl-5 text-center h-100">
+                    <div class="d-flex justify-content-center"><div class="service-icon"><i class="ti ti-photo-check"></i></div></div>
+                    <h4 class="fw-bold text-white mt-2">Tư Liệu &amp; Nội Dung Chuẩn Quy Định</h4>
+                    <p class="mt-3 mb-0">Cung cấp bộ hình ảnh nhận diện thương hiệu (Beauty Formulas, Bioxcin, Body&amp;Mind), thông tin nhãn phụ tiếng Việt và hướng dẫn nội dung giới thiệu sản phẩm, livestream/affiliate tuân thủ quy định quảng cáo mỹ phẩm hiện hành.</p>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="glass-panel p-4 p-xl-5 text-center h-100">
+                    <div class="d-flex justify-content-center"><div class="service-icon"><i class="ti ti-building-warehouse"></i></div></div>
+                    <h4 class="fw-bold text-white mt-2">Hoạch Định Danh Mục &amp; Nguồn Cung</h4>
+                    <p class="mt-3 mb-0">Đồng hành tư vấn cơ cấu mã hàng chủ lực theo từng tệp khách hàng trên sàn, phối hợp kế hoạch dự trữ tồn kho và chương trình xúc tiến thương mại ổn định cho đại lý trong các kỳ chiến dịch mua sắm.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-panel p-lg-5 p-4 mb-5">
+            <h3 class="text-center fw-bold text-green mb-5">QUY TRÌNH ĐỒNG HÀNH CÙNG ĐỐI TÁC PHÂN PHỐI</h3>
+            <div class="row text-center">
+                <div class="col-md-3 mb-4 mb-md-0 border-end border-secondary border-opacity-25">
+                    <div class="process-number">01</div>
+                    <h5 class="fw-bold text-white">Tiếp Nhận Nhu Cầu</h5>
+                    <p class="small mb-0">Tìm hiểu định hướng kênh bán và nhóm sản phẩm đối tác quan tâm.</p>
+                </div>
+                <div class="col-md-3 mb-4 mb-md-0 border-end border-secondary border-opacity-25">
+                    <div class="process-number">02</div>
+                    <h5 class="fw-bold text-white">Chuẩn Hóa Hồ Sơ</h5>
+                    <p class="small mb-0">Ký hợp đồng phân phối, bàn giao chứng từ công bố &amp; bộ ảnh chuẩn hãng.</p>
+                </div>
+                <div class="col-md-3 mb-4 mb-md-0 border-end border-secondary border-opacity-25">
+                    <div class="process-number">03</div>
+                    <h5 class="fw-bold text-white">Triển Khai Kênh Bán</h5>
+                    <p class="small mb-0">Hỗ trợ chuẩn hóa hiển thị sản phẩm và thông tin nhãn hàng trên sàn.</p>
+                </div>
+                <div class="col-md-3">
+                    <div class="process-number">04</div>
+                    <h5 class="fw-bold text-white">Phối Hợp Nguồn Hàng</h5>
+                    <p class="small mb-0">Đảm bảo tiến độ cung ứng hàng hóa và chính sách chiết khấu bền vững.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="glass-panel p-lg-5 p-4">
+                    <h3 class="text-center fw-bold text-green mb-3">ĐĂNG KÝ HỖ TRỢ ĐỐI TÁC KÊNH TMĐT</h3>
+                    <p class="text-center mb-4">Chương trình hỗ trợ chuyên môn dành cho Đại lý / Đối tác kinh doanh các sản phẩm chính ngạch do <strong>Công ty TNHH B.P.V</strong> phân phối (không thu phí dịch vụ trực tuyến trên website). Vui lòng để lại thông tin để bộ phận phụ trách TMĐT của B.P.V liên hệ trao đổi trực tiếp.</p>
+
+                    <form id="formTMDT">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label" for="tmdt_hoTen">Họ và Tên / Tên đơn vị *</label>
+                                <input type="text" id="tmdt_hoTen" class="form-control" placeholder="Tên người liên hệ hoặc tên cửa hàng" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label" for="tmdt_soDienThoai">Số điện thoại liên hệ (Zalo) *</label>
+                                <input type="tel" id="tmdt_soDienThoai" class="form-control" placeholder="Nhập số điện thoại 10 số" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="tmdt_linkShop">Đường dẫn Gian Hàng hiện tại (Tùy chọn)</label>
+                            <input type="text" id="tmdt_linkShop" class="form-control" placeholder="Link gian hàng Shopee, Lazada hoặc TikTok Shop (nếu đã có)">
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label" for="tmdt_vanDe">Nội dung Quý đối tác cần B.P.V hỗ trợ *</label>
+                            <select id="tmdt_vanDe" class="form-select" required>
+                                <option value="" selected>-- Chọn nội dung cần hỗ trợ --</option>
+                                <option value="Đăng ký phân phối & mở mới gian hàng TMĐT chính hãng">Đăng ký nhập sỉ &amp; hỗ trợ hồ sơ mở gian hàng TMĐT</option>
+                                <option value="Hỗ trợ chuẩn hóa hình ảnh, nội dung & chứng từ sản phẩm B.P.V">Hỗ trợ tư liệu hình ảnh, nội dung &amp; chứng từ công bố sản phẩm B.P.V</option>
+                                <option value="Phối hợp nguồn hàng cho hoạt động Livestream / Affiliate">Phối hợp nguồn hàng chính ngạch cho kênh Livestream / Affiliate</option>
+                                <option value="Tư vấn cơ cấu danh mục sản phẩm & kế hoạch tồn kho mùa Sale">Tư vấn cơ cấu danh mục sản phẩm &amp; kế hoạch nguồn cung mùa Sale</option>
+                            </select>
+                        </div>
+                        <div class="form-check mb-4">
+                            <input class="form-check-input" type="checkbox" id="tmdt_dongY" required>
+                            <label class="form-check-label small" for="tmdt_dongY">
+                                Tôi đồng ý để Công ty TNHH B.P.V tiếp nhận thông tin liên hệ hợp tác theo <a href="#chinh-sach-bao-mat" onclick="openPolicyModal('privacy'); return false;" class="text-green text-decoration-underline">Chính sách bảo mật thông tin</a>.
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-green-full w-100 py-3 fs-5">GỬI ĐĂNG KÝ HỢP TÁC KÊNH TMĐT</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER CHUẨN PHÁP LÝ BỘ CÔNG THƯƠNG & GCN ĐKDN LẦN 10 -->
+    <footer>
+        <div class="container">
+            <div class="row g-4 align-items-start pb-4 border-bottom border-secondary border-opacity-25">
+                <div class="col-lg-5">
+                    <img src="images/logo-bpv.png" alt="BPV Logo" height="42" class="mb-3 footer-logo">
+                    <h5 class="fw-bold mb-2">CÔNG TY TNHH B.P.V</h5>
+                    <p class="small mb-1"><i class="ti ti-id me-2"></i><strong>Mã số doanh nghiệp:</strong> 0303004765 (Nơi cấp: Phòng ĐKKD – Sở Kế hoạch và Đầu tư TP.HCM; Cấp lần đầu: 09/07/2003, thay đổi lần 10: 18/02/2025)</p>
+                    <p class="small mb-1"><i class="ti ti-user-check me-2"></i><strong>Người đại diện theo pháp luật:</strong> Phạm Khánh Châu – Chức danh: Giám đốc</p>
+                    <p class="small mb-1"><i class="ti ti-map-pin me-2"></i><strong>Địa chỉ:</strong> L18-11-13, Tầng 18, Tòa nhà Vincom Center Đồng Khởi, 72 Lê Thánh Tôn, Phường Sài Gòn, TP. Hồ Chí Minh <em>(Theo GCN ĐKDN trước sáp nhập: Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh)</em></p>
+                    <p class="small mb-0"><i class="ti ti-phone me-2"></i><strong>Điện thoại:</strong> +028.3519.3043 | <i class="ti ti-mail ms-2 me-1"></i><strong>Email:</strong> pkd.bpv@bpvco.vn</p>
+                </div>
+                <div class="col-lg-3">
+                    <h5 class="fw-bold mb-3 fs-6">HỆ THỐNG</h5>
+                    <ul class="list-unstyled mb-0" style="font-size: 0.9rem;">
+                        <li class="mb-2"><a href="index.html" class="text-decoration-none">Trang chủ</a></li>
+                        <li class="mb-2"><a href="index.html#products" class="text-decoration-none">Hệ sinh thái sản phẩm</a></li>
+                        <li class="mb-2"><a href="index.html#about-us" class="text-decoration-none">Hồ sơ công ty</a></li>
+                        <li class="mb-2"><a href="chinh-sach-dai-ly.html" class="text-decoration-none">Chính sách đại lý</a></li>
+                        <li class="mb-0"><a href="dich-vu-tmdt.html" class="text-decoration-none text-green">Hỗ trợ đối tác TMĐT</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3 fs-6">CHÍNH SÁCH &amp; QUY ĐỊNH</h5>
+                    <ul class="list-unstyled mb-0 policy-links">
+                        <li><a href="#dieu-kien-giao-dich" onclick="openPolicyModal('terms'); return false;">Điều kiện giao dịch chung</a></li>
+                        <li><a href="#chinh-sach-bao-mat" onclick="openPolicyModal('privacy'); return false;">Chính sách bảo mật thông tin</a></li>
+                        <li><a href="#chinh-sach-thanh-toan" onclick="openPolicyModal('payment'); return false;">Chính sách thanh toán</a></li>
+                        <li><a href="#chinh-sach-van-chuyen" onclick="openPolicyModal('shipping'); return false;">Chính sách vận chuyển &amp; giao nhận</a></li>
+                        <li><a href="#chinh-sach-kiem-hang" onclick="openPolicyModal('inspection'); return false;">Chính sách kiểm hàng</a></li>
+                        <li><a href="#chinh-sach-doi-tra" onclick="openPolicyModal('return'); return false;">Chính sách đổi trả và hoàn tiền</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="row pt-4 align-items-center">
+                <div class="col-md-8 small footer-copy">
+                    © 2026 Công ty TNHH B.P.V. Bảo lưu mọi quyền. Nhập khẩu và phân phối chính ngạch.
+                </div>
+                <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                    <!-- Vị trí gắn biểu tượng Đã Thông Báo Bộ Công Thương sau khi hồ sơ online.gov.vn được duyệt -->
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- POPUP HIỂN THỊ NỘI DUNG 6 CHÍNH SÁCH -->
+    <div class="policy-modal-overlay" id="policyModal">
+        <div class="policy-modal-box glass-panel">
+            <div class="d-flex justify-content-between align-items-center border-bottom border-secondary border-opacity-25 pb-3 mb-3">
+                <h4 class="mb-0 text-green fw-bold" id="policyModalTitle">Tiêu đề chính sách</h4>
+                <button type="button" class="btn border-0 p-0" id="closePolicyModal">
+                    <i class="ti ti-x fs-4"></i>
+                </button>
+            </div>
+            <div class="policy-modal-body" id="policyModalContent"></div>
+        </div>
+    </div>
+
+<script>
+    document.getElementById('formTMDT').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const hoTen = document.getElementById('tmdt_hoTen').value.trim();
+        const soDienThoai = document.getElementById('tmdt_soDienThoai').value.trim();
+        const linkShop = document.getElementById('tmdt_linkShop').value.trim();
+        const vanDe = document.getElementById('tmdt_vanDe').value;
+        const dongY = document.getElementById('tmdt_dongY').checked;
+
+        if (!hoTen || !soDienThoai || !vanDe) {
+            Swal.fire('Thiếu thông tin', 'Vui lòng điền đầy đủ các mục bắt buộc!', 'warning');
+            return;
+        }
+        if (!/^(0|\+84)[0-9]{8,10}$/.test(soDienThoai.replace(/[\s.-]/g, ''))) {
+            Swal.fire('Số điện thoại chưa hợp lệ', 'Vui lòng nhập đúng số điện thoại liên hệ (10 chữ số).', 'warning');
+            return;
+        }
+        if (!dongY) {
+            Swal.fire('Xác nhận bảo mật', 'Vui lòng tích chọn đồng ý với Chính sách bảo mật thông tin.', 'warning');
+            return;
+        }
+
+        Swal.fire({ title: 'Đang gửi yêu cầu...', allowOutsideClick: false, didOpen: () => { Swal.showLoading(); } });
+
+        const data = new URLSearchParams();
+        data.append('loaiForm', 'TuVanTMDT');
+        data.append('hoTen', hoTen);
+        data.append('soDienThoai', soDienThoai);
+        data.append('linkShop', linkShop);
+        data.append('vanDe', vanDe);
+
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbzznL36V5Z6q2izT-MqTRF3kdXw4TIE3TuYEshQk09dljapkR9XAACBBPeHP03QEMrV/exec';
+
+        fetch(scriptURL, { method: 'POST', body: data, mode: 'no-cors' })
+            .then(() => {
+                Swal.fire({ icon: 'success', title: 'Đã tiếp nhận thông tin!', text: 'Bộ phận phụ trách đối tác TMĐT của B.P.V sẽ liên hệ trao đổi trực tiếp cùng Quý đối tác sớm nhất.' });
+                document.getElementById('formTMDT').reset();
+            })
+            .catch(() => {
+                Swal.fire({ icon: 'error', title: 'Có lỗi xảy ra', text: 'Kết nối tạm gián đoạn. Quý đối tác vui lòng gọi Hotline +028.3519.3043 hoặc thử lại sau!' });
+            });
+    });
+
+    // CÔNG TẮC ĐÈN SÁNG / TỐI
+    const themeToggleBtn = document.getElementById('themeToggle');
+    const themeIcon = themeToggleBtn.querySelector('i');
+
+    if (localStorage.getItem('theme') === 'light') {
+        document.body.classList.add('light-mode');
+        themeIcon.classList.replace('ti-sun', 'ti-moon');
+        themeToggleBtn.style.color = "";
+        themeToggleBtn.style.borderColor = "";
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+        document.body.classList.toggle('light-mode');
+        if (document.body.classList.contains('light-mode')) {
+            localStorage.setItem('theme', 'light');
+            themeIcon.classList.replace('ti-sun', 'ti-moon');
+            themeToggleBtn.style.color = "";
+            themeToggleBtn.style.borderColor = "";
+        } else {
+            localStorage.setItem('theme', 'dark');
+            themeIcon.classList.replace('ti-moon', 'ti-sun');
+            themeToggleBtn.style.color = "#fff";
+            themeToggleBtn.style.borderColor = "rgba(255,255,255,0.2)";
+        }
+    });
+
+    // HIỆU ỨNG CHUỘT LIQUID BACKGROUND
+    if (window.innerWidth > 991) {
+        const blobs = document.querySelectorAll('.blob');
+        blobs.forEach(blob => {
+            blob.style.animation = 'none';
+            blob.style.transition = 'transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1)';
+        });
+        document.addEventListener("mousemove", function(e) {
+            const xAxis = (window.innerWidth / 2 - e.clientX) / 10;
+            const yAxis = (window.innerHeight / 2 - e.clientY) / 10;
+            const blob1 = document.querySelector('.blob-1');
+            const blob2 = document.querySelector('.blob-2');
+            const blob3 = document.querySelector('.blob-3');
+            if (blob1) blob1.style.transform = `translate(${xAxis * 2}px, ${yAxis * 2}px) scale(1.1)`;
+            if (blob2) blob2.style.transform = `translate(${xAxis * -3}px, ${yAxis * -3}px) scale(1.15)`;
+            if (blob3) blob3.style.transform = `translate(${xAxis * 4}px, ${yAxis * -2}px) scale(1.05)`;
+        });
+    }
+</script>
+<script src="bpv-policies.js"></script>
+<script src="bpv-stock.js"></script>
+</body>
+</html>

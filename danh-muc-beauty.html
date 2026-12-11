@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Tất Cả Sản Phẩm Beauty Formulas Chính Ngạch - B.P.V</title>
+	<!-- Favicon & Chia sẻ mạng xã hội (Open Graph) -->
+	<link rel="icon" type="image/png" href="images/logo-bpv.png">
+	<link rel="apple-touch-icon" href="images/logo-bpv.png">
+	<meta name="description" content="Công ty TNHH B.P.V - Nhà nhập khẩu và phân phối chính ngạch các thương hiệu chăm sóc cá nhân Beauty Formulas (Anh Quốc), Bioxcin (Thổ Nhĩ Kỳ) và Body&Mind tại Việt Nam.">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Công ty TNHH B.P.V">
+	<meta property="og:title" content="CÔNG TY TNHH B.P.V - Phân Phối Chính Ngạch Beauty Formulas, Bioxcin & Body&Mind">
+	<meta property="og:description" content="Hệ thống phân phối sản phẩm chăm sóc tóc và cơ thể nhập khẩu chính ngạch. Giá niêm yết đã bao gồm VAT, giao hàng COD toàn quốc.">
+	<meta property="og:url" content="https://bpvco.vn/">
+	<meta property="og:image" content="https://bpvco.vn/images/logo-bpv.png">
+
+	<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons@latest/iconfont/tabler-icons.min.css">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.3/dist/sweetalert2.min.css">
+
+	<style>
+		html { scroll-behavior: smooth; }
+		:root {
+			--primary-green: #00ff88;
+			--primary-dark: #008542;
+			--bg-dark: #050505;
+			--text-light: #e0e0e0;
+			--font-main: 'Open Sans', sans-serif;
+		}
+		body { font-family: var(--font-main); background-color: var(--bg-dark); color: var(--text-light); margin: 0; overflow-x: hidden; }
+		h1, h2, h3, h4, h5, h6 { font-weight: 700; color: #ffffff; }
+		.swal2-container { z-index: 20000 !important; }
+
+		/* Nền Liquid (Giữ nguyên màu nền cũ) */
+		.liquid-bg { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -999; background-color: #030303; overflow: hidden; }
+		.blob { position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.5; animation: floatBlob 15s infinite alternate cubic-bezier(0.4, 0, 0.2, 1); }
+		.blob-1 { background: #008542; width: 45vw; height: 45vw; top: -10%; left: -10%; }
+		.blob-2 { background: #004F98; width: 40vw; height: 40vw; bottom: -10%; right: -5%; animation-delay: -5s; }
+		.blob-3 { background: #8B1A2B; width: 35vw; height: 35vw; top: 30%; left: 30%; animation-delay: -10s; }
+		@keyframes floatBlob { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(10vw, 15vh) scale(1.2); } }
+
+		@media (max-width: 991px) {
+			.blob { width: 70vw; height: 70vw; animation: floatBlobMobile 7s infinite alternate ease-in-out !important; }
+			.blob-1 { top: -5%; left: -10%; }
+			.blob-2 { bottom: -5%; right: -10%; animation-delay: -3s; }
+			.blob-3 { top: 40%; left: 10%; animation-delay: -6s; }
+		}
+		@keyframes floatBlobMobile { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(15vw, -10vh) scale(1.1); } 100% { transform: translate(-10vw, 15vh) scale(1.2); } }
+
+		/* Kính mờ */
+		.glass-panel {
+			background: rgba(20, 20, 25, 0.4) !important;
+			backdrop-filter: blur(24px) saturate(120%);
+			-webkit-backdrop-filter: blur(24px) saturate(120%);
+			border: 1px solid rgba(255, 255, 255, 0.1) !important;
+			border-top: 1px solid rgba(255, 255, 255, 0.2) !important;
+			border-left: 1px solid rgba(255, 255, 255, 0.15) !important;
+			box-shadow: 0 30px 60px rgba(0,0,0,0.6) !important;
+			border-radius: 24px; color: #fff; overflow: hidden; transition: all 0.4s ease;
+		}
+		.glass-panel:hover { border: 1px solid rgba(0, 255, 136, 0.3) !important; box-shadow: 0 30px 60px rgba(0, 255, 136, 0.1) !important; transform: translateY(-5px); }
+
+		.text-green { color: var(--primary-green) !important; text-shadow: 0 0 10px rgba(0, 255, 136, 0.4); }
+		.text-blue { color: #4dabf7 !important; }
+		.btn-green-outline { border: 1px solid var(--primary-green); color: var(--primary-green); border-radius: 30px; font-weight: 600; }
+		.btn-green-outline:hover { background: var(--primary-green); color: #000; }
+
+		/* Header */
+		header {
+			position: sticky; top: 0; z-index: 999;
+			background: rgba(15, 15, 20, 0.8) !important;
+			backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,0.1); padding: 15px 0;
+		}
+		header a { color: #fff; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; transition: 0.3s; }
+		header a:hover { color: var(--primary-green); }
+
+		.page-top-logo { filter: brightness(0) invert(1); transition: 0.3s; }
+		body.light-mode .page-top-logo { filter: none !important; }
+
+		/* Card Sản phẩm */
+		.card-product { padding: 18px !important; }
+		.card-product .card-img-top { width: 100%; aspect-ratio: 1/1; object-fit: contain; background: #fff; border-radius: 16px !important; margin-bottom: 15px; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.4)); }
+
+		/* Light Mode */
+		body.light-mode { background-color: #f4f7f9; color: #333; }
+		body.light-mode .liquid-bg { background-color: #eef2f5; }
+		body.light-mode .glass-panel, body.light-mode header { background: rgba(255, 255, 255, 0.85) !important; border: 1px solid rgba(255, 255, 255, 0.9) !important; box-shadow: 0 10px 30px rgba(0,0,0,0.08) !important; }
+		body.light-mode h1, body.light-mode h4, body.light-mode h5 { color: #1a1a1a !important; text-shadow: none !important; }
+		body.light-mode header a { color: #333 !important; }
+		body.light-mode header a:hover { color: var(--primary-dark) !important; }
+		body.light-mode .text-green { color: var(--primary-dark) !important; text-shadow: none !important; }
+		body.light-mode .text-blue { color: #004F98 !important; text-shadow: none !important; }
+		body.light-mode .btn-green-outline { color: var(--primary-dark) !important; border: 2px solid var(--primary-dark) !important; }
+		body.light-mode .btn-green-outline:hover { background-color: var(--primary-dark) !important; color: #fff !important; }
+
+		h1.text-green, h2.text-green, .text-center h1, .text-center h2 {
+			background: linear-gradient(135deg, #00ff88 0%, #00d2ff 100%) !important;
+			-webkit-background-clip: text !important;
+			-webkit-text-fill-color: transparent !important;
+			text-shadow: 0 10px 30px rgba(0, 255, 136, 0.4) !important;
+			letter-spacing: 2px; font-weight: 800;
+		}
+		.text-center p, p.text-muted { color: #e0e0e0 !important; font-size: 1.05rem; line-height: 1.6; text-shadow: 0 2px 5px rgba(0,0,0,0.5); }
+		body.light-mode h1.text-green, body.light-mode .text-center h1 { background: none !important; -webkit-text-fill-color: var(--primary-dark) !important; text-shadow: none !important; }
+		body.light-mode .text-center p, body.light-mode p.text-muted { color: #4a4a4a !important; text-shadow: none !important; }
+
+		/* Product Morph Card */
+		.morph-showcase-wrapper { display: flex; flex-direction: column; align-items: center; margin-bottom: 60px; }
+		.morph-badge {
+			display: inline-block; padding: 6px 18px; border-radius: 30px;
+			background: rgba(0, 255, 136, 0.1); border: 1px solid rgba(0, 255, 136, 0.3);
+			color: var(--primary-green); font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px;
+		}
+		body.light-mode .morph-badge { background: rgba(0, 133, 66, 0.1); border-color: rgba(0, 133, 66, 0.3); color: var(--primary-dark); }
+
+		.morph-card {
+			--glow-color: #ec4899; --glow-rgb: 236, 72, 153;
+			position: relative; width: 270px; height: 400px;
+			background: rgba(20, 20, 25, 0.65); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+			border-radius: 28px; border: 1px solid rgba(var(--glow-rgb), 0.5);
+			box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7), 0 0 35px rgba(var(--glow-rgb), 0.25), inset 0 0 20px rgba(var(--glow-rgb), 0.1);
+			display: flex; align-items: center; justify-content: center; cursor: pointer; overflow: hidden;
+			transition: width 0.6s cubic-bezier(0.25, 1, 0.5, 1), height 0.6s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+		}
+		.morph-card.expanded {
+			width: 740px; height: 410px; cursor: default; justify-content: flex-start;
+			border-color: rgba(var(--glow-rgb), 0.7); box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), 0 0 50px rgba(var(--glow-rgb), 0.35);
+		}
+		body.light-mode .morph-card {
+			background: rgba(255, 255, 255, 0.88); border: 1px solid rgba(var(--glow-rgb), 0.35);
+			box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), 0 0 35px rgba(var(--glow-rgb), 0.18);
+		}
+
+		.morph-close {
+			position: absolute; top: 18px; right: 18px; width: 32px; height: 32px; border-radius: 50%;
+			background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.15);
+			color: #aaa; display: flex; align-items: center; justify-content: center;
+			cursor: pointer; opacity: 0; pointer-events: none; transform: scale(0.8); transition: all 0.3s ease; z-index: 10;
+		}
+		.morph-card.expanded .morph-close { opacity: 1; pointer-events: auto; transform: scale(1); }
+		.morph-close:hover { background: rgba(var(--glow-rgb), 0.9); color: #fff; border-color: transparent; }
+		body.light-mode .morph-close { background: rgba(0, 0, 0, 0.06); color: #555; border-color: rgba(0,0,0,0.1); }
+
+		.morph-details {
+			width: 450px; box-sizing: border-box; padding: 25px 15px 25px 35px;
+			opacity: 0; transform: translateX(-30px); pointer-events: none; transition: all 0.4s ease;
+			display: flex; flex-direction: column; justify-content: center; flex-shrink: 0; z-index: 5; text-align: left;
+		}
+		.morph-card.expanded .morph-details { opacity: 1; transform: translateX(0); pointer-events: auto; transition-delay: 0.15s; }
+		.morph-details .brand-sub { font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: #999; font-weight: 700; margin-bottom: 4px; }
+		.morph-details .product-title { font-size: 1.55rem; font-weight: 800; margin: 0 0 8px 0; color: #fff; }
+		body.light-mode .morph-details .product-title { color: #111 !important; }
+		.morph-details .product-desc { font-size: 0.85rem; color: #bbb; margin-bottom: 10px; line-height: 1.5; }
+		body.light-mode .morph-details .product-desc { color: #444 !important; }
+		.morph-details .product-specs { font-size: 0.68rem; color: #888; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 14px; font-weight: 600; }
+
+		.variant-group { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+		.variant-btn {
+			display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 20px;
+			background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.15);
+			color: #ccc; font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease;
+		}
+		body.light-mode .variant-btn { background: rgba(0, 0, 0, 0.04); border-color: rgba(0, 0, 0, 0.12); color: #444; }
+		.variant-dot { width: 8px; height: 8px; border-radius: 50%; }
+		.variant-btn.active { border-color: var(--glow-color); background: rgba(var(--glow-rgb), 0.25); color: #fff; box-shadow: 0 0 15px rgba(var(--glow-rgb), 0.35); }
+		body.light-mode .variant-btn.active { color: #111; background: rgba(var(--glow-rgb), 0.12); }
+
+		.morph-action-row { display: flex; align-items: center; gap: 20px; margin-top: 4px; }
+		.qty-box {
+			display: flex; align-items: center; background: rgba(255, 255, 255, 0.08);
+			border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 12px; padding: 4px 10px;
+		}
+		body.light-mode .qty-box { background: rgba(0, 0, 0, 0.05); border-color: rgba(0, 0, 0, 0.15); }
+		.qty-btn { background: none; border: none; color: #ccc; font-size: 1.1rem; font-weight: 700; width: 28px; height: 28px; cursor: pointer; transition: 0.2s; }
+		.qty-btn:hover { color: var(--primary-green); }
+		body.light-mode .qty-btn { color: #444; }
+		body.light-mode .qty-btn:hover { color: var(--primary-dark); }
+		.qty-num { width: 30px; text-align: center; font-weight: 700; font-size: 0.95rem; }
+
+		.price-box .total-label { font-size: 0.65rem; color: #999; text-transform: uppercase; letter-spacing: 0.8px; display: block; }
+		.price-box .total-val { font-size: 1.3rem; font-weight: 800; color: var(--primary-green); }
+		body.light-mode .price-box .total-val { color: var(--primary-dark); }
+
+		.morph-visual {
+			position: absolute; width: 280px; height: 100%; right: 0; top: 0;
+			display: flex; flex-direction: column; align-items: center; justify-content: center;
+			transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+		}
+		.bottle-glow {
+			position: absolute; width: 170px; height: 170px;
+			background: radial-gradient(circle, rgba(var(--glow-rgb), 0.65) 0%, transparent 70%);
+			filter: blur(22px); z-index: 1; transition: background 0.4s ease;
+		}
+		.morph-visual .product-img {
+			width: 185px; height: 185px; object-fit: contain; background: #fff; padding: 10px; border-radius: 20px;
+			z-index: 2; box-shadow: 0 15px 30px rgba(0,0,0,0.45); margin-bottom: 35px;
+			transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+		}
+		.morph-card:not(.expanded):hover .morph-visual .product-img { transform: scale(1.06) translateY(-5px); }
+		.tap-hint { position: absolute; bottom: 28px; font-size: 0.72rem; letter-spacing: 2.5px; color: #aaa; font-weight: 700; z-index: 2; }
+		body.light-mode .tap-hint { color: #555; }
+		.morph-card.expanded .tap-hint { opacity: 0; pointer-events: none; }
+
+		.morph-visual-btns {
+			position: absolute; bottom: 20px; display: flex; flex-direction: column; align-items: center; gap: 6px;
+			opacity: 0; transform: translateY(15px); pointer-events: none; transition: all 0.3s ease; z-index: 3;
+		}
+		.morph-card.expanded .morph-visual-btns { opacity: 1; transform: translateY(0); pointer-events: auto; transition-delay: 0.2s; }
+		.morph-action-btn {
+			background: #ffffff; color: #111 !important; text-decoration: none; border: none; border-radius: 14px;
+			padding: 9px 20px; font-size: 0.82rem; font-weight: 700; display: flex; align-items: center; gap: 6px;
+			cursor: pointer; box-shadow: 0 10px 20px rgba(0,0,0,0.3); transition: all 0.3s ease;
+		}
+		body.light-mode .morph-action-btn { background: var(--primary-dark); color: #fff !important; }
+		.morph-action-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 25px rgba(var(--glow-rgb), 0.5); }
+		.morph-sub-link { font-size: 0.75rem; color: #bbb; text-decoration: none; font-weight: 600; transition: 0.2s; }
+		.morph-sub-link:hover { color: var(--primary-green); text-decoration: underline; }
+		body.light-mode .morph-sub-link { color: #555; }
+
+		/* Giá lưới & Popup Đặt hàng */
+		.grid-price { font-size: 1.15rem; font-weight: 800; color: var(--primary-green); margin: 6px 0 4px; }
+		body.light-mode .grid-price { color: var(--primary-dark); }
+		.btn-buy-now {
+			background: linear-gradient(135deg, var(--primary-dark), var(--primary-green));
+			color: #050505 !important; font-weight: 700; border: none; border-radius: 30px; transition: 0.3s;
+		}
+		.btn-buy-now:hover { box-shadow: 0 0 15px rgba(0, 255, 136, 0.5); transform: translateY(-2px); }
+		body.light-mode .btn-buy-now { background: var(--primary-dark); color: #fff !important; }
+
+		.order-modal-overlay {
+			position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+			background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(12px);
+			z-index: 9999; display: flex; align-items: center; justify-content: center;
+			opacity: 0; visibility: hidden; transition: all 0.3s ease; padding: 15px;
+		}
+		.order-modal-overlay.active { opacity: 1; visibility: visible; }
+		.order-modal-box {
+			width: 100%; max-width: 500px; max-height: 92vh; overflow-y: auto; padding: 26px 28px;
+			background: rgba(20, 22, 28, 0.96) !important;
+			transform: translateY(20px) scale(0.95); transition: all 0.3s ease;
+		}
+		body.light-mode .order-modal-box { background: #ffffff !important; border: 1px solid rgba(0, 133, 66, 0.25) !important; }
+		.order-modal-overlay.active .order-modal-box { transform: translateY(0) scale(1); }
+		.order-summary-tag {
+			background: rgba(0, 255, 136, 0.1); border: 1px solid rgba(0, 255, 136, 0.3);
+			border-radius: 14px; padding: 12px 15px; margin-bottom: 16px;
+		}
+		body.light-mode .order-summary-tag { background: rgba(0, 133, 66, 0.08); border-color: rgba(0, 133, 66, 0.25); }
+
+		.order-modal-box label, .order-modal-box .small, .order-modal-box .order-summary-tag { color: #e0e0e0 !important; }
+		.order-modal-box .form-control {
+			background: rgba(255, 255, 255, 0.07) !important;
+			border: 1px solid rgba(255, 255, 255, 0.15) !important;
+			color: #fff !important; border-radius: 12px; padding: 10px 14px;
+		}
+		.order-modal-box .form-control::placeholder { color: rgba(255, 255, 255, 0.5) !important; opacity: 1; }
+		.order-modal-box .form-check-input { background-color: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.45); cursor: pointer; }
+		.order-modal-box .form-check-input:checked { background-color: var(--primary-dark); border-color: var(--primary-green); }
+
+		body.light-mode .order-modal-box label, body.light-mode .order-modal-box .small { color: #333333 !important; }
+		body.light-mode .order-modal-box .form-check-label { font-weight: 400 !important; }
+		body.light-mode .order-modal-box .order-summary-tag { color: #111111 !important; }
+		body.light-mode .order-modal-box .form-control { background: #ffffff !important; border-color: rgba(0, 0, 0, 0.2) !important; color: #111 !important; }
+		body.light-mode .order-modal-box .form-control::placeholder { color: #888 !important; }
+		body.light-mode .order-modal-box .form-check-input { background-color: #fff; border-color: rgba(0,0,0,0.35); }
+		body.light-mode .order-modal-box .form-check-input:checked { background-color: var(--primary-dark); border-color: var(--primary-dark); }
+
+		.modal-close-circle {
+			width: 34px; height: 34px; border-radius: 50%;
+			background: rgba(255, 255, 255, 0.1) !important; color: #ffffff !important;
+			display: flex; align-items: center; justify-content: center; transition: 0.2s;
+		}
+		.modal-close-circle:hover { background: var(--primary-green) !important; color: #000 !important; }
+		body.light-mode .modal-close-circle { background: #f1f5f9 !important; color: #333333 !important; }
+		body.light-mode .modal-close-circle:hover { background: var(--primary-dark) !important; color: #ffffff !important; }
+
+		/* Footer & Policy Modal */
+		footer {
+			background: rgba(15, 17, 23, 0.95); backdrop-filter: blur(20px);
+			border-top: 1px solid rgba(255, 255, 255, 0.12); padding: 55px 0 25px; margin-top: 80px;
+		}
+		footer .footer-logo { filter: brightness(0) invert(1); transition: 0.3s; }
+		footer h5, footer p, footer li, footer span, footer strong, footer a, .footer-copy { color: #f1f5f9 !important; opacity: 1 !important; }
+		footer a:hover { color: var(--primary-green) !important; }
+		.policy-links li { margin-bottom: 9px; }
+		.policy-links a { text-decoration: none; font-size: 0.9rem; transition: all 0.3s ease; display: inline-block; }
+		.policy-links a:hover { transform: translateX(5px); }
+
+		.policy-modal-overlay {
+			position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+			background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(10px);
+			z-index: 10050; display: flex; align-items: center; justify-content: center;
+			opacity: 0; visibility: hidden; transition: all 0.3s ease;
+		}
+		.policy-modal-overlay.active { opacity: 1; visibility: visible; }
+		.policy-modal-box {
+			width: 92%; max-width: 720px; max-height: 82vh;
+			display: flex; flex-direction: column; padding: 32px 35px;
+			background: rgba(22, 24, 30, 0.97) !important; border: 1px solid rgba(0, 255, 136, 0.3) !important;
+			box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8); border-radius: 24px; color: #fff;
+		}
+		.policy-modal-body { overflow-y: auto; padding-right: 12px; line-height: 1.75; font-size: 0.95rem; color: #f1f5f9; text-align: justify; }
+		.policy-modal-body h6 { color: var(--primary-green); font-weight: 700; margin-top: 18px; margin-bottom: 8px; }
+
+		body.light-mode footer { background: #ffffff !important; border-top: 1px solid rgba(0, 0, 0, 0.1) !important; }
+		body.light-mode footer .footer-logo { filter: brightness(0) saturate(100%) !important; }
+		body.light-mode footer h5, body.light-mode footer p, body.light-mode footer li, body.light-mode footer span, body.light-mode footer strong, body.light-mode footer a, body.light-mode .footer-copy { color: #334155 !important; }
+		body.light-mode footer a:hover { color: var(--primary-dark) !important; font-weight: 600; }
+		body.light-mode .policy-modal-box { background: #ffffff !important; color: #2c3e50 !important; border-color: rgba(0, 133, 66, 0.25) !important; }
+		body.light-mode .policy-modal-body { color: #2c3e50 !important; }
+		body.light-mode .policy-modal-body h6 { color: var(--primary-dark) !important; }
+
+		/* Popup Chat AI & Nút nổi */
+		.floating-chat-btn {
+			position: fixed; bottom: 90px; right: 30px; width: 60px; height: 60px; border-radius: 50%;
+			background: linear-gradient(135deg, var(--primary-dark), var(--primary-green));
+			color: #11111b; border: none; box-shadow: 0 10px 25px rgba(0, 255, 136, 0.4);
+			display: flex; align-items: center; justify-content: center; font-size: 1.8rem;
+			cursor: pointer; z-index: 9998; transition: all 0.3s ease; animation: pulseGlow 2s infinite;
+		}
+		.floating-chat-btn:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 15px 35px rgba(0, 255, 136, 0.6); }
+		@keyframes pulseGlow {
+			0% { box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.7); }
+			70% { box-shadow: 0 0 0 15px rgba(0, 255, 136, 0); }
+			100% { box-shadow: 0 0 0 0 rgba(0, 255, 136, 0); }
+		}
+		body.light-mode .floating-chat-btn { background: var(--primary-dark); color: #ffffff; box-shadow: 0 10px 25px rgba(0, 133, 66, 0.3); }
+
+		.ai-chat-overlay {
+			position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+			background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(10px);
+			z-index: 10000; display: flex; align-items: center; justify-content: center;
+			opacity: 0; visibility: hidden; transition: all 0.3s ease;
+		}
+		.ai-chat-overlay.active { opacity: 1; visibility: visible; }
+		.ai-chat-box {
+			width: 95%; max-width: 500px; height: 80vh; max-height: 650px;
+			background: #1e1e2e; border: 1px solid #45475a; border-radius: 20px;
+			display: flex; flex-direction: column; overflow: hidden;
+			box-shadow: 0 20px 50px rgba(0,0,0,0.5); transform: translateY(20px) scale(0.95); transition: all 0.3s ease;
+		}
+		.ai-chat-overlay.active .ai-chat-box { transform: translateY(0) scale(1); }
+		body.light-mode .ai-chat-box { background: #f8f9fa; border-color: #dee2e6; }
+		.ai-chat-header { background: #313244; padding: 15px 20px; border-bottom: 1px solid #45475a; display: flex; justify-content: space-between; align-items: center; }
+		body.light-mode .ai-chat-header { background: #ffffff; border-color: #dee2e6; }
+		.ai-chat-title { font-weight: 700; color: var(--primary-green); margin: 0; display: flex; align-items: center; gap: 8px; font-size: 1.1rem; }
+		body.light-mode .ai-chat-title { color: var(--primary-dark); }
+		.ai-chat-close { background: none; border: none; color: #a6adc8; font-size: 1.2rem; cursor: pointer; transition: 0.2s; }
+		.ai-chat-close:hover { color: #f38ba8; }
+		body.light-mode .ai-chat-close { color: #6c757d; }
+		.ai-chat-messages { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; background: #181825; }
+		body.light-mode .ai-chat-messages { background: #f4f7f9; }
+		.ai-msg { max-width: 85%; padding: 12px 16px; border-radius: 16px; font-size: 0.95rem; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
+		.ai-msg.user { background: #89b4fa; color: #11111b; align-self: flex-end; border-bottom-right-radius: 4px; }
+		.ai-msg.bot { background: #313244; color: #cdd6f4; align-self: flex-start; border-bottom-left-radius: 4px; border: 1px solid #45475a; }
+		body.light-mode .ai-msg.user { background: var(--primary-dark); color: #ffffff; }
+		body.light-mode .ai-msg.bot { background: #ffffff; color: #333333; border-color: #dee2e6; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+		.ai-chat-input-area { padding: 15px; background: #28283d; border-top: 1px solid #45475a; display: flex; gap: 10px; }
+		body.light-mode .ai-chat-input-area { background: #ffffff; border-color: #dee2e6; }
+		.ai-chat-input { flex: 1; background: #181825; color: #cdd6f4; border: 1px solid #45475a; border-radius: 20px; padding: 10px 15px; font-size: 0.95rem; outline: none; }
+		body.light-mode .ai-chat-input { background: #f8f9fa; color: #333; border-color: #dee2e6; }
+		.ai-chat-send { background: var(--primary-green); color: #11111b; border: none; width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+		body.light-mode .ai-chat-send { background: var(--primary-dark); color: #ffffff; }
+
+		@media (max-width: 768px) {
+			.morph-card.expanded { width: 92vw; height: auto; flex-direction: column-reverse; padding-bottom: 25px; }
+			.morph-card.expanded .morph-visual { position: relative; height: 280px; width: 100%; }
+			.morph-card.expanded .morph-details { width: 100%; padding: 15px 25px; }
+			.morph-visual-btns { position: relative; bottom: auto; margin-top: -20px; }
+			.card-product { padding: 12px !important; }
+			.card-product .card-title { font-size: 0.95rem !important; min-height: 2.8em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+			.grid-price { font-size: 1.1rem !important; margin: 4px 0 8px !important; }
+			.card-product .mt-2.d-flex { gap: 6px !important; }
+			.card-product .btn-sm { padding: 6px 4px !important; font-size: 0.8rem !important; border-radius: 20px !important; white-space: nowrap; }
+			.floating-chat-btn { bottom: 90px; right: 20px; width: 55px; height: 55px; font-size: 1.6rem; }
+		}
+	</style>
+</head>
+<body>
+	<div class="liquid-bg"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div></div>
+
+	<header>
+		<div class="container d-flex justify-content-between align-items-center">
+			<a href="index.html" class="back-btn"><i class="ti ti-arrow-left fs-5 me-2"></i> Trở về Trang chủ</a>
+			<button id="themeToggle" type="button" class="btn border-0" style="color: #fff;" title="Đổi giao diện Sáng / Tối"><i class="ti ti-sun fs-5"></i></button>
+		</div>
+	</header>
+
+	<div class="container py-5">
+		<div class="text-center mb-5">
+			<img src="images/logo-bpv.png" alt="BPV Logo" height="40" class="mb-3 page-top-logo">
+			<h1 class="text-green text-uppercase letter-spacing-1">Danh Mục Beauty Formulas</h1>
+			<p class="text-muted mb-1">Khám phá trọn bộ 12 sản phẩm chăm sóc cá nhân nhập khẩu chính ngạch từ Vương Quốc Anh.</p>
+			<p class="small mb-0" style="opacity: 0.85;"><i class="ti ti-receipt-tax me-1"></i>Giá niêm yết đã bao gồm thuế GTGT (VAT) · Miễn phí vận chuyển toàn quốc cho đơn hàng trên 500.000đ</p>
+		</div>
+
+		<!-- ================= KHỐI TRẢI NGHIỆM NHANH: BEAUTY FORMULAS ================= -->
+		<div class="morph-showcase-wrapper">
+			<span class="morph-badge"><i class="ti ti-sparkles me-1"></i> Dòng sản phẩm tiêu biểu (Bấm vào thẻ để chọn mua)</span>
+
+			<div class="morph-card" id="beautyMorphCard" style="--glow-color: #ec4899; --glow-rgb: 236, 72, 153;">
+				<button type="button" class="morph-close" id="closeMorphBtn" title="Thu gọn"><i class="ti ti-x"></i></button>
+
+				<div class="morph-details">
+					<div class="brand-sub" id="morphSub">BEAUTY FORMULAS / INTIMATE CARE</div>
+					<h2 class="product-title" id="morphTitle">DDVS Gentle (250ml)</h2>
+					<p class="product-desc" id="morphDesc">Công thức dịu nhẹ giúp làm sạch, cân bằng độ pH tự nhiên và mang lại cảm giác thoáng sạch, tươi mới suốt ngày dài.</p>
+					<div class="product-specs">NHẬP KHẨU CHÍNH NGẠCH VƯƠNG QUỐC ANH · CHĂM SÓC CÁ NHÂN</div>
+
+					<div class="variant-group">
+						<button type="button" class="variant-btn active"
+								data-sub="BEAUTY FORMULAS / INTIMATE CARE"
+								data-title="DDVS Gentle (250ml)"
+								data-price="96000"
+								data-desc="Công thức dịu nhẹ giúp làm sạch, cân bằng độ pH tự nhiên và mang lại cảm giác thoáng sạch, tươi mới suốt ngày dài."
+								data-color="#ec4899" data-rgb="236, 72, 153"
+								data-img="images/beauty-formulas/ddvspndiunhe/a4.png"
+								data-link="beauty-formulas/dung-dich-ve-sinh-gentle.html">
+							<span class="variant-dot" style="background: #ec4899;"></span> DDVS Gentle
+						</button>
+
+						<button type="button" class="variant-btn"
+								data-sub="BEAUTY FORMULAS / ALOE VERA"
+								data-title="DDVS Aloe Vera (250ml)"
+								data-price="99000"
+								data-desc="Chiết xuất Nha Đam thiên nhiên giúp làm dịu vùng da nhạy cảm, cấp ẩm nhẹ nhàng và khử mùi hiệu quả."
+								data-color="#10b981" data-rgb="16, 185, 129"
+								data-img="images/beauty-formulas/ddvspnnhadam/nd1.png"
+								data-link="beauty-formulas/dung-dich-ve-sinh-aloe-vera.html">
+							<span class="variant-dot" style="background: #10b981;"></span> DDVS Nha Đam
+						</button>
+
+						<button type="button" class="variant-btn"
+								data-sub="BEAUTY FORMULAS / ORAL CARE"
+								data-title="Tăm Chỉ Nha Khoa Bạc Hà"
+								data-price="59000"
+								data-desc="Thiết kế 2 trong 1 tiện lợi kết hợp hương bạc hà the mát, giúp lấy sạch mảng bám ở kẽ răng nhẹ nhàng."
+								data-color="#3b82f6" data-rgb="59, 130, 246"
+								data-img="images/beauty-formulas/tam-chi-bac-ha/tămchibacha.jpg"
+								data-link="beauty-formulas/tam-chi-50-cay.html">
+							<span class="variant-dot" style="background: #3b82f6;"></span> Tăm Chỉ Bạc Hà
+						</button>
+
+						<button type="button" class="variant-btn"
+								data-sub="BEAUTY FORMULAS / CHARCOAL"
+								data-title="Tăm Chỉ Than Hoạt Tính"
+								data-price="64000"
+								data-desc="Sợi chỉ tẩm Than Hoạt Tính giúp tăng cường khả năng làm sạch mảng bám kẽ răng, hỗ trợ khử mùi và chăm sóc nướu."
+								data-color="#94a3b8" data-rgb="148, 163, 184"
+								data-img="images/beauty-formulas/tam-chi-tht/tam-chi-tht(2).jpeg"
+								data-link="beauty-formulas/tan-chi-tht.html">
+							<span class="variant-dot" style="background: #94a3b8;"></span> Tăm Chỉ Than
+						</button>
+					</div>
+
+					<div class="morph-action-row">
+						<div class="qty-box">
+							<button type="button" class="qty-btn" id="qtyMinus">−</button>
+							<span class="qty-num" id="qtyVal">1</span>
+							<button type="button" class="qty-btn" id="qtyPlus">+</button>
+						</div>
+						<div class="price-box">
+							<span class="total-label">TỔNG TẠM TÍNH (ĐÃ GỒM VAT)</span>
+							<span class="total-val" id="totalPrice">96.000đ</span>
+						</div>
+					</div>
+				</div>
+
+				<div class="morph-visual">
+					<div class="bottle-glow"></div>
+					<img src="images/beauty-formulas/ddvspndiunhe/a4.png" alt="Beauty Formulas" class="product-img" id="morphImg">
+					<span class="tap-hint"><i class="ti ti-hand-click me-1"></i> BẤM ĐỂ MỞ</span>
+
+					<div class="morph-visual-btns">
+						<button type="button" class="morph-action-btn" id="morphBuyBtn">
+							<i class="ti ti-shopping-bag"></i>
+							<span id="morphBuyText">Đặt mua · 96.000đ</span>
+						</button>
+						<a href="beauty-formulas/dung-dich-ve-sinh-gentle.html" class="morph-sub-link" id="morphLinkBtn">
+							Xem chi tiết sản phẩm <i class="ti ti-arrow-right"></i>
+						</a>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- ================= LƯỚI 12 SẢN PHẨM BEAUTY FORMULAS ================= -->
+		<div class="row g-4">
+			<!-- SP 1 -->
+			<div class="col-6 col-md-4 col-lg-3">
+				<div class="card card-product glass-panel h-100">
+					<img src="images/beauty-formulas/massa-luoi/BÀN_CHẢI_MASSAGE_LƯỠI_1.jpg_202608121043.jpg" class="card-img-top" alt="Bàn Chải Mát Xa Làm Sạch Lưỡi">
+					<div class="card-body d-flex flex-column text-center p-0">
+						<span class="text-blue small fw-bold mb-1 mt-auto">BEAUTY FORMULAS</span>
+						<h5 class="card-title fs-6 mb-1">Bàn Chải Mát Xa Làm Sạch Lưỡi</h5>
+						<div class="grid-price">78.000đ</div>
+						<div class="mt-2 d-flex gap-2">
+							<a href="beauty-formulas/ban-chai-massa-luoi.html" class="btn btn-green-outline btn-sm w-50">Chi tiết</a>
+							<button type="button" class="btn btn-buy-now btn-sm w-50 quick-buy-btn" data-name="Bàn Chải Mát Xa Lưỡi" data-price="78000">Mua ngay</button>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- SP 2 -->
+			<div class="col-6 col-md-4 col-lg-3">
+				<div class="card card-product glass-panel h-100">
+					<img src="images/beauty-formulas/cao-luoi/bcvsl4.jpg" class="card-img-top" alt="Bàn Chải Vệ Sinh Lưỡi">
+					<div class="card-body d-flex flex-column text-center p-0">
+						<span class="text-blue small fw-bold mb-1 mt-auto">BEAUTY FORMULAS</span>
+						<h5 class="card-title fs-6 mb-1">Bàn Chải Vệ Sinh Lưỡi</h5>
+						<div class="grid-price">64.000đ</div>
+						<div class="mt-2 d-flex gap-2">
+							<a href="beauty-formulas/ban-chai-cao-luoi.html" class="btn btn-green-outline btn-sm w-50">Chi tiết</a>
+							<button type="button" class="btn btn-buy-now btn-sm w-50 quick-buy-btn" data-name="Bàn Chải Vệ Sinh Lưỡi" data-price="64000">Mua ngay</button>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- SP 3 -->
+			<div class="col-6 col-md-4 col-lg-3">
+				<div class="card card-product glass-panel h-100">
+					<img src="images/beauty-formulas/tam-chi-bac-ha/tămchibacha.jpg" class="card-img-top" alt="Tăm Chỉ Nha Khoa Bạc Hà">
+					<div class="card-body d-flex flex-column text-center p-0">
+						<span class="text-blue small fw-bold mb-1 mt-auto">BEAUTY FORMULAS</span>
+						<h5 class="card-title fs-6 mb-1">Tăm Chỉ Nha Khoa Bạc Hà</h5>
+						<div class="grid-price">59.000đ</div>
+						<div class="mt-2 d-flex gap-2">
+							<a href="beauty-formulas/tam-chi-50-cay.html" class="btn btn-green-outline btn-sm w-50">Chi tiết</a>
+							<button type="button" class="btn btn-buy-now btn-sm w-50 quick-buy-btn" data-name="Tăm Chỉ Nha Khoa Bạc Hà" data-price="59000">Mua ngay</button>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- SP 4 -->
+			<div class="col-6 col-md-4 col-lg-3">
+				<div class="card card-product glass-panel h-100">
+					<img src="images/beauty-formulas/tam-chi-tht/tam-chi-tht(2).jpeg" class="card-img-top" alt="Tăm Chỉ Than Hoạt Tính">
+					<div class="card-body d-flex flex-column text-center p-0">
+						<span class="text-blue small fw-bold mb-1 mt-auto">BEAUTY FORMULAS</span>
+						<h5 class="card-title fs-6 mb-1">Tăm Chỉ Than Hoạt Tính</h5>
+						<div class="grid-price">64.000đ</div>
+						<div class="mt-2 d-flex gap-2">
+							<a href="beauty-formulas/tan-chi-tht.html" class="btn btn-green-outline btn-sm w-50">Chi tiết</a>
+							<button type="button" class="btn btn-buy-now btn-sm w-50 quick-buy-btn" data-name="Tăm Chỉ Than Hoạt Tính" data-price="64000">Mua ngay</button>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- SP 5 -->
+			<div class="col-6 col-md-4 col-lg-3">
+				<div class="card card-product glass-panel h-100">
+					<img src="images/beauty-formulas/kem-ddchan/đddchan.png" class="card-img-top" alt="Kem Dưỡng Da Chân">
+					<div class="card-body d-flex flex-column text-center p-0">
+						<span class="text-blue small fw-bold mb-1 mt-auto">BEAUTY FORMULAS</span>
+						<h5 class="card-title fs-6 mb-1">Kem Dưỡng Da Chân</h5>
+						<div class="grid-price">86.000đ</div>
+						<div class="mt-2 d-flex gap-2">
+							<a href="beauty-formulas/kem-duong-da-chan.html" class="btn btn-green-outline btn-sm w-50">Chi tiết</a>
+							<button type="button" class="btn btn-buy-now btn-sm w-50 quick-buy-btn" data-name="Kem Dưỡng Da Chân" data-price="86000">Mua ngay</button>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- SP 6 -->
+			<div class="col-6 col-md-4 col-lg-3">
+				<div class="card card-product glass-panel h-100">
+					<img src="images/beauty-formulas/mieng-tay-long-40m/MTL-1.jpg" class="card-img-top" alt="Miếng Dán Tẩy Lông (40)">
+					<div class="card-body d-flex flex-column text-center p-0">
+						<span class="text-blue small fw-bold mb-1 mt-auto">BEAUTY FORMULAS</span>
+						<h5 class="card-title fs-6 mb-1">Miếng Dán Tẩy Lông (40)</h5>
+						<div class="grid-price">260.000đ</div>
+						<div class="mt-2 d-flex gap-2">
+							<a href="beauty-formulas/mieng-dan-tay-long.html" class="btn btn-green-outline btn-sm w-50">Chi tiết</a>
+							<button type="button" class="btn btn-buy-now btn-sm w-50 quick-buy-btn" data-name="Miếng Dán Tẩy Lông (40)" data-price="260000">Mua ngay</button>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- SP 7 -->
+			<div class="col-6 col-md-4 col-lg-3">
+				<div class="card card-product glass-panel h-100">
+					<img src="images/beauty-formulas/xit-thom-mieng/xtm.jpg" class="card-img-top" alt="Xịt Thơm Miệng (15ml)">
+					<div class="card-body d-flex flex-column text-center p-0">
+						<span class="text-blue small fw-bold mb-1 mt-auto">BEAUTY FORMULAS</span>
+						<h5 class="card-title fs-6 mb-1">Xịt Thơm Miệng (15ml)</h5>
+						<div class="grid-price">89.000đ</div>
+						<div class="mt-2 d-flex gap-2">
+							<a href="beauty-formulas/xit-thom-mieng.html" class="btn btn-green-outline btn-sm w-50">Chi tiết</a>
+							<button type="button" class="btn btn-buy-now btn-sm w-50 quick-buy-btn" data-name="Xịt Thơm Miệng (15ml)" data-price="89000">Mua ngay</button>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- SP 8 -->
+			<div class="col-6 col-md-4 col-lg-3">
+				<div class="card card-product glass-panel h-100">
+					<img src="images/beauty-formulas/chi100m/chi-100m.jpg" class="card-img-top" alt="Chỉ Nha Khoa (100m)">
+					<div class="card-body d-flex flex-column text-center p-0">
+						<span class="text-blue small fw-bold mb-1 mt-auto">BEAUTY FORMULAS</span>
+						<h5 class="card-title fs-6 mb-1">Chỉ Nha Khoa (100m)</h5>
+						<div class="grid-price">77.000đ</div>
+						<div class="mt-2 d-flex gap-2">
+							<a href="beauty-formulas/chi-nha-khoa-100m.html" class="btn btn-green-outline btn-sm w-50">Chi tiết</a>
+							<button type="button" class="btn btn-buy-now btn-sm w-50 quick-buy-btn" data-name="Chỉ Nha Khoa (100m)" data-price="77000">Mua ngay</button>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- SP 9 -->
+			<div class="col-6 col-md-4 col-lg-3">
+				<div class="card card-product glass-panel h-100">
+					<img src="images/beauty-formulas/ddvspndiunhe/a4.png" class="card-img-top" alt="DDVS Gentle (250ml)">
+					<div class="card-body d-flex flex-column text-center p-0">
+						<span class="text-blue small fw-bold mb-1 mt-auto">BEAUTY FORMULAS</span>
+						<h5 class="card-title fs-6 mb-1">DDVS Gentle (250ml)</h5>
+						<div class="grid-price">96.000đ</div>
+						<div class="mt-2 d-flex gap-2">
+							<a href="beauty-formulas/dung-dich-ve-sinh-gentle.html" class="btn btn-green-outline btn-sm w-50">Chi tiết</a>
+							<button type="button" class="btn btn-buy-now btn-sm w-50 quick-buy-btn" data-name="DDVS Gentle (250ml)" data-price="96000">Mua ngay</button>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- SP 10 -->
+			<div class="col-6 col-md-4 col-lg-3">
+				<div class="card card-product glass-panel h-100">
+					<img src="images/beauty-formulas/ddvspnnhadam/nd1.png" class="card-img-top" alt="DDVS Aloe Vera (250ml)">
+					<div class="card-body d-flex flex-column text-center p-0">
+						<span class="text-blue small fw-bold mb-1 mt-auto">BEAUTY FORMULAS</span>
+						<h5 class="card-title fs-6 mb-1">DDVS Aloe Vera (250ml)</h5>
+						<div class="grid-price">99.000đ</div>
+						<div class="mt-2 d-flex gap-2">
+							<a href="beauty-formulas/dung-dich-ve-sinh-aloe-vera.html" class="btn btn-green-outline btn-sm w-50">Chi tiết</a>
+							<button type="button" class="btn btn-buy-now btn-sm w-50 quick-buy-btn" data-name="DDVS Aloe Vera (250ml)" data-price="99000">Mua ngay</button>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- SP 11 -->
+			<div class="col-6 col-md-4 col-lg-3">
+				<div class="card card-product glass-panel h-100">
+					<img src="images/beauty-formulas/ddvspnhuongphan/ddvspnhp.jpg" class="card-img-top" alt="DDVS Deodorising">
+					<div class="card-body d-flex flex-column text-center p-0">
+						<span class="text-blue small fw-bold mb-1 mt-auto">BEAUTY FORMULAS</span>
+						<h5 class="card-title fs-6 mb-1">DDVS Deodorising</h5>
+						<div class="grid-price">99.000đ</div>
+						<div class="mt-2 d-flex gap-2">
+							<a href="beauty-formulas/dung-dich-ve-sinh-deodorising.html" class="btn btn-green-outline btn-sm w-50">Chi tiết</a>
+							<button type="button" class="btn btn-buy-now btn-sm w-50 quick-buy-btn" data-name="DDVS Deodorising" data-price="99000">Mua ngay</button>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- SP 12 -->
+			<div class="col-6 col-md-4 col-lg-3">
+				<div class="card card-product glass-panel h-100">
+					<img src="images/beauty-formulas/xit-giay/xit-giay.jpg" class="card-img-top" alt="Xịt Khử Mùi Giày (150ml)">
+					<div class="card-body d-flex flex-column text-center p-0">
+						<span class="text-blue small fw-bold mb-1 mt-auto">BEAUTY FORMULAS</span>
+						<h5 class="card-title fs-6 mb-1">Xịt Khử Mùi Giày (150ml)</h5>
+						<div class="grid-price">102.000đ</div>
+						<div class="mt-2 d-flex gap-2">
+							<a href="beauty-formulas/xit-khu-mui-giay.html" class="btn btn-green-outline btn-sm w-50">Chi tiết</a>
+							<button type="button" class="btn btn-buy-now btn-sm w-50 quick-buy-btn" data-name="Xịt Khử Mùi Giày (150ml)" data-price="102000">Mua ngay</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- ================= FOOTER CHUẨN PHÁP LÝ BỘ CÔNG THƯƠNG & GCN ĐKDN LẦN 10 ================= -->
+	<footer>
+		<div class="container">
+			<div class="row g-4 align-items-start pb-4 border-bottom border-secondary border-opacity-25">
+				<div class="col-lg-5">
+					<img src="images/logo-bpv.png" alt="BPV Logo" height="42" class="mb-3 footer-logo">
+					<h5 class="fw-bold mb-2">CÔNG TY TNHH B.P.V</h5>
+					<p class="small mb-1"><i class="ti ti-id me-2"></i><strong>Mã số doanh nghiệp:</strong> 0303004765 (Nơi cấp: Phòng ĐKKD – Sở Kế hoạch và Đầu tư TP.HCM; Cấp lần đầu: 09/07/2003, thay đổi lần 10: 18/02/2025)</p>
+					<p class="small mb-1"><i class="ti ti-user-check me-2"></i><strong>Người đại diện theo pháp luật:</strong> Phạm Khánh Châu – Chức danh: Giám đốc</p>
+					<p class="small mb-1"><i class="ti ti-map-pin me-2"></i><strong>Địa chỉ:</strong> L18-11-13, Tầng 18, Tòa nhà Vincom Center Đồng Khởi, 72 Lê Thánh Tôn, Phường Sài Gòn, TP. Hồ Chí Minh <em>(Theo GCN ĐKDN trước sáp nhập: Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh)</em></p>
+					<p class="small mb-0"><i class="ti ti-phone me-2"></i><strong>Điện thoại:</strong> +028.3519.3043 | <i class="ti ti-mail ms-2 me-1"></i><strong>Email:</strong> pkd.bpv@bpvco.vn</p>
+				</div>
+				<div class="col-lg-3">
+					<h5 class="fw-bold mb-3 fs-6">HỆ THỐNG</h5>
+					<ul class="list-unstyled mb-0" style="font-size: 0.9rem;">
+						<li class="mb-2"><a href="index.html" class="text-decoration-none">Trang chủ</a></li>
+						<li class="mb-2"><a href="danh-muc-beauty.html" class="text-decoration-none text-green">Danh mục Beauty Formulas</a></li>
+						<li class="mb-2"><a href="danh-muc-bioxcin.html" class="text-decoration-none">Danh mục Bioxcin</a></li>
+						<li class="mb-2"><a href="danh-muc-bodymind.html" class="text-decoration-none">Danh mục Body&amp;Mind</a></li>
+						<li class="mb-2"><a href="chinh-sach-dai-ly.html" class="text-decoration-none">Chính sách đại lý</a></li>
+						<li class="mb-0"><a href="dich-vu-tmdt.html" class="text-decoration-none">Hỗ trợ đối tác TMĐT</a></li>
+					</ul>
+				</div>
+				<div class="col-lg-4">
+					<h5 class="fw-bold mb-3 fs-6">CHÍNH SÁCH &amp; QUY ĐỊNH</h5>
+					<ul class="list-unstyled mb-0 policy-links">
+						<li><a href="#dieu-kien-giao-dich" onclick="openPolicyModal('terms'); return false;">Điều kiện giao dịch chung</a></li>
+						<li><a href="#chinh-sach-bao-mat" onclick="openPolicyModal('privacy'); return false;">Chính sách bảo mật thông tin</a></li>
+						<li><a href="#chinh-sach-thanh-toan" onclick="openPolicyModal('payment'); return false;">Chính sách thanh toán</a></li>
+						<li><a href="#chinh-sach-van-chuyen" onclick="openPolicyModal('shipping'); return false;">Chính sách vận chuyển &amp; giao nhận</a></li>
+						<li><a href="#chinh-sach-kiem-hang" onclick="openPolicyModal('inspection'); return false;">Chính sách kiểm hàng</a></li>
+						<li><a href="#chinh-sach-doi-tra" onclick="openPolicyModal('return'); return false;">Chính sách đổi trả và hoàn tiền</a></li>
+					</ul>
+				</div>
+			</div>
+			<div class="row pt-4 align-items-center">
+				<div class="col-md-8 small footer-copy">© 2026 Công ty TNHH B.P.V. Bảo lưu mọi quyền. Giá sản phẩm trên website đã bao gồm thuế VAT.</div>
+				<div class="col-md-4 text-md-end mt-3 mt-md-0">
+					<!-- Chỉ gắn logo Đã Thông Báo Bộ Công Thương sau khi hồ sơ trên online.gov.vn được duyệt -->
+				</div>
+			</div>
+		</div>
+	</footer>
+
+	<!-- POPUP ĐẶT HÀNG NHANH CHUẨN NGHỊ ĐỊNH 52 & 85 -->
+	<div class="order-modal-overlay" id="orderModal">
+		<div class="order-modal-box glass-panel">
+			<div class="d-flex justify-content-between align-items-center mb-3">
+				<h4 class="mb-0 text-green fs-5"><i class="ti ti-shopping-cart-check me-2"></i>Xác Nhận Đặt Hàng (COD)</h4>
+				<button type="button" class="btn border-0 p-0 modal-close-circle" id="closeOrderModal"><i class="ti ti-x fs-5"></i></button>
+			</div>
+
+			<div class="order-summary-tag">
+				<div class="fw-bold fs-6" id="modalProdName">Tên sản phẩm</div>
+				<div class="d-flex justify-content-between align-items-center mt-2">
+					<div class="d-flex align-items-center gap-2">
+						<span class="small">Số lượng:</span>
+						<div class="qty-box py-0 px-2">
+							<button type="button" class="qty-btn" id="modalQtyMinus">−</button>
+							<span class="qty-num" id="modalProdQty">1</span>
+							<button type="button" class="qty-btn" id="modalQtyPlus">+</button>
+						</div>
+					</div>
+					<span class="fs-5 fw-bold text-green" id="modalProdTotal">96.000đ</span>
+				</div>
+				<div class="mt-2 pt-2 border-top border-secondary border-opacity-25 small" style="font-size: 0.78rem; line-height: 1.45;">
+					<div><i class="ti ti-check text-green me-1"></i>Giá sản phẩm <strong>đã bao gồm thuế VAT</strong> · Thanh toán tiền mặt khi nhận hàng (<strong>COD</strong> – hỗ trợ đồng kiểm ngoại quan).</div>
+					<div id="modalShipNote" class="mt-1"><i class="ti ti-truck-delivery text-green me-1"></i>Chưa gồm phí vận chuyển (Nhất Tín Logistics tính theo khu vực; <strong>Miễn phí ship</strong> đơn trên 500.000đ).</div>
+				</div>
+			</div>
+
+			<form id="formDatHangNhanh">
+				<input type="hidden" id="order_sanPham">
+				<input type="hidden" id="order_donGia">
+				<input type="hidden" id="order_soLuong">
+				<input type="hidden" id="order_tongTien">
+
+				<div class="mb-2">
+					<label class="small fw-bold mb-1" for="order_hoTen">Họ và tên người nhận *</label>
+					<input type="text" class="form-control" id="order_hoTen" required placeholder="Nhập họ tên của bạn">
+				</div>
+				<div class="mb-2">
+					<label class="small fw-bold mb-1" for="order_soDienThoai">Số điện thoại liên hệ (10 số) *</label>
+					<input type="tel" class="form-control" id="order_soDienThoai" required placeholder="Ví dụ: 0912345678">
+				</div>
+				<div class="mb-2">
+					<label class="small fw-bold mb-1" for="order_diaChi">Địa chỉ nhận hàng chi tiết *</label>
+					<input type="text" class="form-control" id="order_diaChi" required placeholder="Số nhà, tên đường, Phường/Xã, Quận/Huyện, Tỉnh/TP">
+				</div>
+				<div class="mb-2">
+					<label class="small fw-bold mb-1" for="order_email">Email nhận thông báo đơn hàng (Tùy chọn)</label>
+					<input type="email" class="form-control" id="order_email" placeholder="Ví dụ: khachhang@gmail.com">
+				</div>
+				<div class="mb-3">
+					<label class="small fw-bold mb-1" for="order_ghiChu">Ghi chú thêm (Tùy chọn)</label>
+					<input type="text" class="form-control" id="order_ghiChu" placeholder="VD: Giao giờ hành chính, lấy sỉ...">
+				</div>
+
+				<div class="form-check mb-3">
+					<input class="form-check-input" type="checkbox" id="order_dongY" required>
+					<label class="form-check-label small" for="order_dongY" style="font-size: 0.8rem; line-height: 1.45;">
+						Tôi đã đọc và đồng ý với <a href="#dieu-kien-giao-dich" onclick="openPolicyModal('terms'); return false;" class="text-green text-decoration-underline">Điều kiện giao dịch chung</a> &amp; <a href="#chinh-sach-bao-mat" onclick="openPolicyModal('privacy'); return false;" class="text-green text-decoration-underline">Chính sách bảo mật</a> của B.P.V.
+					</label>
+				</div>
+
+				<button type="submit" class="btn btn-buy-now w-100 py-3 fw-bold" id="submitOrderBtn">
+					<i class="ti ti-robot me-2"></i> XÁC NHẬN ĐẶT HÀNG QUA TRỢ LÝ B.P.V
+				</button>
+			</form>
+		</div>
+	</div>
+
+	<!-- POPUP 6 CHÍNH SÁCH BỘ CÔNG THƯƠNG -->
+	<div class="policy-modal-overlay" id="policyModal">
+		<div class="policy-modal-box glass-panel">
+			<div class="d-flex justify-content-between align-items-center border-bottom border-secondary border-opacity-25 pb-3 mb-3">
+				<h4 class="mb-0 text-green fw-bold" id="policyModalTitle">Tiêu đề chính sách</h4>
+				<button type="button" class="btn border-0 p-0 modal-close-circle" id="closePolicyModal">
+					<i class="ti ti-x fs-5"></i>
+				</button>
+			</div>
+			<div class="policy-modal-body" id="policyModalContent"></div>
+		</div>
+	</div>
+
+	<!-- NÚT MỞ NHANH TRỢ LÝ B.P.V -->
+	<button id="floatingChatBtn" type="button" class="floating-chat-btn" title="Mở Trợ lý B.P.V & Hỗ trợ đặt hàng">
+		<i class="ti ti-message-chatbot"></i>
+	</button>
+
+	<!-- POPUP CHAT VỚI AI -->
+	<div class="ai-chat-overlay" id="aiChatOverlay">
+		<div class="ai-chat-box">
+			<div class="ai-chat-header">
+				<h5 class="ai-chat-title"><i class="ti ti-robot"></i> Trợ lý B.P.V</h5>
+				<button type="button" class="ai-chat-close" id="closeAiChat"><i class="ti ti-x"></i></button>
+			</div>
+			<div class="ai-chat-messages" id="aiChatMessages"></div>
+			<div class="ai-chat-input-area">
+				<input type="text" class="ai-chat-input" id="aiChatInputText" placeholder="Nhập tin nhắn..." autocomplete="off">
+				<button type="button" class="ai-chat-send" id="aiChatSendBtn"><i class="ti ti-send"></i></button>
+			</div>
+		</div>
+	</div>
+
+	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.3/dist/sweetalert2.all.min.js"></script>
+	<script>
+		// 1. CÔNG TẮC ĐÈN SÁNG / TỐI
+		const themeToggleBtn = document.getElementById('themeToggle');
+		const themeIcon = themeToggleBtn.querySelector('i');
+		if (localStorage.getItem('theme') === 'light') {
+			document.body.classList.add('light-mode');
+			themeIcon.classList.replace('ti-sun', 'ti-moon');
+			themeToggleBtn.style.color = "#333";
+		}
+		themeToggleBtn.addEventListener('click', () => {
+			document.body.classList.toggle('light-mode');
+			if (document.body.classList.contains('light-mode')) {
+				localStorage.setItem('theme', 'light');
+				themeIcon.classList.replace('ti-sun', 'ti-moon');
+				themeToggleBtn.style.color = "#333";
+			} else {
+				localStorage.setItem('theme', 'dark');
+				themeIcon.classList.replace('ti-moon', 'ti-sun');
+				themeToggleBtn.style.color = "#fff";
+			}
+		});
+
+		// 2. HIỆU ỨNG NỀN LIQUID
+		if (window.innerWidth > 991) {
+			const blobs = document.querySelectorAll('.blob');
+			blobs.forEach(blob => { blob.style.animation = 'none'; blob.style.transition = 'transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1)'; });
+			document.addEventListener("mousemove", function(e) {
+				const xAxis = (window.innerWidth / 2 - e.clientX) / 10;
+				const yAxis = (window.innerHeight / 2 - e.clientY) / 10;
+				const blob1 = document.querySelector('.blob-1'); const blob2 = document.querySelector('.blob-2'); const blob3 = document.querySelector('.blob-3');
+				if (blob1) blob1.style.transform = `translate(${xAxis * 2}px, ${yAxis * 2}px) scale(1.1)`;
+				if (blob2) blob2.style.transform = `translate(${xAxis * -3}px, ${yAxis * -3}px) scale(1.15)`;
+				if (blob3) blob3.style.transform = `translate(${xAxis * 4}px, ${yAxis * -2}px) scale(1.05)`;
+			});
+		}
+
+		// 3. MORPH CARD TRẢI NGHIỆM NHANH
+		const morphCard = document.querySelector('.morph-card');
+		const closeMorphBtn = document.getElementById('closeMorphBtn');
+		const variantBtns = document.querySelectorAll('.variant-btn');
+		const morphSub = document.getElementById('morphSub');
+		const morphTitle = document.getElementById('morphTitle');
+		const morphDesc = document.getElementById('morphDesc');
+		const morphImg = document.getElementById('morphImg');
+		const morphLinkBtn = document.getElementById('morphLinkBtn');
+		const qtyMinus = document.getElementById('qtyMinus');
+		const qtyPlus = document.getElementById('qtyPlus');
+		const qtyVal = document.getElementById('qtyVal');
+		const totalPriceEl = document.getElementById('totalPrice');
+		const morphBuyBtn = document.getElementById('morphBuyBtn');
+		const morphBuyText = document.getElementById('morphBuyText');
+
+		let currentPrice = 96000;
+		let quantity = 1;
+
+		function formatVND(amount) { return amount.toLocaleString('vi-VN') + 'đ'; }
+
+		function updateMorphTotal() {
+			const total = currentPrice * quantity;
+			if (totalPriceEl) totalPriceEl.textContent = formatVND(total);
+			if (morphBuyText) morphBuyText.textContent = `Đặt mua · ${formatVND(total)}`;
+		}
+
+		if (morphCard) {
+			const activeBtn = morphCard.querySelector('.variant-btn.active');
+			if (activeBtn && activeBtn.dataset.price) {
+				currentPrice = parseInt(activeBtn.dataset.price, 10);
+				updateMorphTotal();
+			}
+
+			morphCard.addEventListener('click', function() { if (!this.classList.contains('expanded')) this.classList.add('expanded'); });
+			closeMorphBtn.addEventListener('click', function(e) { e.stopPropagation(); morphCard.classList.remove('expanded'); });
+
+			variantBtns.forEach(btn => {
+				btn.addEventListener('click', function(e) {
+					e.stopPropagation();
+					variantBtns.forEach(b => b.classList.remove('active'));
+					this.classList.add('active');
+
+					morphCard.style.setProperty('--glow-color', this.dataset.color);
+					morphCard.style.setProperty('--glow-rgb', this.dataset.rgb);
+
+					morphSub.textContent = this.dataset.sub;
+					morphTitle.textContent = this.dataset.title;
+					morphDesc.textContent = this.dataset.desc;
+					morphLinkBtn.href = this.dataset.link;
+
+					if (this.dataset.price) {
+						currentPrice = parseInt(this.dataset.price, 10);
+						updateMorphTotal();
+					}
+
+					morphImg.style.transform = 'scale(0.85)';
+					morphImg.style.opacity = '0.4';
+					setTimeout(() => {
+						morphImg.src = this.dataset.img;
+						morphImg.style.transform = 'scale(1)';
+						morphImg.style.opacity = '1';
+					}, 150);
+				});
+			});
+
+			qtyMinus.addEventListener('click', function(e) { e.stopPropagation(); if (quantity > 1) { quantity--; qtyVal.textContent = quantity; updateMorphTotal(); } });
+			qtyPlus.addEventListener('click', function(e) { e.stopPropagation(); quantity++; qtyVal.textContent = quantity; updateMorphTotal(); });
+
+			morphBuyBtn.addEventListener('click', function(e) {
+				e.stopPropagation();
+				openOrderPopup(morphTitle.textContent, currentPrice, quantity);
+			});
+		}
+
+		// 4. POPUP ĐẶT HÀNG NHANH & CẬP NHẬT PHÍ SHIP TỰ ĐỘNG
+		const orderModal = document.getElementById('orderModal');
+		const closeOrderModal = document.getElementById('closeOrderModal');
+		let modalUnitPrice = 0;
+		let modalQty = 1;
+
+		function updateModalSummary() {
+			const total = modalUnitPrice * modalQty;
+			document.getElementById('modalProdQty').textContent = modalQty;
+			document.getElementById('modalProdTotal').textContent = formatVND(total);
+			document.getElementById('order_soLuong').value = modalQty;
+			document.getElementById('order_tongTien').value = formatVND(total);
+
+			const shipNoteEl = document.getElementById('modalShipNote');
+			if (shipNoteEl) {
+				if (total > 500000) {
+					shipNoteEl.innerHTML = '<i class="ti ti-truck-delivery text-green me-1"></i><strong>Miễn phí vận chuyển toàn quốc</strong> (Đơn hàng trên 500.000đ).';
+				} else {
+					shipNoteEl.innerHTML = '<i class="ti ti-truck-delivery text-green me-1"></i>Chưa gồm phí vận chuyển (Nhất Tín Logistics tính theo khu vực; <strong>Miễn phí ship</strong> đơn trên 500.000đ).';
+				}
+			}
+		}
+
+		function openOrderPopup(prodName, unitPrice, initQty) {
+			modalUnitPrice = unitPrice;
+			modalQty = initQty;
+			document.getElementById('modalProdName').textContent = prodName;
+			document.getElementById('order_sanPham').value = prodName;
+			document.getElementById('order_donGia').value = formatVND(unitPrice);
+			updateModalSummary();
+			orderModal.classList.add('active');
+		}
+
+		document.getElementById('modalQtyMinus').addEventListener('click', () => { if (modalQty > 1) { modalQty--; updateModalSummary(); } });
+		document.getElementById('modalQtyPlus').addEventListener('click', () => { modalQty++; updateModalSummary(); });
+
+		document.querySelectorAll('.quick-buy-btn').forEach(btn => {
+			btn.addEventListener('click', function() {
+				openOrderPopup(this.dataset.name, parseInt(this.dataset.price, 10), 1);
+			});
+		});
+
+		closeOrderModal.addEventListener('click', () => orderModal.classList.remove('active'));
+		orderModal.addEventListener('click', (e) => { if (e.target === orderModal) orderModal.classList.remove('active'); });
+
+		// 5. KHUNG CHAT TRỢ LÝ AI (ĐÃ VÁ XSS & GIỚI HẠN 30 TIN NHẮN)
+		const CHAT_KEY = "bpv_chat_history";
+		const aiChatOverlay = document.getElementById('aiChatOverlay');
+		const aiChatMessages = document.getElementById('aiChatMessages');
+		const aiChatInputText = document.getElementById('aiChatInputText');
+		const aiChatSendBtn = document.getElementById('aiChatSendBtn');
+		const closeAiChat = document.getElementById('closeAiChat');
+
+		let currentUserId = localStorage.getItem('bpv_user_id');
+		if (!currentUserId) {
+			currentUserId = 'khach_web_' + Date.now();
+			localStorage.setItem('bpv_user_id', currentUserId);
+		}
+
+		function escapeHtml(str) {
+			const div = document.createElement('div');
+			div.textContent = str;
+			return div.innerHTML;
+		}
+
+		function addChatMessage(sender, text, isSave = true) {
+			const msgDiv = document.createElement('div');
+			msgDiv.className = `ai-msg ${sender}`;
+			if (sender === 'bot') {
+				msgDiv.innerHTML = escapeHtml(String(text)).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+			} else {
+				msgDiv.textContent = String(text);
+			}
+			aiChatMessages.appendChild(msgDiv);
+			aiChatMessages.scrollTop = aiChatMessages.scrollHeight;
+
+			if (isSave) {
+				let messages = [];
+				try {
+					const history = localStorage.getItem(CHAT_KEY);
+					messages = history ? JSON.parse(history) : [];
+				} catch (e) { messages = []; }
+				messages.push({ sender: sender, text: String(text) });
+				if (messages.length > 30) messages = messages.slice(-30);
+				localStorage.setItem(CHAT_KEY, JSON.stringify(messages));
+			}
+		}
+
+		function renderChatHistoryOrWelcome() {
+			aiChatMessages.innerHTML = '';
+			try {
+				const savedHistory = localStorage.getItem(CHAT_KEY);
+				if (savedHistory) {
+					const messages = JSON.parse(savedHistory);
+					if (Array.isArray(messages) && messages.length > 0) {
+						messages.forEach(msg => addChatMessage(msg.sender, msg.text, false));
+						return;
+					}
+				}
+			} catch (e) {}
+			addChatMessage('bot', "Xin chào! Mình là trợ lý của CÔNG TY TNHH B.P.V. Mình có thể hỗ trợ thông tin sản phẩm hay đặt hàng cho bạn?", false);
+		}
+
+		closeAiChat.addEventListener('click', () => aiChatOverlay.classList.remove('active'));
+
+		async function sendChatMessage() {
+			const text = aiChatInputText.value.trim();
+			if (!text) return;
+
+			addChatMessage('user', text);
+			aiChatInputText.value = '';
+			aiChatInputText.disabled = true;
+			aiChatSendBtn.disabled = true;
+
+			const typingId = 'typing-' + Date.now();
+			const typingDiv = document.createElement('div');
+			typingDiv.className = 'ai-msg bot';
+			typingDiv.id = typingId;
+			typingDiv.innerHTML = '<i class="ti ti-dots ti-spin"></i> Bạn đợi B.P.V một chút nhé...';
+			aiChatMessages.appendChild(typingDiv);
+			aiChatMessages.scrollTop = aiChatMessages.scrollHeight;
+
+			try {
+				const response = await fetch('https://bot-webste.onrender.com/api/chat', {
+					method: 'POST',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({ user_id: currentUserId, message: text })
+				});
+				const data = await response.json();
+				const typingEl = document.getElementById(typingId);
+				if (typingEl) typingEl.remove();
+				addChatMessage('bot', data.reply || "Cảm ơn bạn, B.P.V đã ghi nhận thông tin.");
+			} catch (error) {
+				const typingEl = document.getElementById(typingId);
+				if (typingEl) typingEl.remove();
+				addChatMessage('bot', "Hệ thống đang bận một chút, bạn vui lòng gọi Hotline +028.3519.3043 hoặc thử lại sau nhé.", false);
+			} finally {
+				aiChatInputText.disabled = false;
+				aiChatSendBtn.disabled = false;
+				aiChatInputText.focus();
+			}
+		}
+
+		aiChatSendBtn.addEventListener('click', sendChatMessage);
+		aiChatInputText.addEventListener('keypress', function(e) { if (e.key === 'Enter') sendChatMessage(); });
+
+		// 6. KIỂM TRA DỮ LIỆU & GỬI ĐƠN HÀNG SANG TRỢ LÝ AI
+		document.getElementById('formDatHangNhanh').addEventListener('submit', async function(e) {
+			e.preventDefault();
+			const hoTen = document.getElementById('order_hoTen').value.trim();
+			const soDienThoaiRaw = document.getElementById('order_soDienThoai').value.trim();
+			const soDienThoai = soDienThoaiRaw.replace(/\D/g, '');
+			const diaChi = document.getElementById('order_diaChi').value.trim();
+			const email = document.getElementById('order_email').value.trim();
+			const ghiChu = document.getElementById('order_ghiChu').value.trim();
+			const dongY = document.getElementById('order_dongY').checked;
+			const sanPham = document.getElementById('order_sanPham').value;
+			const soLuong = document.getElementById('order_soLuong').value;
+
+			if (!/^0\d{9}$/.test(soDienThoai)) {
+				Swal.fire('Số điện thoại chưa hợp lệ', 'Vui lòng nhập số điện thoại gồm đúng 10 chữ số và bắt đầu bằng số 0.', 'warning');
+				return;
+			}
+			if (diaChi.length < 10) {
+				Swal.fire('Địa chỉ chưa đầy đủ', 'Vui lòng nhập rõ Số nhà/Tên đường, Phường/Xã, Quận/Huyện và Tỉnh/Thành phố để giao hàng chính xác.', 'warning');
+				return;
+			}
+			if (!dongY) {
+				Swal.fire('Xác nhận điều khoản', 'Vui lòng tích chọn đồng ý với Điều kiện giao dịch chung & Chính sách bảo mật của B.P.V.', 'warning');
+				return;
+			}
+
+			const submitBtn = document.getElementById('submitOrderBtn');
+			const oldText = submitBtn.innerHTML;
+			submitBtn.innerHTML = '<i class="ti ti-loader ti-spin me-2"></i> ĐANG GỬI ĐƠN HÀNG...';
+			submitBtn.disabled = true;
+
+			let tinNhanChoAI = `Chào Trợ lý BPV, mình muốn chốt đơn hàng COD sau:\n`;
+			tinNhanChoAI += `- Sản phẩm: ${sanPham}\n`;
+			tinNhanChoAI += `- Số lượng: ${soLuong}\n`;
+			tinNhanChoAI += `- Người nhận: ${hoTen}\n`;
+			tinNhanChoAI += `- SĐT: ${soDienThoai}\n`;
+			tinNhanChoAI += `- Địa chỉ: ${diaChi}\n`;
+			if (email) tinNhanChoAI += `- Email: ${email}\n`;
+			if (ghiChu) tinNhanChoAI += `- Ghi chú: ${ghiChu}\n`;
+			tinNhanChoAI += `\nBạn kiểm tra tồn kho và lên mã đơn đặt hàng giúp mình nhé. Cảm ơn!`;
+
+			document.getElementById('formDatHangNhanh').reset();
+			orderModal.classList.remove('active');
+
+			renderChatHistoryOrWelcome();
+			aiChatOverlay.classList.add('active');
+			addChatMessage('user', `Đặt mua: ${sanPham} (SL: ${soLuong}) - Người nhận: ${hoTen} (${soDienThoai})`);
+
+			const typingId = 'typing-' + Date.now();
+			const typingDiv = document.createElement('div');
+			typingDiv.className = 'ai-msg bot';
+			typingDiv.id = typingId;
+			typingDiv.innerHTML = '<i class="ti ti-dots ti-spin"></i> Đang kiểm tra tồn kho và ghi nhận đơn hàng...';
+			aiChatMessages.appendChild(typingDiv);
+			aiChatMessages.scrollTop = aiChatMessages.scrollHeight;
+
+			aiChatInputText.disabled = true;
+			aiChatSendBtn.disabled = true;
+
+			try {
+				const response = await fetch('https://bot-webste.onrender.com/api/chat', {
+					method: 'POST',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({ user_id: currentUserId, message: tinNhanChoAI })
+				});
+				const data = await response.json();
+				const typingEl = document.getElementById(typingId);
+				if (typingEl) typingEl.remove();
+				addChatMessage('bot', data.reply || "Hệ thống đã ghi nhận yêu cầu đặt hàng của bạn.");
+			} catch (error) {
+				const typingEl = document.getElementById(typingId);
+				if (typingEl) typingEl.remove();
+				addChatMessage('bot', "Kết nối tạm thời gián đoạn, bạn vui lòng gọi Hotline +028.3519.3043 để nhân viên B.P.V hỗ trợ lên đơn ngay nhé.", false);
+			} finally {
+				submitBtn.innerHTML = oldText;
+				submitBtn.disabled = false;
+				aiChatInputText.disabled = false;
+				aiChatSendBtn.disabled = false;
+				aiChatInputText.focus();
+			}
+		});
+
+		const floatingChatBtn = document.getElementById('floatingChatBtn');
+		if (floatingChatBtn) {
+			floatingChatBtn.addEventListener('click', () => {
+				renderChatHistoryOrWelcome();
+				aiChatOverlay.classList.add('active');
+				setTimeout(() => { if (aiChatInputText) aiChatInputText.focus(); }, 300);
+			});
+		}
+	</script>
+	<script src="bpv-policies.js"></script>
+	<script src="bpv-stock.js"></script>
+</body>
+</html>

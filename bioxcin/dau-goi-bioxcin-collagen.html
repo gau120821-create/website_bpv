@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Dầu Gội Làm Phồng Tóc Bioxcin Collagen & Biotin (300ml) Chính Ngạch - B.P.V</title>
+
+	<!-- Favicon & Chia sẻ mạng xã hội (Open Graph) -->
+	<link rel="icon" type="image/png" href="../images/logo-bpv.png">
+	<link rel="apple-touch-icon" href="../images/logo-bpv.png">
+	<meta name="description" content="Công ty TNHH B.P.V - Nhà nhập khẩu và phân phối chính ngạch các thương hiệu chăm sóc cá nhân Beauty Formulas (Anh Quốc), Bioxcin (Thổ Nhĩ Kỳ) và Body&Mind tại Việt Nam.">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Công ty TNHH B.P.V">
+	<meta property="og:title" content="CÔNG TY TNHH B.P.V - Phân Phối Chính Ngạch Beauty Formulas, Bioxcin & Body&Mind">
+	<meta property="og:description" content="Hệ thống phân phối sản phẩm chăm sóc tóc và cơ thể nhập khẩu chính ngạch. Giá niêm yết đã bao gồm VAT, giao hàng COD toàn quốc.">
+	<meta property="og:url" content="https://bpvco.vn/">
+	<meta property="og:image" content="https://bpvco.vn/images/logo-bpv.png">
+	
+	<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons@latest/iconfont/tabler-icons.min.css">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.3/dist/sweetalert2.min.css">
+	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.3/dist/sweetalert2.all.min.js"></script>
+
+	<style>
+		html { scroll-behavior: smooth; }
+		:root {
+			--primary-plum: #8B1A2B;
+			--primary-plum-light: #ff6b81;
+			--primary-green: #00ff88;
+			--primary-dark: #008542;
+			--bg-dark: #050505;
+			--text-light: #e0e0e0;
+			--font-main: 'Open Sans', sans-serif;
+		}
+		body { font-family: var(--font-main); background-color: var(--bg-dark); color: var(--text-light); margin: 0; overflow-x: hidden; }
+		h1, h2, h3, h4, h5, h6 { font-weight: 700; color: #ffffff; }
+
+		.liquid-bg { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -999; background-color: #030303; overflow: hidden; }
+		.blob { position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.5; animation: floatBlob 15s infinite alternate cubic-bezier(0.4, 0, 0.2, 1); }
+		.blob-1 { background: #8B1A2B; width: 45vw; height: 45vw; top: -10%; left: -10%; }
+		.blob-2 { background: #004F98; width: 40vw; height: 40vw; bottom: -10%; right: -5%; animation-delay: -5s; }
+		.blob-3 { background: #008542; width: 35vw; height: 35vw; top: 30%; left: 30%; animation-delay: -10s; }
+		@keyframes floatBlob { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(10vw, 15vh) scale(1.2); } }
+
+		.glass-panel {
+			background: rgba(20, 20, 25, 0.4) !important;
+			backdrop-filter: blur(24px) saturate(120%); -webkit-backdrop-filter: blur(24px) saturate(120%);
+			border: 1px solid rgba(255, 255, 255, 0.1) !important;
+			border-top: 1px solid rgba(255, 255, 255, 0.2) !important;
+			border-left: 1px solid rgba(255, 255, 255, 0.15) !important;
+			box-shadow: 0 30px 60px rgba(0,0,0,0.6) !important;
+			border-radius: 24px; color: #fff; overflow: hidden;
+		}
+		.text-plum { color: var(--primary-plum-light) !important; text-shadow: 0 0 10px rgba(139, 26, 43, 0.4); }
+		.text-green { color: var(--primary-green) !important; text-shadow: 0 0 10px rgba(0, 255, 136, 0.4); }
+
+		header { position: sticky; top: 0; z-index: 999; background: rgba(15, 15, 20, 0.8) !important; backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,0.1); padding: 15px 0; }
+		header a { color: #fff; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; transition: 0.3s; }
+		header a:hover { color: var(--primary-plum-light); }
+
+		.main-image { width: 100%; aspect-ratio: 1/1; object-fit: contain; border-radius: 16px; margin-bottom: 15px; background-color: #ffffff; padding: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+		.thumbnail { width: 70px; height: 70px; object-fit: contain; border-radius: 12px; cursor: pointer; padding: 5px; transition: all 0.3s; background-color: #ffffff; border: 2px solid transparent; opacity: 0.6; }
+		.thumbnail:hover, .thumbnail.active { border-color: var(--primary-plum-light); opacity: 1; transform: translateY(-3px); box-shadow: 0 5px 15px rgba(139, 26, 43, 0.35); }
+
+		.btn-plum-full { background: linear-gradient(135deg, #5a101c, var(--primary-plum)); color: #fff; border: none; font-weight: 700; border-radius: 30px; padding: 15px 30px; box-shadow: 0 0 15px rgba(139, 26, 43, 0.4); transition: 0.3s; }
+		.btn-plum-full:hover { background: var(--primary-plum); color: #fff; box-shadow: 0 0 25px rgba(255, 107, 129, 0.5); transform: scale(1.01); }
+
+		.product-info ul { padding-left: 20px; color: #cbd5e1; line-height: 1.8; }
+		.product-info p { color: #cbd5e1; line-height: 1.8; }
+		.product-info strong { color: #ffffff; font-weight: 600; }
+		.legal-price-box { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; }
+		.legal-price-box .vat-note { color: #cbd5e1 !important; }
+		.legal-price-box .legal-meta, .legal-price-box .legal-meta div { color: #f1f5f9 !important; }
+
+		.modal-close-circle { width: 34px; height: 34px; border-radius: 50%; background: rgba(255, 255, 255, 0.1) !important; color: #ffffff !important; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
+		.modal-close-circle:hover { background: var(--primary-green) !important; color: #000 !important; }
+
+		footer { background: rgba(15, 17, 23, 0.95); backdrop-filter: blur(20px); border-top: 1px solid rgba(255, 255, 255, 0.12); padding: 55px 0 25px; margin-top: 80px; }
+		footer .footer-logo { filter: brightness(0) invert(1); transition: 0.3s; }
+		footer h5, footer p, footer li, footer span, footer strong, footer a, .footer-copy { color: #f1f5f9 !important; opacity: 1 !important; }
+		footer a:hover { color: var(--primary-plum-light) !important; }
+		.policy-links li { margin-bottom: 9px; }
+		.policy-links a { text-decoration: none; font-size: 0.9rem; transition: all 0.3s ease; display: inline-block; }
+		.policy-links a:hover { transform: translateX(5px); }
+
+		.policy-modal-overlay {
+			position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+			background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(10px);
+			z-index: 10050; display: flex; align-items: center; justify-content: center;
+			opacity: 0; visibility: hidden; transition: all 0.3s ease;
+		}
+		.policy-modal-overlay.active { opacity: 1; visibility: visible; }
+		.policy-modal-box {
+			width: 92%; max-width: 720px; max-height: 82vh;
+			display: flex; flex-direction: column; padding: 32px 35px;
+			background: rgba(22, 24, 30, 0.97) !important; border: 1px solid rgba(0, 255, 136, 0.3) !important;
+			box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8); border-radius: 24px; color: #fff;
+		}
+		.policy-modal-body { overflow-y: auto; padding-right: 12px; line-height: 1.75; font-size: 0.95rem; color: #f1f5f9; text-align: justify; }
+		.policy-modal-body h6 { color: var(--primary-green); font-weight: 700; margin-top: 18px; margin-bottom: 8px; }
+
+		body.light-mode { background-color: #f4f7f9; color: #333; }
+		body.light-mode .liquid-bg { background-color: #eef2f5; }
+		body.light-mode .glass-panel, body.light-mode header { background: rgba(255, 255, 255, 0.85) !important; border: 1px solid rgba(255, 255, 255, 0.92) !important; box-shadow: 0 10px 30px rgba(0,0,0,0.08) !important; }
+		body.light-mode h1, body.light-mode h5, body.light-mode .text-white { color: #1a1a1a !important; text-shadow: none !important; }
+		body.light-mode .product-info p, body.light-mode .product-info ul { color: #4a4a4a !important; }
+		body.light-mode .product-info strong { color: #222222 !important; }
+		body.light-mode .legal-price-box { background: rgba(0, 0, 0, 0.03) !important; border: 1px solid rgba(0, 0, 0, 0.1) !important; }
+		body.light-mode .legal-price-box .vat-note { color: #555555 !important; }
+		body.light-mode .legal-price-box .legal-meta, body.light-mode .legal-price-box .legal-meta div { color: #222222 !important; }
+		body.light-mode .modal-close-circle { background: #f1f5f9 !important; color: #333333 !important; }
+		body.light-mode .modal-close-circle:hover { background: var(--primary-dark) !important; color: #ffffff !important; }
+		body.light-mode header a { color: #333 !important; }
+		body.light-mode header a:hover { color: var(--primary-plum) !important; }
+		body.light-mode .text-plum { color: var(--primary-plum) !important; text-shadow: none !important; }
+		body.light-mode .text-green { color: var(--primary-dark) !important; text-shadow: none !important; }
+		body.light-mode .thumbnail:hover, body.light-mode .thumbnail.active { border-color: var(--primary-plum); }
+		body.light-mode .btn-plum-full { background: var(--primary-plum) !important; color: #fff !important; box-shadow: 0 10px 20px rgba(139, 26, 43, 0.2) !important; }
+		body.light-mode footer { background: #ffffff !important; border-top: 1px solid rgba(0, 0, 0, 0.1) !important; }
+		body.light-mode footer .footer-logo { filter: brightness(0) saturate(100%) !important; }
+		body.light-mode footer h5, body.light-mode footer p, body.light-mode footer li, body.light-mode footer span, body.light-mode footer strong, body.light-mode footer a, body.light-mode .footer-copy { color: #334155 !important; }
+		body.light-mode footer a:hover { color: var(--primary-plum) !important; font-weight: 600; }
+		body.light-mode .policy-modal-box { background: #ffffff !important; color: #2c3e50 !important; border-color: rgba(0, 133, 66, 0.25) !important; }
+		body.light-mode .policy-modal-body { color: #2c3e50 !important; }
+		body.light-mode .policy-modal-body h6 { color: var(--primary-dark) !important; }
+
+		@media (max-width: 991px) {
+			.blob { width: 70vw; height: 70vw; animation: floatBlobMobile 7s infinite alternate ease-in-out !important; }
+			.blob-1 { top: -5%; left: -10%; } .blob-2 { bottom: -5%; right: -10%; animation-delay: -3s; } .blob-3 { top: 40%; left: 10%; animation-delay: -6s; }
+		}
+		@keyframes floatBlobMobile { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(15vw, -10vh) scale(1.1); } 100% { transform: translate(-10vw, 15vh) scale(1.2); } }
+	</style>
+</head>
+<body>
+	<div class="liquid-bg">
+		<div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div>
+	</div>
+
+	<header>
+		<div class="container d-flex justify-content-between align-items-center">
+			<a href="../danh-muc-bioxcin.html" onclick="sessionStorage.setItem('lastProduct', 'dau-goi-bioxcin-collagen')" class="back-btn"><i class="ti ti-arrow-left fs-5 me-2"></i> Trở về Danh mục Bioxcin</a>
+			<button id="themeToggle" type="button" class="btn border-0" style="color: #fff;" title="Đổi giao diện Sáng / Tối"><i class="ti ti-sun fs-5"></i></button>
+		</div>
+	</header>
+
+	<div class="container py-5">
+		<div class="glass-panel p-4 p-md-5">
+			<div class="row">
+				<div class="col-md-5 mb-4 mb-md-0" id="gallery-container">
+					<img id="featured-image" src="../images/bioxcin/dau-goi-phong-toc-colagen/dau-goi-ngan-rung-toc.jpg" alt="Dầu Gội Làm Phồng Tóc Bioxcin Collagen & Biotin 300ml" class="main-image">
+					<div class="d-flex flex-wrap justify-content-center gap-2">
+						<img src="../images/bioxcin/dau-goi-phong-toc-colagen/dau-goi-ngan-rung-toc.jpg" alt="Ảnh 1" class="thumbnail active" onclick="changeImage('../images/bioxcin/dau-goi-phong-toc-colagen/dau-goi-ngan-rung-toc.jpg', this)">
+						<img src="../images/bioxcin/dau-goi-phong-toc-colagen/dau-goi-ngan-rung-toc5.jpg" alt="Ảnh 2" class="thumbnail" onclick="changeImage('../images/bioxcin/dau-goi-phong-toc-colagen/dau-goi-ngan-rung-toc5.jpg', this)">
+						<img src="../images/bioxcin/dau-goi-phong-toc-colagen/dau-goi-ngan-rung-toc6.jpg" alt="Ảnh 3" class="thumbnail" onclick="changeImage('../images/bioxcin/dau-goi-phong-toc-colagen/dau-goi-ngan-rung-toc6.jpg', this)">
+						<img src="../images/bioxcin/dau-goi-phong-toc-colagen/dau-goi-ngan-rung-toc1.jpg" alt="Ảnh 4" class="thumbnail" onclick="changeImage('../images/bioxcin/dau-goi-phong-toc-colagen/dau-goi-ngan-rung-toc1.jpg', this)">
+						<img src="../images/bioxcin/dau-goi-phong-toc-colagen/dau-goi-ngan-rung-toc2.jpg" alt="Ảnh 5" class="thumbnail" onclick="changeImage('../images/bioxcin/dau-goi-phong-toc-colagen/dau-goi-ngan-rung-toc2.jpg', this)">
+						<img src="../images/bioxcin/dau-goi-phong-toc-colagen/dau-goi-ngan-rung-toc3.jpg" alt="Ảnh 6" class="thumbnail" onclick="changeImage('../images/bioxcin/dau-goi-phong-toc-colagen/dau-goi-ngan-rung-toc3.jpg', this)">
+					</div>
+				</div>
+
+				<div class="col-md-7 ps-md-5 product-info">
+					<p class="text-plum fw-bold mb-1" style="letter-spacing: 2px; font-size: 0.9rem;">BIOXCIN</p>
+					<h1 class="fw-bold mb-3">Dầu Gội Làm Phồng Tóc - Volumizing Shampoo Collagen &amp; Biotin (300ml)</h1>
+
+					<p class="lead text-white mb-4">Giải pháp chăm sóc cho mái tóc mỏng xẹp, dễ gãy rụng với Collagen thủy phân, Biotin và phức hợp thảo dược Biocomplex B11 giúp làm sạch dịu nhẹ, tạo độ phồng tự nhiên cho mái tóc dày mượt, chắc khỏe.</p>
+
+					<!-- KHỐI THÔNG TIN NHÃN HÀNG HÓA CHUẨN NGHỊ ĐỊNH 43/2017 & 85/2021 -->
+					<div class="p-3 mb-4 legal-price-box">
+						<div class="d-flex flex-wrap align-items-baseline gap-2 mb-2">
+							<span class="fs-3 fw-bold text-plum">280.000đ</span>
+							<span class="small vat-note">(Giá bán lẻ niêm yết – Đã bao gồm thuế VAT, chưa gồm phí vận chuyển)</span>
+						</div>
+						<div class="small legal-meta" style="line-height: 1.85;">
+							<div><strong>Thương hiệu:</strong> Bioxcin</div>
+							<div><strong>Tên sản phẩm công bố:</strong> BIOXCIN COLLAGEN & BIOTIN VOLUMIZING SHAMPOO FOR HAIR LOSS (300ml)</div>
+							<div><strong>Số tiếp nhận Phiếu công bố mỹ phẩm:</strong> 324170/26/CBMP-QLD (Cục Quản lý Dược – Bộ Y tế cấp ngày 22/05/2026)</div>
+							<div><strong>Xuất xứ:</strong> Thổ Nhĩ Kỳ (Turkey)</div>
+							<div><strong>Nhà sản xuất:</strong> Biota Bitkisel İlaç ve Kozmetik Laboratuarları Anonim Şirketi (Thổ Nhĩ Kỳ)</div>
+							<div><strong>Thành phần / Hoạt chất chính:</strong> Collagen thủy phân (Hydrolyzed Collagen), Biotin, Biotinoyl Tripeptide-1, phức hợp thảo dược Biocomplex B11, Keratin thủy phân, Panthenol và Niacinamide; không chứa Paraben (xem chi tiết thành phần trên nhãn phụ sản phẩm)</div>
+							<div><strong>Quy cách đóng gói:</strong> Chai 300ml / hộp</div>
+							<div><strong>Đơn vị nhập khẩu &amp; chịu trách nhiệm về hàng hóa:</strong> Công ty TNHH B.P.V (L18-11-13, Tầng 18, Tòa nhà Vincom Center Đồng Khởi, 72 Lê Thánh Tôn, Phường Sài Gòn, TP. Hồ Chí Minh)</div>
+							<div><strong>Tình trạng:</strong> Còn hàng</div>
+						</div>
+					</div>
+					<hr style="border-color: rgba(255,255,255,0.1);">
+
+					<h5 class="fw-bold text-white mt-4">Đặc điểm nổi bật:</h5>
+					<ul>
+						<li>Sự kết hợp giữa <strong>Collagen thủy phân &amp; Biotin</strong> giúp nuôi dưỡng cấu trúc sợi tóc, nâng chân tóc tức thì và tạo độ bồng bềnh tự nhiên.</li>
+						<li>Tích hợp phức hợp <strong>Biocomplex B11 &amp; Biotinoyl Tripeptide-1</strong> hỗ trợ cải thiện tình trạng tóc dễ gãy rụng, cho mái tóc mềm mượt, chắc khỏe.</li>
+						<li>Đã kiểm nghiệm da liễu, không chứa Paraben, phù hợp sử dụng hằng ngày cho tóc mỏng yếu.</li>
+						<li>Miễn phí vận chuyển toàn quốc cho đơn hàng trên 500.000đ.</li>
+					</ul>
+
+					<h5 class="fw-bold text-white mt-4">Hướng dẫn sử dụng, bảo quản &amp; lưu ý an toàn:</h5>
+					<ul>
+						<li><strong>Cách dùng:</strong> Làm ướt tóc, lấy lượng dầu gội vừa đủ thoa đều lên tóc và da đầu, massage nhẹ nhàng vùng chân tóc trong 1–2 phút, sau đó gội sạch lại với nước. Có thể sử dụng hằng ngày.</li>
+						<li><strong>Bảo quản:</strong> Đậy kín nắp sau khi sử dụng, để nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và xa tầm tay trẻ em.</li>
+						<li><strong>Lưu ý an toàn:</strong> Chỉ sử dụng ngoài da. Tránh để sản phẩm tiếp xúc trực tiếp với mắt; nếu dính vào mắt, rửa sạch ngay bằng nước sạch. Ngưng sử dụng nếu da đầu có dấu hiệu kích ứng.</li>
+					</ul>
+
+					<div class="mt-4 mb-4">
+						<h5 class="fw-bold text-plum mb-3"><i class="ti ti-video me-2"></i>Video Mô Tả Sản Phẩm:</h5>
+						<video width="100%" controls muted loop playsinline preload="metadata" style="border-radius: 12px; box-shadow: 0 10px 20px rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1);">
+							<source src="../images/bioxcin/dau-goi-phong-toc-colagen/video-bioxcin-collagen.mp4" type="video/mp4">
+							Trình duyệt của bạn không hỗ trợ hiển thị video.
+						</video>
+					</div>
+
+					<div class="mt-4">
+						<button type="button" class="btn btn-plum-full w-100 fs-5 detail-buy-btn" data-name="Dầu Gội Phồng Tóc Collagen" data-price="280000">
+							<i class="ti ti-shopping-cart me-2"></i>ĐẶT MUA NGAY (COD)
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- FOOTER CHUẨN PHÁP LÝ BỘ CÔNG THƯƠNG & GCN ĐKDN LẦN 10 -->
+	<footer>
+		<div class="container">
+			<div class="row g-4 align-items-start pb-4 border-bottom border-secondary border-opacity-25">
+				<div class="col-lg-5">
+					<img src="../images/logo-bpv.png" alt="BPV Logo" height="42" class="mb-3 footer-logo">
+					<h5 class="fw-bold mb-2">CÔNG TY TNHH B.P.V</h5>
+					<p class="small mb-1"><i class="ti ti-id me-2"></i><strong>Mã số doanh nghiệp:</strong> 0303004765 (Nơi cấp: Phòng ĐKKD – Sở Kế hoạch và Đầu tư TP.HCM; Cấp lần đầu: 09/07/2003, thay đổi lần 10: 18/02/2025)</p>
+					<p class="small mb-1"><i class="ti ti-user-check me-2"></i><strong>Người đại diện theo pháp luật:</strong> Phạm Khánh Châu – Chức danh: Giám đốc</p>
+					<p class="small mb-1"><i class="ti ti-map-pin me-2"></i><strong>Địa chỉ:</strong> L18-11-13, Tầng 18, Tòa nhà Vincom Center Đồng Khởi, 72 Lê Thánh Tôn, Phường Sài Gòn, TP. Hồ Chí Minh <em>(Theo GCN ĐKDN trước sáp nhập: Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh)</em></p>
+					<p class="small mb-0"><i class="ti ti-phone me-2"></i><strong>Điện thoại:</strong> +028.3519.3043 | <i class="ti ti-mail ms-2 me-1"></i><strong>Email:</strong> pkd.bpv@bpvco.vn</p>
+				</div>
+				<div class="col-lg-3">
+					<h5 class="fw-bold mb-3 fs-6">HỆ THỐNG</h5>
+					<ul class="list-unstyled mb-0" style="font-size: 0.9rem;">
+						<li class="mb-2"><a href="../index.html" class="text-decoration-none">Trang chủ</a></li>
+						<li class="mb-2"><a href="../danh-muc-beauty.html" class="text-decoration-none">Danh mục Beauty Formulas</a></li>
+						<li class="mb-2"><a href="../danh-muc-bioxcin.html" class="text-decoration-none text-plum">Danh mục Bioxcin</a></li>
+						<li class="mb-2"><a href="../danh-muc-bodymind.html" class="text-decoration-none">Danh mục Body&amp;Mind</a></li>
+						<li class="mb-2"><a href="../chinh-sach-dai-ly.html" class="text-decoration-none">Chính sách đại lý</a></li>
+						<li class="mb-0"><a href="../dich-vu-tmdt.html" class="text-decoration-none">Hỗ trợ đối tác TMĐT</a></li>
+					</ul>
+				</div>
+				<div class="col-lg-4">
+					<h5 class="fw-bold mb-3 fs-6">CHÍNH SÁCH &amp; QUY ĐỊNH</h5>
+					<ul class="list-unstyled mb-0 policy-links">
+						<li><a href="#dieu-kien-giao-dich" onclick="openPolicyModal('terms'); return false;">Điều kiện giao dịch chung</a></li>
+						<li><a href="#chinh-sach-bao-mat" onclick="openPolicyModal('privacy'); return false;">Chính sách bảo mật thông tin</a></li>
+						<li><a href="#chinh-sach-thanh-toan" onclick="openPolicyModal('payment'); return false;">Chính sách thanh toán</a></li>
+						<li><a href="#chinh-sach-van-chuyen" onclick="openPolicyModal('shipping'); return false;">Chính sách vận chuyển &amp; giao nhận</a></li>
+						<li><a href="#chinh-sach-kiem-hang" onclick="openPolicyModal('inspection'); return false;">Chính sách kiểm hàng</a></li>
+						<li><a href="#chinh-sach-doi-tra" onclick="openPolicyModal('return'); return false;">Chính sách đổi trả và hoàn tiền</a></li>
+					</ul>
+				</div>
+			</div>
+			<div class="row pt-4 align-items-center">
+				<div class="col-md-8 small footer-copy">© 2026 Công ty TNHH B.P.V. Bảo lưu mọi quyền. Giá sản phẩm trên website đã bao gồm thuế VAT.</div>
+				<div class="col-md-4 text-md-end mt-3 mt-md-0">
+					<!-- Chỉ gắn logo Đã Thông Báo Bộ Công Thương sau khi hồ sơ trên online.gov.vn được duyệt -->
+				</div>
+			</div>
+		</div>
+	</footer>
+
+	<!-- POPUP 6 CHÍNH SÁCH BỘ CÔNG THƯƠNG (DUY NHẤT 1 KHỐI) -->
+	<div class="policy-modal-overlay" id="policyModal">
+		<div class="policy-modal-box glass-panel">
+			<div class="d-flex justify-content-between align-items-center border-bottom border-secondary border-opacity-25 pb-3 mb-3">
+				<h4 class="mb-0 text-green fw-bold" id="policyModalTitle">Tiêu đề chính sách</h4>
+				<button type="button" class="btn border-0 p-0 modal-close-circle" id="closePolicyModal">
+					<i class="ti ti-x fs-5"></i>
+				</button>
+			</div>
+			<div class="policy-modal-body" id="policyModalContent"></div>
+		</div>
+	</div>
+
+	<script>
+		function changeImage(imageSrc, element) {
+			document.getElementById('featured-image').src = imageSrc;
+			const thumbnails = document.getElementsByClassName('thumbnail');
+			for (let i = 0; i < thumbnails.length; i++) { thumbnails[i].classList.remove('active'); }
+			element.classList.add('active');
+		}
+		document.addEventListener("DOMContentLoaded", function() {
+			const gallery = document.getElementById('gallery-container');
+			const thumbnails = document.querySelectorAll('.thumbnail');
+			if (!gallery || thumbnails.length === 0) return;
+			let currentIndex = 0;
+			let autoPlayInterval;
+			function nextImage() {
+				currentIndex = (currentIndex + 1) % thumbnails.length;
+				changeImage(thumbnails[currentIndex].getAttribute('src'), thumbnails[currentIndex]);
+			}
+			function startAutoPlay() { autoPlayInterval = setInterval(nextImage, 3000); }
+			function stopAutoPlay() { clearInterval(autoPlayInterval); }
+			startAutoPlay();
+			gallery.addEventListener('mouseenter', stopAutoPlay);
+			gallery.addEventListener('mouseleave', startAutoPlay);
+			thumbnails.forEach((thumb, index) => { thumb.addEventListener('click', () => { currentIndex = index; }); });
+		});
+
+		const themeToggleBtn = document.getElementById('themeToggle');
+		const themeIcon = themeToggleBtn.querySelector('i');
+		if (localStorage.getItem('theme') === 'light') {
+			document.body.classList.add('light-mode');
+			themeIcon.classList.replace('ti-sun', 'ti-moon');
+			themeToggleBtn.style.color = "#333";
+		}
+		themeToggleBtn.addEventListener('click', () => {
+			document.body.classList.toggle('light-mode');
+			if (document.body.classList.contains('light-mode')) {
+				localStorage.setItem('theme', 'light');
+				themeIcon.classList.replace('ti-sun', 'ti-moon');
+				themeToggleBtn.style.color = "#333";
+			} else {
+				localStorage.setItem('theme', 'dark');
+				themeIcon.classList.replace('ti-moon', 'ti-sun');
+				themeToggleBtn.style.color = "#fff";
+			}
+		});
+
+		if (window.innerWidth > 991) {
+			const blobs = document.querySelectorAll('.blob');
+			blobs.forEach(blob => { blob.style.animation = 'none'; blob.style.transition = 'transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1)'; });
+			document.addEventListener("mousemove", function(e) {
+				const xAxis = (window.innerWidth / 2 - e.clientX) / 10;
+				const yAxis = (window.innerHeight / 2 - e.clientY) / 10;
+				const blob1 = document.querySelector('.blob-1'); const blob2 = document.querySelector('.blob-2'); const blob3 = document.querySelector('.blob-3');
+				if (blob1) blob1.style.transform = `translate(${xAxis * 2}px, ${yAxis * 2}px) scale(1.1)`;
+				if (blob2) blob2.style.transform = `translate(${xAxis * -3}px, ${yAxis * -3}px) scale(1.15)`;
+				if (blob3) blob3.style.transform = `translate(${xAxis * 4}px, ${yAxis * -2}px) scale(1.05)`;
+			});
+		}
+	</script>
+	<script src="../bpv-policies.js"></script>
+	<script src="../bpv-stock.js"></script>
+	<script src="../bpv-detail-order.js"></script>
+</body>
+</html>

@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>B.P.V - Nhập Khẩu &amp; Phân Phối Chính Ngạch Beauty Formulas, Bioxcin, Body&amp;Mind</title>
+
+	<!-- Favicon & Chia sẻ mạng xã hội (Open Graph) -->
+	<link rel="icon" type="image/png" href="images/logo-bpv.png">
+	<link rel="apple-touch-icon" href="images/logo-bpv.png">
+	<meta name="description" content="Công ty TNHH B.P.V - Nhà nhập khẩu và phân phối chính ngạch các thương hiệu chăm sóc cá nhân Beauty Formulas (Anh Quốc), Bioxcin (Thổ Nhĩ Kỳ) và Body&Mind tại Việt Nam.">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Công ty TNHH B.P.V">
+	<meta property="og:title" content="CÔNG TY TNHH B.P.V - Phân Phối Chính Ngạch Beauty Formulas, Bioxcin & Body&Mind">
+	<meta property="og:description" content="Hệ thống phân phối sản phẩm chăm sóc tóc và cơ thể nhập khẩu chính ngạch. Giá niêm yết đã bao gồm VAT, giao hàng COD toàn quốc.">
+	<meta property="og:url" content="https://bpvco.vn/">
+	<meta property="og:image" content="https://bpvco.vn/images/logo-bpv.png">
+
+	<!-- Các thư viện bên ngoài (Font chữ, Bootstrap, Icon, SweetAlert, Swiper) -->
+	<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons@latest/iconfont/tabler-icons.min.css">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.3/dist/sweetalert2.min.css">
+	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.3/dist/sweetalert2.all.min.js"></script>
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+	<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+	<style>
+		/* ======================================================== */
+		/* --- PHẦN 1: CÀI ĐẶT BIẾN MÀU SẮC & NỀN ĐƠN SẮC ĐEN --- */
+		/* ======================================================== */
+		html { scroll-behavior: smooth; }
+		:root {
+			--primary-green: #00ff88;
+			--primary-dark: #008542;
+			--bg-dark: #000000;
+			--text-light: #e0e0e0;
+			--font-main: 'Open Sans', sans-serif;
+		}
+
+		body {
+			font-family: var(--font-main);
+			background: #000000 !important; /* Nền tối: Đen thuần 1 màu */
+			color: var(--text-light);
+			margin: 0;
+			overflow-x: hidden;
+		}
+
+		h1, h2, h3, h4, h5, h6 { font-weight: 700; color: #ffffff; }
+
+		/* ======================================================== */
+		/* --- PHẦN 2: KHUNG THẺ (GLASS PANEL) --- */
+		/* ======================================================== */
+		.glass-panel {
+			background: rgba(20, 20, 25, 0.75) !important;
+			backdrop-filter: blur(24px) saturate(120%);
+			-webkit-backdrop-filter: blur(24px) saturate(120%);
+			border: 1px solid rgba(255, 255, 255, 0.12) !important;
+			border-top: 1px solid rgba(255, 255, 255, 0.2) !important;
+			border-left: 1px solid rgba(255, 255, 255, 0.15) !important;
+			box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7) !important;
+			border-radius: 24px;
+			color: #fff;
+			overflow: hidden;
+			transition: all 0.4s ease;
+		}
+		.glass-panel:hover {
+			border: 1px solid rgba(0, 255, 136, 0.35) !important;
+			box-shadow: 0 25px 50px rgba(0, 255, 136, 0.12) !important;
+			transform: translateY(-5px);
+		}
+
+		.text-green { color: var(--primary-green) !important; text-shadow: 0 0 10px rgba(0, 255, 136, 0.4); }
+		.text-blue { color: #4dabf7 !important; }
+		.text-plum { color: #ff6b81 !important; }
+
+		/* ======================================================== */
+		/* --- PHẦN 3: MENU & HEADER --- */
+		/* ======================================================== */
+		header {
+			position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+			width: 90%; max-width: 900px; z-index: 999;
+			padding: 8px 15px; border-radius: 50px;
+			background: rgba(18, 18, 22, 0.85) !important;
+			backdrop-filter: blur(16px);
+			border: 1px solid rgba(255, 255, 255, 0.12);
+			box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+		}
+		header .navbar-brand img { height: 40px; filter: brightness(0) invert(1); }
+		header .nav-link { color: #bbb !important; font-weight: 600; font-size: 0.9rem; margin: 0 10px; padding: 8px 16px !important; border-radius: 20px; transition: all 0.3s ease; }
+		header .nav-link:hover, header .nav-link.active { color: #fff !important; background: rgba(255, 255, 255, 0.1); }
+
+		.btn-green-full { background: linear-gradient(135deg, var(--primary-dark), var(--primary-green)); color: #050505; border: none; font-weight: 700; border-radius: 30px; padding: 10px 25px; box-shadow: 0 0 15px rgba(0, 255, 136, 0.3); }
+		.btn-green-full:hover { background: var(--primary-green); color: #000; box-shadow: 0 0 25px rgba(0, 255, 136, 0.6); }
+		.btn-green-outline { border: 1px solid var(--primary-green); color: var(--primary-green); border-radius: 30px; }
+		.btn-green-outline:hover { background: var(--primary-green); color: #000; }
+
+		/* ======================================================== */
+		/* --- PHẦN 4: CÁC KHỐI NỘI DUNG (SẢN PHẨM, GIỚI THIỆU...) --- */
+		/* ======================================================== */
+		#products { padding: 130px 0 80px; background: transparent; }
+
+		.nav-pills { background: rgba(255, 255, 255, 0.06); padding: 5px; border-radius: 40px; display: inline-flex; border: 1px solid rgba(255, 255, 255, 0.12); }
+		.nav-pills .nav-link { color: #999; font-weight: 600; border: none; margin: 0; border-radius: 35px; padding: 12px 35px; transition: all 0.3s; background: transparent; }
+		.nav-pills .nav-link:hover { color: #fff; }
+		.nav-pills .nav-link.active { background: rgba(255, 255, 255, 0.14) !important; color: #fff !important; box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.05); }
+
+		/* Băng chuyền 3D (Swiper) */
+		.product3dSwiper { padding-top: 40px; padding-bottom: 60px; overflow: hidden; }
+		.product3dSwiper .swiper-slide { width: 350px; filter: brightness(0.45) opacity(0.55); transition: all 0.4s ease; }
+
+		.card-product { background: rgba(18, 18, 24, 0.85) !important; backdrop-filter: blur(24px); border: 1px solid rgba(255, 255, 255, 0.12) !important; border-radius: 24px !important; padding: 12px !important; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5) !important; transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); height: 100%; display: flex; flex-direction: column; }
+		.card-product .card-img-top { width: 100%; height: 280px; object-fit: contain; background-color: #ffffff; border-radius: 16px !important; margin-bottom: 15px; padding: 0; filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.4)); transform: scale(0.95); }
+
+		.product3dSwiper .swiper-slide-active { filter: brightness(1) opacity(1); transform: scale(1.05); }
+		.product3dSwiper .swiper-slide-active .card-product { border: 1px solid rgba(0, 255, 136, 0.6) !important; box-shadow: 0 10px 40px rgba(0, 255, 136, 0.25) !important; }
+		.product3dSwiper .swiper-slide:not(.swiper-slide-active) .card-product:hover { border: 1px solid rgba(255, 255, 255, 0.3) !important; box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1) !important; }
+
+		.product3dSwiper .swiper-button-next,
+		.product3dSwiper .swiper-button-prev {
+			background: rgba(15, 15, 20, 0.8) !important;
+			backdrop-filter: blur(12px);
+			-webkit-backdrop-filter: blur(12px);
+			border: 1px solid rgba(255, 255, 255, 0.2) !important;
+			color: #ffffff !important;
+			width: 46px !important;
+			height: 46px !important;
+			border-radius: 50% !important;
+			box-shadow: 0 5px 15px rgba(0, 0, 0, 0.6) !important;
+			transition: all 0.3s ease !important;
+		}
+		.product3dSwiper .swiper-button-next::after,
+		.product3dSwiper .swiper-button-prev::after { font-size: 1.1rem !important; font-weight: 800 !important; }
+		.product3dSwiper .swiper-button-next:hover,
+		.product3dSwiper .swiper-button-prev:hover {
+			background: rgba(0, 255, 136, 0.15) !important;
+			border-color: var(--primary-green) !important;
+			color: var(--primary-green) !important;
+			box-shadow: 0 0 20px rgba(0, 255, 136, 0.4) !important;
+			transform: scale(1.08);
+		}
+		.product3dSwiper .swiper-pagination-bullet { background: #666; opacity: 0.6; }
+		.product3dSwiper .swiper-pagination-bullet-active { background: var(--primary-green) !important; opacity: 1; box-shadow: 0 0 10px var(--primary-green); }
+
+		/* Sections: About, History, Services, Contact */
+		#about-us { padding: 80px 0; }
+		#about-us .glass-panel { padding: 40px; }
+		#about-us p { color: #ccc; }
+
+		#history { padding: 80px 0; }
+		#history .history-item { padding: 25px 15px; text-align: center; }
+		#history .year { color: var(--primary-green); font-size: 1.8rem; font-weight: 800; text-shadow: 0 0 10px rgba(0, 255, 136, 0.3); margin-bottom: 10px; }
+
+		#services { padding: 80px 0; }
+		#services .card-service { padding: 40px; text-align: center; height: 100%; }
+		#services .service-icon { font-size: 4rem; color: var(--primary-green); margin-bottom: 20px; filter: drop-shadow(0 0 10px rgba(0, 255, 136, 0.4)); }
+		#services .card-title { color: #fff; font-weight: 700; margin-bottom: 15px; }
+		#services p { color: #cccccc !important; }
+
+		#contact-form { padding: 80px 0 100px; }
+		#contact-form .form-container { padding: 50px; max-width: 700px; margin: 0 auto; }
+		#contact-form .form-control { background: rgba(255, 255, 255, 0.06) !important; border: 1px solid rgba(255, 255, 255, 0.15) !important; color: #fff !important; -webkit-text-fill-color: #ffffff !important; caret-color: #00ff88; padding: 15px; border-radius: 12px; }
+		#contact-form .form-control:focus { border-color: var(--primary-green) !important; box-shadow: 0 0 15px rgba(0, 255, 136, 0.2); }
+		#contact-form label { color: #ccc; margin-bottom: 8px; font-weight: 600; }
+
+		footer { background: #08080a; border-top: 1px solid rgba(255, 255, 255, 0.12); padding: 60px 0 30px; font-size: 0.95rem; }
+		footer h5 { color: #fff; position: relative; padding-bottom: 10px; margin-bottom: 20px; }
+		footer h5::after { content: ''; position: absolute; left: 0; bottom: 0; width: 30px; height: 2px; background: var(--primary-green); }
+		footer a, footer p, footer li { color: #aaa; text-decoration: none; transition: 0.3s; }
+		footer a:hover { color: var(--primary-green); }
+
+		/* Hiệu ứng Mạng xã hội */
+		.social-icons { gap: 15px; }
+		.social-btn {
+			display: flex; align-items: center; width: 45px; height: 45px; border-radius: 45px;
+			background: rgba(255, 255, 255, 0.06); color: #fff; text-decoration: none;
+			border: 1px solid rgba(255, 255, 255, 0.15); overflow: hidden;
+			transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+			animation: floatSocial 3s ease-in-out infinite alternate;
+		}
+		.social-btn.facebook { animation-delay: 0s; }
+		.social-btn.tiktok { animation-delay: 0.2s; }
+		.social-btn.zalo { animation-delay: 0.4s; }
+		@keyframes floatSocial {
+			0% { transform: translateY(0); }
+			100% { transform: translateY(-6px); }
+		}
+		.social-btn i { font-size: 1.3rem; min-width: 45px; text-align: center; transition: all 0.4s; }
+		.social-btn .social-text {
+			font-size: 0.95rem; font-weight: 600; white-space: nowrap; opacity: 0; width: 0;
+			transform: translateX(15px); transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+		}
+		.social-btn:hover { width: 135px; border-color: transparent; animation-play-state: paused; }
+		.social-btn:hover i { min-width: auto; margin-left: 15px; margin-right: 8px; }
+		.social-btn:hover .social-text { opacity: 1; width: auto; transform: translateX(0); }
+		.social-btn.facebook:hover { background: #1877F2; box-shadow: 0 10px 20px rgba(24, 119, 242, 0.4); color: #fff !important; }
+		.social-btn.tiktok:hover { background: #111111; border: 1px solid rgba(255, 255, 255, 0.25); box-shadow: 0 10px 20px rgba(255, 0, 80, 0.4); color: #fff !important; }
+		.social-btn.zalo:hover { background: #0068FF; box-shadow: 0 10px 20px rgba(0, 104, 255, 0.4); color: #fff !important; }
+
+		.footer-copyright { color: #b0b0b0 !important; border-color: rgba(255, 255, 255, 0.15) !important; }
+
+		/* ======================================================== */
+		/* --- PHẦN 5: GIAO DIỆN SÁNG (TRẮNG ĐƠN SẮC #FFFFFF) --- */
+		/* ======================================================== */
+		body.light-mode {
+			background: #ffffff !important; /* Nền sáng: Trắng thuần 1 màu */
+			color: #222222;
+		}
+		body.light-mode .glass-panel,
+		body.light-mode .card-product {
+			background: #ffffff !important;
+			border: 1px solid rgba(0, 0, 0, 0.1) !important;
+			box-shadow: 0 12px 32px rgba(0, 0, 0, 0.07) !important;
+		}
+		body.light-mode header {
+			background: rgba(255, 255, 255, 0.94) !important;
+			border: 1px solid rgba(0, 0, 0, 0.12) !important;
+			box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08) !important;
+		}
+		body.light-mode footer {
+			background: #f8fafc !important;
+			border-top: 1px solid rgba(0, 0, 0, 0.1) !important;
+		}
+
+		body.light-mode h1, body.light-mode h2, body.light-mode h3, body.light-mode h4, body.light-mode h5, body.light-mode h6,
+		body.light-mode .card-product .card-title, body.light-mode #contact-form h2 {
+			color: #1a1a1a !important; text-shadow: none !important;
+		}
+		body.light-mode p, body.light-mode .text-muted, body.light-mode .card-text,
+		body.light-mode #about-us p, body.light-mode #history .text, body.light-mode #services p, body.light-mode li {
+			color: #444444 !important;
+		}
+		body.light-mode .footer-copyright { color: #555555 !important; border-color: rgba(0, 0, 0, 0.1) !important; }
+		body.light-mode .text-white { color: #1a1a1a !important; }
+
+		body.light-mode .text-green, body.light-mode #history .year, body.light-mode .service-icon,
+		body.light-mode footer p i, body.light-mode #about-us span {
+			color: var(--primary-dark) !important; text-shadow: none !important; filter: none !important;
+		}
+		body.light-mode footer h5::after { background-color: var(--primary-dark) !important; }
+		body.light-mode .text-blue { color: #004F98 !important; text-shadow: none !important; }
+		body.light-mode .text-plum { color: #8B1A2B !important; text-shadow: none !important; }
+
+		body.light-mode .btn-green-outline { color: var(--primary-dark) !important; border: 2px solid var(--primary-dark) !important; }
+		body.light-mode .btn-green-outline:hover { background-color: var(--primary-dark) !important; color: #fff !important; }
+		body.light-mode .btn-green-full { background: var(--primary-dark) !important; color: #fff !important; box-shadow: 0 10px 20px rgba(0, 133, 66, 0.2) !important; }
+
+		body.light-mode label { color: #222 !important; font-weight: 700; }
+		body.light-mode #contact-form .form-container {
+			background: #ffffff !important;
+			border: 1px solid rgba(0, 133, 66, 0.15) !important;
+			border-top: 5px solid var(--primary-dark) !important;
+			box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06) !important;
+		}
+		body.light-mode #contact-form .form-control,
+		body.light-mode #contact-form textarea.form-control {
+			background: #f8fafc !important;
+			border: 1px solid rgba(0, 0, 0, 0.15) !important;
+			color: #111111 !important;
+			-webkit-text-fill-color: #111111 !important;
+			caret-color: #008542;
+		}
+		body.light-mode .form-control::placeholder { color: #888 !important; }
+		body.light-mode #contact-form .form-control:focus {
+			background: #ffffff !important;
+			border-color: var(--primary-dark) !important;
+			box-shadow: 0 0 0 4px rgba(0, 133, 66, 0.12) !important;
+		}
+
+		body.light-mode .nav-pills { background: #f1f5f9; border: 1px solid rgba(0, 0, 0, 0.08); }
+		body.light-mode .nav-pills .nav-link { color: #555 !important; }
+		body.light-mode .nav-pills .nav-link:hover { color: var(--primary-dark) !important; }
+		body.light-mode .nav-pills .nav-link.active { background: #ffffff !important; color: var(--primary-dark) !important; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important; }
+		body.light-mode .product3dSwiper .swiper-slide-active .card-product { border: 2px solid var(--primary-dark) !important; box-shadow: 0 15px 40px rgba(0, 133, 66, 0.2) !important; }
+
+		body.light-mode .product3dSwiper .swiper-button-next,
+		body.light-mode .product3dSwiper .swiper-button-prev {
+			background: #ffffff !important;
+			border: 1px solid rgba(0, 133, 66, 0.25) !important;
+			color: var(--primary-dark) !important;
+			box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1) !important;
+		}
+		body.light-mode .product3dSwiper .swiper-button-next:hover,
+		body.light-mode .product3dSwiper .swiper-button-prev:hover {
+			background: var(--primary-dark) !important;
+			color: #ffffff !important;
+		}
+
+		body.light-mode header .nav-link { color: #444 !important; }
+		body.light-mode header .nav-link:hover, body.light-mode header .nav-link.active { color: var(--primary-dark) !important; background: rgba(0, 133, 66, 0.08); }
+		body.light-mode header .navbar-brand img, body.light-mode footer img { filter: none !important; }
+		body.light-mode footer a, body.light-mode footer .ti { color: #444 !important; }
+		body.light-mode footer a:hover { color: var(--primary-dark) !important; }
+
+		body.light-mode .social-btn { background: #ffffff; color: #333 !important; border-color: rgba(0, 0, 0, 0.2); }
+		body.light-mode .social-btn:hover { color: #fff !important; border-color: transparent; }
+
+		body.light-mode #themeToggle,
+		body.light-mode #searchToggle {
+			color: #222 !important;
+			border-color: rgba(0, 0, 0, 0.2) !important;
+			background: rgba(0, 0, 0, 0.04) !important;
+		}
+		body.light-mode #themeToggle:hover,
+		body.light-mode #searchToggle:hover {
+			color: var(--primary-dark) !important;
+			border-color: var(--primary-dark) !important;
+			background: rgba(0, 133, 66, 0.08) !important;
+		}
+		body.light-mode .navbar-toggler-icon { filter: invert(1) grayscale(100%) brightness(0); }
+		body.light-mode .navbar-toggler { border-color: rgba(0, 0, 0, 0.15) !important; }
+
+		body.light-mode #history .history-item {
+			background: #ffffff !important;
+			border: 1px solid rgba(0, 133, 66, 0.15) !important;
+			border-bottom: 4px solid var(--primary-dark) !important;
+		}
+		body.light-mode #services .card-service {
+			background: #ffffff !important;
+			border: 1px solid rgba(0, 133, 66, 0.15) !important;
+		}
+
+		@media (max-width: 991px) {
+			header { width: 95%; top: 10px; padding: 10px; }
+			#products { padding: 105px 0 60px; }
+			.navbar-collapse { background: rgba(15, 15, 20, 0.96); backdrop-filter: blur(20px); border-radius: 20px; padding: 20px; margin-top: 15px; border: 1px solid rgba(255, 255, 255, 0.12); }
+			body.light-mode .navbar-collapse { background: #ffffff !important; border-color: rgba(0, 0, 0, 0.12) !important; box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1); }
+			body.light-mode .navbar-collapse .nav-link { color: #333 !important; }
+			body.light-mode .navbar-collapse .nav-link:hover { color: var(--primary-dark) !important; background: rgba(0, 0, 0, 0.05); }
+		}
+
+		/* ======================================================== */
+		/* --- PHẦN 6: POPUP CHÍNH SÁCH & TÌM KIẾM --- */
+		/* ======================================================== */
+		.policy-links li { margin-bottom: 10px; }
+		.policy-links a { color: #b0b0b0; text-decoration: none; font-size: 0.95rem; transition: all 0.3s ease; display: inline-flex; align-items: center; }
+		.policy-links a:hover { color: var(--primary-green); transform: translateX(6px); }
+		body.light-mode .policy-links a { color: #444444; }
+		body.light-mode .policy-links a:hover { color: var(--primary-dark); font-weight: 600; }
+
+		.policy-modal-overlay {
+			position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+			background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(10px);
+			z-index: 9999; display: flex; align-items: center; justify-content: center;
+			opacity: 0; visibility: hidden; transition: all 0.3s ease;
+		}
+		body.light-mode .policy-modal-overlay { background: rgba(15, 23, 42, 0.4); }
+		.policy-modal-overlay.active { opacity: 1; visibility: visible; }
+
+		.policy-modal-box {
+			width: 92%; max-width: 720px; max-height: 82vh;
+			display: flex; flex-direction: column; padding: 32px 35px;
+			background: rgba(22, 24, 30, 0.98) !important;
+			border: 1px solid rgba(0, 255, 136, 0.3) !important;
+			box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8) !important;
+			border-radius: 24px;
+			transform: translateY(20px) scale(0.95); transition: all 0.3s ease;
+		}
+		.policy-modal-overlay.active .policy-modal-box { transform: translateY(0) scale(1); }
+		body.light-mode .policy-modal-box {
+			background: #ffffff !important;
+			border: 1px solid rgba(0, 133, 66, 0.25) !important;
+			box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15) !important;
+		}
+
+		.policy-modal-body { overflow-y: auto; padding-right: 12px; line-height: 1.75; font-size: 0.96rem; color: #f1f5f9; text-align: justify; }
+		body.light-mode .policy-modal-body { color: #2c3e50 !important; }
+		.policy-modal-body h6 { color: var(--primary-green) !important; font-weight: 700; font-size: 1.05rem; margin-top: 18px; margin-bottom: 8px; }
+		body.light-mode .policy-modal-body h6 { color: var(--primary-dark) !important; }
+		.policy-modal-body strong { color: #ffffff; }
+		body.light-mode .policy-modal-body strong { color: #111111; }
+
+		#closePolicyModal {
+			width: 36px; height: 36px; border-radius: 50%;
+			background: rgba(255, 255, 255, 0.1) !important; color: #ffffff !important;
+			display: flex; align-items: center; justify-content: center; transition: all 0.2s ease;
+		}
+		#closePolicyModal:hover { background: var(--primary-green) !important; color: #000 !important; }
+		body.light-mode #closePolicyModal { background: #f1f5f9 !important; color: #333333 !important; }
+		body.light-mode #closePolicyModal:hover { background: var(--primary-dark) !important; color: #ffffff !important; }
+		.policy-modal-body::-webkit-scrollbar { width: 6px; }
+		.policy-modal-body::-webkit-scrollbar-thumb { background: rgba(0, 133, 66, 0.4); border-radius: 10px; }
+
+		/* Live Search Overlay */
+		.search-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(15px); z-index: 9999; display: flex; align-items: flex-start; justify-content: center; padding-top: 15vh; opacity: 0; visibility: hidden; transition: all 0.4s ease; }
+		.search-overlay.active { opacity: 1; visibility: visible; }
+		.search-container { width: 90%; max-width: 600px; padding: 30px; transform: translateY(-30px); transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+		.search-overlay.active .search-container { transform: translateY(0); }
+		.search-input { background: rgba(255, 255, 255, 0.1) !important; border: 1px solid var(--primary-green) !important; color: #fff !important; font-size: 1.1rem; padding: 15px 20px; border-radius: 12px; }
+		.search-input::placeholder { color: #aaa; }
+		.search-results { max-height: 50vh; overflow-y: auto; margin-top: 15px; }
+		.search-results::-webkit-scrollbar { width: 6px; }
+		.search-results::-webkit-scrollbar-thumb { background: var(--primary-green); border-radius: 10px; }
+		.search-item { display: flex; align-items: center; padding: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); text-decoration: none; transition: 0.2s; border-radius: 12px; }
+		.search-item:hover { background: rgba(0, 255, 136, 0.1); transform: translateX(5px); }
+		.search-item img { width: 50px; height: 50px; object-fit: contain; background: #fff; border-radius: 8px; margin-right: 15px; padding: 2px; }
+		.search-item .title { color: #fff; font-weight: 600; margin: 0; font-size: 1.05rem; }
+		.search-item .brand { color: #999; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 2px; text-transform: uppercase; }
+
+		body.light-mode .search-overlay { background: rgba(15, 23, 42, 0.45); }
+		body.light-mode .search-input { background: #fff !important; color: #111 !important; border-color: var(--primary-dark) !important; }
+		body.light-mode .search-item .title { color: #222; }
+		body.light-mode .search-item .brand { color: var(--primary-dark); opacity: 0.8; }
+		body.light-mode .search-item { border-bottom-color: rgba(0, 0, 0, 0.08); }
+		body.light-mode .search-item:hover { background: rgba(0, 133, 66, 0.08); }
+		body.light-mode #closeSearch { color: #222 !important; }
+
+		/* ======================================================== */
+		/* --- PHẦN 7: KHUNG CHAT AI TRỢ LÝ B.P.V --- */
+		/* ======================================================== */
+		.bpv-chat-widget { position: fixed; bottom: 90px; right: 20px; z-index: 9998; font-family: 'Open Sans', sans-serif; }
+		.bpv-chat-toggle {
+			background: linear-gradient(135deg, #008542, #00ff88);
+			color: #11111b;
+			border: none;
+			border-radius: 50%;
+			width: 60px;
+			height: 60px;
+			cursor: pointer;
+			box-shadow: 0 10px 25px rgba(0, 255, 136, 0.4);
+			font-size: 28px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			animation: pulseGlow 2s infinite;
+			transition: all 0.3s ease;
+		}
+		.bpv-chat-toggle:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 15px 35px rgba(0, 255, 136, 0.6); }
+		body.light-mode .bpv-chat-toggle { background: var(--primary-dark); color: #ffffff; box-shadow: 0 10px 25px rgba(0, 133, 66, 0.35); }
+		@keyframes pulseGlow {
+			0% { box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.7); }
+			70% { box-shadow: 0 0 0 15px rgba(0, 255, 136, 0); }
+			100% { box-shadow: 0 0 0 0 rgba(0, 255, 136, 0); }
+		}
+		.bpv-chat-panel {
+			display: none;
+			width: 360px;
+			max-width: calc(100vw - 40px);
+			height: 500px;
+			max-height: 72vh;
+			background: #ffffff;
+			border-radius: 16px;
+			box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+			flex-direction: column;
+			overflow: hidden;
+			position: fixed;
+			bottom: 160px;
+			right: 20px;
+			border: 1px solid #dee2e6;
+		}
+		.bpv-chat-header { background: #008542; color: #fff; padding: 14px 16px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; font-size: 15px; }
+		.bpv-chat-close-btn { background: none; border: none; color: #fff; font-size: 18px; cursor: pointer; line-height: 1; padding: 4px; }
+		.bpv-chat-messages { flex: 1; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; background: #f8f9fa; }
+		.bpv-msg { max-width: 85%; padding: 10px 14px; border-radius: 16px; font-size: 14px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+		.bpv-msg.bot { background: #ffffff; color: #212529; align-self: flex-start; border: 1px solid #dee2e6; border-bottom-left-radius: 4px; }
+		.bpv-msg.user { background: #008542; color: #ffffff; align-self: flex-end; border-bottom-right-radius: 4px; }
+		.bpv-chat-input { display: flex; padding: 12px; background: #ffffff; border-top: 1px solid #dee2e6; }
+		.bpv-chat-input input { flex: 1; padding: 10px 14px; border: 1px solid #ced4da; border-radius: 20px; outline: none; color: #212529; background: #ffffff; }
+		.bpv-chat-input button { background: #008542; color: #ffffff; border: none; padding: 10px 18px; margin-left: 8px; border-radius: 20px; cursor: pointer; font-weight: 600; }
+	</style>
+</head>
+<body>
+
+	<header class="d-flex align-items-center">
+		<div class="container-fluid px-0">
+			<nav class="navbar navbar-expand-lg navbar-dark p-0">
+				<a class="navbar-brand ms-2" href="#"><img src="images/logo-bpv.png" alt="BPV Logo"></a>
+
+				<div class="d-flex align-items-center ms-auto">
+					<button id="searchToggle" type="button" class="btn d-flex align-items-center justify-content-center me-2" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #fff; border-radius: 50%; width: 42px; height: 42px; transition: 0.3s;" title="Tìm kiếm sản phẩm">
+						<i class="ti ti-search fs-5"></i>
+					</button>
+					<button id="themeToggle" type="button" class="btn d-flex align-items-center justify-content-center me-2" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #fff; border-radius: 50%; width: 42px; height: 42px; transition: 0.3s;" title="Đổi giao diện Sáng / Tối">
+						<i class="ti ti-sun fs-5"></i>
+					</button>
+					<button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+				</div>
+
+				<div class="collapse navbar-collapse" id="navbarNav">
+					<ul class="navbar-nav mx-auto">
+						<li class="nav-item"><a class="nav-link" href="#">Trang chủ</a></li>
+						<li class="nav-item"><a class="nav-link" href="#products">Sản phẩm</a></li>
+						<li class="nav-item"><a class="nav-link" href="#about-us">Về chúng tôi</a></li>
+						<li class="nav-item"><a class="nav-link" href="#services">Dịch vụ</a></li>
+					</ul>
+					<div class="d-flex align-items-center mt-3 mt-lg-0">
+						<a href="#contact-form" class="btn btn-green-full w-100">LIÊN HỆ</a>
+					</div>
+				</div>
+			</nav>
+		</div>
+	</header>
+
+	<section id="products">
+		<div class="container">
+			<div class="text-center mb-4">
+				<ul class="nav nav-pills justify-content-center" id="productTabs" role="tablist">
+					<li class="nav-item" role="presentation"><button class="nav-link active" id="beauty-tab" data-bs-toggle="pill" data-bs-target="#beauty-content" type="button" role="tab">BEAUTY FORMULAS</button></li>
+					<li class="nav-item" role="presentation"><button class="nav-link" id="bioxcin-tab" data-bs-toggle="pill" data-bs-target="#bioxcin-content" type="button" role="tab">BIOXCIN</button></li>
+					<li class="nav-item" role="presentation"><button class="nav-link" id="bodymind-tab" data-bs-toggle="pill" data-bs-target="#bodymind-content" type="button" role="tab">BODY&amp;MIND</button></li>
+				</ul>
+			</div>
+
+			<div class="tab-content" id="productTabContent">
+				<!-- ================= TAB: BEAUTY FORMULAS ================= -->
+				<div class="tab-pane fade show active" id="beauty-content" role="tabpanel">
+					<div class="text-center mt-3 mb-2">
+						<a href="danh-muc-beauty.html" class="btn btn-green-outline px-4 py-2" style="border-radius: 50px; font-weight: 600; font-size: 0.95rem; letter-spacing: 1px;">
+							XEM TOÀN BỘ SẢN PHẨM BEAUTY FORMULAS <i class="ti ti-arrow-right ms-1"></i>
+						</a>
+					</div>
+					<div class="swiper product3dSwiper">
+						<div class="swiper-wrapper">
+							<div class="swiper-slide"><div class="card card-product glass-panel" id="ban-chai-massa-luoi"><img src="images/beauty-formulas/massa-luoi/BÀN_CHẢI_MASSAGE_LƯỠI_1.jpg_202608121043.jpg" class="card-img-top" alt="Bàn Chải Lưỡi"><div class="card-body d-flex flex-column text-center p-0"><span class="text-blue small fw-bold mb-2 mt-auto">BEAUTY FORMULAS</span><h5 class="card-title fs-6">Bàn Chải Mát Xa Lưỡi</h5><div class="mt-3"><a href="beauty-formulas/ban-chai-massa-luoi.html" class="btn btn-green-outline btn-sm w-100">Chi tiết</a></div></div></div></div>
+							<div class="swiper-slide"><div class="card card-product glass-panel" id="tam-chi-50-cay"><img src="images/beauty-formulas/tam-chi-bac-ha/tămchibacha.jpg" class="card-img-top" alt="Tăm Chỉ Bạc Hà"><div class="card-body d-flex flex-column text-center p-0"><span class="text-blue small fw-bold mb-2 mt-auto">BEAUTY FORMULAS</span><h5 class="card-title fs-6">Tăm Chỉ Nha Khoa Bạc Hà</h5><div class="mt-3"><a href="beauty-formulas/tam-chi-50-cay.html" class="btn btn-green-outline btn-sm w-100">Chi tiết</a></div></div></div></div>
+							<div class="swiper-slide"><div class="card card-product glass-panel" id="dung-dich-ve-sinh-gentle"><img src="images/beauty-formulas/ddvspndiunhe/a4.png" class="card-img-top" alt="DDVS Gentle"><div class="card-body d-flex flex-column text-center p-0"><span class="text-blue small fw-bold mb-2 mt-auto">BEAUTY FORMULAS</span><h5 class="card-title fs-6">DDVS Gentle (250ml)</h5><div class="mt-3"><a href="beauty-formulas/dung-dich-ve-sinh-gentle.html" class="btn btn-green-outline btn-sm w-100">Chi tiết</a></div></div></div></div>
+						</div>
+						<div class="swiper-pagination mt-4"></div>
+						<div class="swiper-button-next"></div>
+						<div class="swiper-button-prev"></div>
+					</div>
+				</div>
+
+				<!-- ================= TAB: BIOXCIN ================= -->
+				<div class="tab-pane fade" id="bioxcin-content" role="tabpanel">
+					<div class="text-center mt-3 mb-2">
+						<a href="danh-muc-bioxcin.html" class="btn btn-green-outline px-4 py-2" style="border-radius: 50px; font-weight: 600; font-size: 0.95rem; letter-spacing: 1px;">
+							XEM TOÀN BỘ SẢN PHẨM BIOXCIN <i class="ti ti-arrow-right ms-1"></i>
+						</a>
+					</div>
+					<div class="swiper product3dSwiper">
+						<div class="swiper-wrapper">
+							<div class="swiper-slide"><div class="card card-product glass-panel" id="dau-goi-bioxcin-classic-toc-thuong"><img src="images/bioxcin/dau-goi-toc-kho-thuong/dau-goi-ngan-rung-toc-thuong.jpg" class="card-img-top" alt="Dầu Gội Classic Tóc Thường"><div class="card-body d-flex flex-column text-center p-0"><span class="text-plum small fw-bold mb-2 mt-auto">BIOXCIN</span><h5 class="card-title fs-6">Dầu Gội Classic Tóc Thường</h5><div class="mt-3"><a href="bioxcin/dau-goi-bioxcin-classic-toc-thuong.html" class="btn btn-green-outline btn-sm w-100">Chi tiết</a></div></div></div></div>
+							<div class="swiper-slide"><div class="card card-product glass-panel" id="dau-goi-bioxcin-keratin-argan"><img src="images/bioxcin/dau-goi-phuc-hoi-agian/dau-goi-phuc-hoi-toc .jpg" class="card-img-top" alt="Dầu Gội Keratin"><div class="card-body d-flex flex-column text-center p-0"><span class="text-plum small fw-bold mb-2 mt-auto">BIOXCIN</span><h5 class="card-title fs-6">Dầu Gội Keratin &amp; Argan</h5><div class="mt-3"><a href="bioxcin/dau-goi-bioxcin-keratin-argan.html" class="btn btn-green-outline btn-sm w-100">Chi tiết</a></div></div></div></div>
+							<div class="swiper-slide"><div class="card card-product glass-panel" id="serum-bioxcin-quantum"><img src="images/bioxcin/serum/serum.jpg" class="card-img-top" alt="Serum Quantum"><div class="card-body d-flex flex-column text-center p-0"><span class="text-plum small fw-bold mb-2 mt-auto">BIOXCIN</span><h5 class="card-title fs-6">Serum Ngăn Rụng Tóc Quantum</h5><div class="mt-3"><a href="bioxcin/serum-bioxcin-quantum.html" class="btn btn-green-outline btn-sm w-100">Chi tiết</a></div></div></div></div>
+						</div>
+						<div class="swiper-pagination mt-4"></div>
+						<div class="swiper-button-next"></div>
+						<div class="swiper-button-prev"></div>
+					</div>
+				</div>
+
+				<!-- ================= TAB: BODY&MIND ================= -->
+				<div class="tab-pane fade" id="bodymind-content" role="tabpanel">
+					<div class="text-center mt-3 mb-2">
+						<a href="danh-muc-bodymind.html" class="btn btn-green-outline px-4 py-2" style="border-radius: 50px; font-weight: 600; font-size: 0.95rem; letter-spacing: 1px;">
+							XEM TOÀN BỘ SẢN PHẨM BODY&amp;MIND <i class="ti ti-arrow-right ms-1"></i>
+						</a>
+					</div>
+					<div class="swiper product3dSwiper">
+						<div class="swiper-wrapper">
+							<div class="swiper-slide"><div class="card card-product glass-panel" id="ban-chai-cha-chan"><img src="images/bodymind/ban-chai-cha-chan/3.jpg" class="card-img-top" alt="Bàn Chải Chà Chân"><div class="card-body d-flex flex-column text-center p-0"><span class="text-green small fw-bold mb-2 mt-auto">BODY&amp;MIND</span><h5 class="card-title fs-6">BÀN CHẢI CHÀ CHÂN</h5><div class="mt-3"><a href="bodymind/ban-chai-cha-chan.html" class="btn btn-green-outline btn-sm w-100">Chi tiết</a></div></div></div></div>
+							<div class="swiper-slide"><div class="card card-product glass-panel" id="ban-chai-tam-xo-muop"><img src="images/bodymind/ban-chai-tam-xo-muop/8.jpg" class="card-img-top" alt="Bàn Chải Tắm Xơ Mướp"><div class="card-body d-flex flex-column text-center p-0"><span class="text-green small fw-bold mb-2 mt-auto">BODY&amp;MIND</span><h5 class="card-title fs-6">BÀN CHẢI TẮM XƠ MƯỚP</h5><div class="mt-3"><a href="bodymind/ban-chai-tam-xo-muop.html" class="btn btn-green-outline btn-sm w-100">Chi tiết</a></div></div></div></div>
+							<div class="swiper-slide"><div class="card card-product glass-panel" id="bong-tam-xo-muop"><img src="images/bodymind/bong-tam-xo-muop/13.jpg" class="card-img-top" alt="Bông Tắm Xơ Mướp"><div class="card-body d-flex flex-column text-center p-0"><span class="text-green small fw-bold mb-2 mt-auto">BODY&amp;MIND</span><h5 class="card-title fs-6">BÔNG TẮM XƠ MƯỚP</h5><div class="mt-3"><a href="bodymind/bong-tam-xo-muop.html" class="btn btn-green-outline btn-sm w-100">Chi tiết</a></div></div></div></div>
+						</div>
+						<div class="swiper-pagination mt-4"></div>
+						<div class="swiper-button-next"></div>
+						<div class="swiper-button-prev"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section id="about-us">
+		<div class="container">
+			<div class="glass-panel p-lg-5 p-4">
+				<div class="row align-items-center">
+					<div class="col-md-6 mb-4 mb-md-0">
+						<video width="100%" controls muted autoplay loop style="border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+							<source src="images/gioi-thieu-bpv.mp4" type="video/mp4">
+						</video>
+					</div>
+					<div class="col-md-6 px-lg-5">
+						<h2 class="mb-4">THÔNG TIN VỀ <span class="text-green">B.P.V</span></h2>
+						<div style="line-height: 1.8; font-size: 1rem;">
+							<p>Công ty TNHH B.P.V là doanh nghiệp thương mại hoạt động trong lĩnh vực nhập khẩu và phân phối các sản phẩm chăm sóc cá nhân và mỹ phẩm tại Việt Nam. Chúng tôi tự hào là đối tác phân phối chính ngạch của thương hiệu <strong class="text-white">Beauty Formulas</strong> (Vương quốc Anh) vào năm 2003 và <strong class="text-white">Bioxcin</strong> (Thổ Nhĩ Kỳ) vào năm 2026.</p>
+							<p>Mạng lưới phân phối của B.P.V phủ sóng từ các hệ thống siêu thị lớn như: <span style="font-weight: 700; color: var(--primary-green);">MEGA MARKET, LOTTE, GO!, AEON, WINMART, BIGC/TOPS, WATSONS, PHARMACITY</span> và các <span style="font-weight: 700; color: var(--primary-green);">ĐẠI LÝ</span> lớn nhỏ trên toàn quốc.</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section id="history">
+		<div class="container">
+			<h2 class="text-center mb-5 text-green">LỊCH SỬ HOẠT ĐỘNG</h2>
+			<div class="row g-4 justify-content-center">
+				<div class="col-6 col-md-3"><div class="glass-panel history-item h-100"><p class="year">2003</p><p class="text mb-0">Thành lập B.P.V</p></div></div>
+				<div class="col-6 col-md-3"><div class="glass-panel history-item h-100"><p class="year">2003</p><p class="text mb-0">Phân phối chính ngạch BEAUTY FORMULAS</p></div></div>
+				<div class="col-6 col-md-3"><div class="glass-panel history-item h-100"><p class="year">2026</p><p class="text mb-0">Phân phối chính ngạch BIOXCIN</p></div></div>
+				<div class="col-6 col-md-3"><div class="glass-panel history-item h-100"><p class="year">2026+</p><p class="text mb-0">Mở rộng quy mô</p></div></div>
+			</div>
+		</div>
+	</section>
+
+	<section id="services">
+		<div class="container">
+			<div class="row g-4">
+				<div class="col-md-6">
+					<div class="glass-panel card-service d-flex flex-column align-items-center">
+						<i class="ti ti-truck-delivery service-icon"></i>
+						<h5 class="card-title">CUNG CẤP HÀNG SỈ</h5>
+						<p>Nguồn hàng chính hãng cho đại lý, spa, shop. Chính sách chiết khấu ưu đãi.</p>
+						<div class="mt-3">
+							<a href="chinh-sach-dai-ly.html" class="btn btn-green-outline px-4 py-2">Tìm hiểu thêm</a>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-6">
+					<div class="glass-panel card-service d-flex flex-column align-items-center">
+						<i class="ti ti-shopping-cart service-icon"></i>
+						<h5 class="card-title">VẬN HÀNH TMĐT</h5>
+						<p>Hỗ trợ vận hành, tối ưu gian hàng Shopee, TikTok. Thúc đẩy tăng trưởng doanh số.</p>
+						<div class="mt-3">
+							<a href="dich-vu-tmdt.html" class="btn btn-green-outline px-4 py-2">Tìm hiểu thêm</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section id="contact-form">
+		<div class="container">
+			<div class="glass-panel form-container">
+				<h2 class="mb-4 text-center">LIÊN HỆ VỚI CHÚNG TÔI</h2>
+				<form id="formKhachHang">
+					<div class="mb-3 form-group">
+						<label for="kh_hoTen">Họ tên *</label>
+						<input type="text" class="form-control" id="kh_hoTen" placeholder="Nhập họ tên của bạn" required>
+					</div>
+					<div class="mb-3 form-group">
+						<label for="kh_soDienThoai">Số điện thoại *</label>
+						<input type="tel" class="form-control" id="kh_soDienThoai" placeholder="Nhập số điện thoại liên hệ" required>
+					</div>
+					<div class="mb-3 form-group">
+						<label for="kh_noiDung">Nội dung *</label>
+						<textarea class="form-control" id="kh_noiDung" rows="3" placeholder="Nhập nội dung cần tư vấn..." required></textarea>
+					</div>
+					<div class="form-check mb-4">
+						<input class="form-check-input" type="checkbox" id="kh_dongY" required>
+						<label class="form-check-label small fw-normal" for="kh_dongY">
+							Tôi đồng ý để B.P.V tiếp nhận thông tin liên hệ theo <a href="#chinh-sach-bao-mat" onclick="openPolicyModal('privacy'); return false;" class="text-green text-decoration-underline">Chính sách bảo mật thông tin</a>.
+						</label>
+					</div>
+					<button type="submit" class="btn btn-green-full w-100 py-3">GỬI YÊU CẦU QUA TRỢ LÝ B.P.V</button>
+				</form>
+			</div>
+		</div>
+	</section>
+
+	<footer>
+		<div class="container">
+			<div class="row g-5">
+				<!-- CỘT 1: THÔNG TIN PHÁP LÝ DOANH NGHIỆP CHUẨN BỘ CÔNG THƯƠNG -->
+				<div class="col-lg-5 col-md-12">
+					<img src="images/logo-bpv.png" alt="BPV Logo" height="50" style="filter: brightness(0) invert(1);" class="mb-3">
+					<div style="font-size: 0.9rem; line-height: 1.65;">
+						<p class="mb-2"><strong class="text-white">CÔNG TY TNHH B.P.V</strong></p>
+						<p class="mb-1"><i class="ti ti-id me-2 text-green"></i><strong>Mã số doanh nghiệp:</strong> 0303004765 (Nơi cấp: Phòng ĐKKD – Sở Kế hoạch và Đầu tư TP.HCM; Cấp lần đầu: 09/07/2003, thay đổi lần 10: 18/02/2025)</p>
+						<p class="mb-1"><i class="ti ti-user-check me-2 text-green"></i><strong>Người đại diện theo pháp luật:</strong> Phạm Khánh Châu – Chức danh: Giám đốc</p>
+						<p class="mb-1"><i class="ti ti-map-pin me-2 text-green"></i><strong>Địa chỉ:</strong> L18-11-13, Tầng 18, Tòa nhà Vincom Center Đồng Khởi, 72 Lê Thánh Tôn, Phường Sài Gòn, TP. Hồ Chí Minh <em>(Theo GCN ĐKDN trước sáp nhập: Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh)</em></p>
+						<p class="mb-1"><i class="ti ti-phone me-2 text-green"></i><strong>Điện thoại:</strong> +028.3519.3043</p>
+						<p class="mb-0"><i class="ti ti-mail me-2 text-green"></i><strong>Email:</strong> pkd.bpv@bpvco.vn</p>
+					</div>
+				</div>
+
+				<!-- CỘT 2: HỆ THỐNG ĐIỀU HƯỚNG -->
+				<div class="col-lg-3 col-md-6">
+					<h5>HỆ THỐNG</h5>
+					<ul class="list-unstyled">
+						<li class="mb-2"><a href="#">Trang chủ</a></li>
+						<li class="mb-2"><a href="#products">Hệ sinh thái sản phẩm</a></li>
+						<li class="mb-2"><a href="#about-us">Hồ sơ công ty</a></li>
+						<li class="mb-2"><a href="chinh-sach-dai-ly.html">Chính sách đại lý</a></li>
+						<li class="mb-2"><a href="dich-vu-tmdt.html">Dịch vụ vận hành TMĐT</a></li>
+					</ul>
+				</div>
+
+				<!-- CỘT 3: 6 CHÍNH SÁCH PHÁP LÝ BẮT BUỘC & MẠNG XÃ HỘI -->
+				<div class="col-lg-4 col-md-6">
+					<h5>CHÍNH SÁCH &amp; QUY ĐỊNH</h5>
+					<ul class="list-unstyled mb-3 policy-links" style="font-size: 0.9rem;">
+						<li class="mb-1"><a href="#dieu-kien-giao-dich" onclick="openPolicyModal('terms'); return false;">Điều kiện giao dịch chung</a></li>
+						<li class="mb-1"><a href="#chinh-sach-bao-mat" onclick="openPolicyModal('privacy'); return false;">Chính sách bảo mật thông tin</a></li>
+						<li class="mb-1"><a href="#chinh-sach-thanh-toan" onclick="openPolicyModal('payment'); return false;">Chính sách thanh toán</a></li>
+						<li class="mb-1"><a href="#chinh-sach-van-chuyen" onclick="openPolicyModal('shipping'); return false;">Chính sách vận chuyển &amp; giao nhận</a></li>
+						<li class="mb-1"><a href="#chinh-sach-kiem-hang" onclick="openPolicyModal('inspection'); return false;">Chính sách kiểm hàng</a></li>
+						<li class="mb-1"><a href="#chinh-sach-doi-tra" onclick="openPolicyModal('return'); return false;">Chính sách đổi trả và hoàn tiền</a></li>
+					</ul>
+
+					<div class="social-icons d-flex mt-3">
+						<a href="https://www.facebook.com/profile.php?id=61592339313449" target="_blank" rel="noopener noreferrer" class="social-btn facebook" title="Facebook">
+							<i class="ti ti-brand-facebook"></i>
+							<span class="social-text">Facebook</span>
+						</a>
+						<a href="https://vt.tiktok.com/ZS9AMSM1gfwHw-vs0zx/" target="_blank" rel="noopener noreferrer" class="social-btn tiktok" title="TikTok">
+							<i class="ti ti-brand-tiktok"></i>
+							<span class="social-text">TikTok</span>
+						</a>
+						<a href="https://zalo.me/0919944443" target="_blank" rel="noopener noreferrer" class="social-btn zalo" title="Zalo hỗ trợ B.P.V">
+							<i class="ti ti-message-circle"></i>
+							<span class="social-text">Zalo</span>
+						</a>
+					</div>
+				</div>
+			</div>
+
+			<div class="row align-items-center mt-4 pt-4 border-top footer-copyright">
+				<div class="col-md-8 text-center text-md-start mb-3 mb-md-0">
+					<p class="small mb-0">© 2026 Công ty TNHH B.P.V. Bảo lưu mọi quyền. Giá sản phẩm trên website đã bao gồm thuế VAT.</p>
+				</div>
+				<div class="col-md-4 text-center text-md-end">
+					<!-- Chỉ gắn logo Đã Thông Báo Bộ Công Thương sau khi hồ sơ trên online.gov.vn được duyệt -->
+				</div>
+			</div>
+		</div>
+	</footer>
+
+	<!-- KHUNG TÌM KIẾM SẢN PHẨM -->
+	<div id="searchOverlay" class="search-overlay">
+		<div class="search-container glass-panel">
+			<div class="d-flex justify-content-between align-items-center mb-3">
+				<h4 class="mb-0 text-green">Tìm kiếm sản phẩm</h4>
+				<button id="closeSearch" type="button" class="btn border-0 text-white p-0"><i class="ti ti-x fs-3"></i></button>
+			</div>
+			<input type="text" id="searchInput" class="form-control search-input" placeholder="Gõ tên (VD: tỏi đen, xơ mướp, tăm chỉ...)">
+			<div id="searchResults" class="search-results"></div>
+		</div>
+	</div>
+
+	<!-- POPUP HIỂN THỊ NỘI DUNG 6 CHÍNH SÁCH -->
+	<div class="policy-modal-overlay" id="policyModal">
+		<div class="policy-modal-box glass-panel">
+			<div class="d-flex justify-content-between align-items-center border-bottom border-secondary border-opacity-25 pb-3 mb-3">
+				<h4 class="mb-0 text-green fw-bold" id="policyModalTitle">Tiêu đề chính sách</h4>
+				<button type="button" class="btn border-0 p-0" id="closePolicyModal">
+					<i class="ti ti-x fs-4"></i>
+				</button>
+			</div>
+			<div class="policy-modal-body" id="policyModalContent"></div>
+		</div>
+	</div>
+
+	<!-- KHUNG CHAT TRỢ LÝ B.P.V -->
+	<div class="bpv-chat-widget">
+		<div class="bpv-chat-panel" id="bpvChatPanel">
+			<div class="bpv-chat-header">
+				<span><i class="ti ti-robot me-1"></i> Trợ lý - B.P.V</span>
+				<button type="button" class="bpv-chat-close-btn" onclick="toggleBpvChat()" title="Đóng"><i class="ti ti-x"></i></button>
+			</div>
+			<div class="bpv-chat-messages" id="bpvChatMessages"></div>
+			<div class="bpv-chat-input">
+				<input type="text" id="bpvChatInput" placeholder="Nhập tin nhắn..." onkeypress="if(event.key==='Enter') sendBpvMsg()">
+				<button type="button" onclick="sendBpvMsg()" id="bpvChatBtn">Gửi</button>
+			</div>
+		</div>
+		<button type="button" class="bpv-chat-toggle" onclick="toggleBpvChat()" title="Chat với Trợ lý B.P.V"><i class="ti ti-message-chatbot"></i></button>
+	</div>
+
+	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+	<script>
+		// 1. ĐỊNH VỊ BĂNG CHUYỀN 3D SWIPER & CHUYỂN TAB
+		document.addEventListener("DOMContentLoaded", function() {
+			try {
+				let lastProductId = sessionStorage.getItem('lastProduct');
+				if (lastProductId) {
+					sessionStorage.removeItem('lastProduct');
+					let targetCard = document.getElementById(lastProductId);
+					if (targetCard) {
+						let tabPane = targetCard.closest('.tab-pane');
+						let slide = targetCard.closest('.swiper-slide');
+						if (tabPane && slide) {
+							document.querySelectorAll('#productTabs .nav-link').forEach(btn => btn.classList.remove('active'));
+							document.querySelectorAll('#productTabContent .tab-pane').forEach(pane => pane.classList.remove('show', 'active'));
+							let targetTabBtnId = tabPane.id.replace('-content', '-tab');
+							let targetBtn = document.getElementById(targetTabBtnId);
+							if (targetBtn) targetBtn.classList.add('active');
+							tabPane.classList.add('show', 'active');
+							let allSlides = Array.from(tabPane.querySelectorAll('.swiper-slide'));
+							tabPane.dataset.initialSlide = allSlides.indexOf(slide);
+						}
+					}
+				}
+
+				const swiperOptionsNoLoop = {
+					effect: "coverflow",
+					grabCursor: true,
+					centeredSlides: true,
+					slidesPerView: "auto",
+					loop: false,
+					speed: 800,
+					coverflowEffect: { rotate: 20, stretch: 0, depth: 200, modifier: 1, slideShadows: false }
+				};
+
+				let initBeauty = document.getElementById('beauty-content').dataset.initialSlide || 1;
+				new Swiper("#beauty-content .product3dSwiper", {
+					...swiperOptionsNoLoop,
+					initialSlide: parseInt(initBeauty),
+					pagination: { el: "#beauty-content .swiper-pagination", clickable: true },
+					navigation: { nextEl: "#beauty-content .swiper-button-next", prevEl: "#beauty-content .swiper-button-prev" }
+				});
+
+				let initBioxcin = document.getElementById('bioxcin-content').dataset.initialSlide || 1;
+				new Swiper("#bioxcin-content .product3dSwiper", {
+					...swiperOptionsNoLoop,
+					initialSlide: parseInt(initBioxcin),
+					pagination: { el: "#bioxcin-content .swiper-pagination", clickable: true },
+					navigation: { nextEl: "#bioxcin-content .swiper-button-next", prevEl: "#bioxcin-content .swiper-button-prev" }
+				});
+
+				let initBodyMind = document.getElementById('bodymind-content').dataset.initialSlide || 1;
+				new Swiper("#bodymind-content .product3dSwiper", {
+					...swiperOptionsNoLoop,
+					initialSlide: parseInt(initBodyMind),
+					pagination: { el: "#bodymind-content .swiper-pagination", clickable: true },
+					navigation: { nextEl: "#bodymind-content .swiper-button-next", prevEl: "#bodymind-content .swiper-button-prev" }
+				});
+
+				document.querySelectorAll('.card-product a').forEach(function(btn) {
+					btn.addEventListener('click', function() {
+						let card = this.closest('.card-product');
+						if (card && card.id) sessionStorage.setItem('lastProduct', card.id);
+					});
+				});
+
+				document.querySelectorAll('button[data-bs-toggle="pill"]').forEach(function(tabEl) {
+					tabEl.addEventListener('shown.bs.tab', function(event) {
+						let targetPaneId = event.target.getAttribute('data-bs-target');
+						let pane = document.querySelector(targetPaneId);
+						if (pane && pane.querySelector('.swiper') && pane.querySelector('.swiper').swiper) {
+							pane.querySelector('.swiper').swiper.update();
+						}
+					});
+				});
+			} catch (err) {
+				console.error("Lỗi khởi tạo Swiper:", err);
+			}
+		});
+
+		// 2. CÔNG TẮC ĐÈN SÁNG (TRẮNG) / TỐI (ĐEN)
+		const themeToggleBtn = document.getElementById('themeToggle');
+		const themeIcon = themeToggleBtn.querySelector('i');
+
+		if (localStorage.getItem('theme') === 'light') {
+			document.body.classList.add('light-mode');
+			themeIcon.classList.replace('ti-sun', 'ti-moon');
+		}
+
+		themeToggleBtn.addEventListener('click', () => {
+			document.body.classList.toggle('light-mode');
+			if (document.body.classList.contains('light-mode')) {
+				localStorage.setItem('theme', 'light');
+				themeIcon.classList.replace('ti-sun', 'ti-moon');
+			} else {
+				localStorage.setItem('theme', 'dark');
+				themeIcon.classList.replace('ti-moon', 'ti-sun');
+			}
+		});
+
+		// 3. HỆ THỐNG LIVE SEARCH (28 SẢN PHẨM)
+		const searchToggle = document.getElementById('searchToggle');
+		const closeSearch = document.getElementById('closeSearch');
+		const searchOverlay = document.getElementById('searchOverlay');
+		const searchInput = document.getElementById('searchInput');
+		const searchResults = document.getElementById('searchResults');
+
+		if (searchToggle && closeSearch) {
+			searchToggle.addEventListener('click', () => {
+				searchOverlay.classList.add('active');
+				setTimeout(() => searchInput.focus(), 100);
+			});
+			closeSearch.addEventListener('click', () => {
+				searchOverlay.classList.remove('active');
+				searchInput.value = '';
+				searchResults.innerHTML = '';
+			});
+			searchOverlay.addEventListener('click', (e) => {
+				if (e.target === searchOverlay) {
+					searchOverlay.classList.remove('active');
+				}
+			});
+		}
+
+		const productDatabase = [
+			// BEAUTY FORMULAS (12 SẢN PHẨM)
+			{ id: "ban-chai-massa-luoi", name: "Bàn Chải Mát Xa Lưỡi", brand: "BEAUTY FORMULAS", img: "images/beauty-formulas/massa-luoi/BÀN_CHẢI_MASSAGE_LƯỠI_1.jpg_202608121043.jpg", link: "beauty-formulas/ban-chai-massa-luoi.html" },
+			{ id: "ban-chai-cao-luoi", name: "Bàn Chải Vệ Sinh Lưỡi", brand: "BEAUTY FORMULAS", img: "images/beauty-formulas/cao-luoi/bcvsl4.jpg", link: "beauty-formulas/ban-chai-cao-luoi.html" },
+			{ id: "tam-chi-50-cay", name: "Tăm Chỉ Nha Khoa Bạc Hà", brand: "BEAUTY FORMULAS", img: "images/beauty-formulas/tam-chi-bac-ha/tămchibacha.jpg", link: "beauty-formulas/tam-chi-50-cay.html" },
+			{ id: "tan-chi-tht", name: "Tăm Chỉ Than Hoạt Tính", brand: "BEAUTY FORMULAS", img: "images/beauty-formulas/tam-chi-tht/tam-chi-tht(2).jpeg", link: "beauty-formulas/tan-chi-tht.html" },
+			{ id: "kem-duong-da-chan", name: "Kem Dưỡng Da Chân", brand: "BEAUTY FORMULAS", img: "images/beauty-formulas/kem-ddchan/đddchan.png", link: "beauty-formulas/kem-duong-da-chan.html" },
+			{ id: "mieng-dan-tay-long", name: "Miếng Dán Tẩy Lông (40)", brand: "BEAUTY FORMULAS", img: "images/beauty-formulas/mieng-tay-long-40m/MTL-1.jpg", link: "beauty-formulas/mieng-dan-tay-long.html" },
+			{ id: "xit-thom-mieng", name: "Xịt Thơm Miệng (15ml)", brand: "BEAUTY FORMULAS", img: "images/beauty-formulas/xit-thom-mieng/xtm.jpg", link: "beauty-formulas/xit-thom-mieng.html" },
+			{ id: "chi-nha-khoa-100m", name: "Chỉ Nha Khoa (100m)", brand: "BEAUTY FORMULAS", img: "images/beauty-formulas/chi100m/chi-100m.jpg", link: "beauty-formulas/chi-nha-khoa-100m.html" },
+			{ id: "dung-dich-ve-sinh-gentle", name: "DDVS Gentle (250ml)", brand: "BEAUTY FORMULAS", img: "images/beauty-formulas/ddvspndiunhe/a4.png", link: "beauty-formulas/dung-dich-ve-sinh-gentle.html" },
+			{ id: "dung-dich-ve-sinh-aloe-vera", name: "DDVS Aloe Vera (250ml)", brand: "BEAUTY FORMULAS", img: "images/beauty-formulas/ddvspnnhadam/nd1.png", link: "beauty-formulas/dung-dich-ve-sinh-aloe-vera.html" },
+			{ id: "dung-dich-ve-sinh-deodorising", name: "DDVS Deodorising", brand: "BEAUTY FORMULAS", img: "images/beauty-formulas/ddvspnhuongphan/ddvspnhp.jpg", link: "beauty-formulas/dung-dich-ve-sinh-deodorising.html" },
+			{ id: "xit-khu-mui-giay", name: "Xịt Khử Mùi Giày (150ml)", brand: "BEAUTY FORMULAS", img: "images/beauty-formulas/xit-giay/xit-giay.jpg", link: "beauty-formulas/xit-khu-mui-giay.html" },
+
+			// BIOXCIN (13 SẢN PHẨM)
+			{ id: "dau-goi-bioxcin-classic-toc-thuong", name: "Dầu Gội Classic Tóc Thường", brand: "BIOXCIN", img: "images/bioxcin/dau-goi-toc-kho-thuong/dau-goi-ngan-rung-toc-thuong.jpg", link: "bioxcin/dau-goi-bioxcin-classic-toc-thuong.html" },
+			{ id: "dau-goi-bioxcin-keratin-argan", name: "Dầu Gội Keratin & Argan", brand: "BIOXCIN", img: "images/bioxcin/dau-goi-phuc-hoi-agian/dau-goi-phuc-hoi-toc .jpg", link: "bioxcin/dau-goi-bioxcin-keratin-argan.html" },
+			{ id: "dau-goi-bioxcin-toi-den", name: "Dầu Gội Tỏi Đen (300ml)", brand: "BIOXCIN", img: "images/bioxcin/dau-goi-toi-den/dau-goi-toi.jpg", link: "bioxcin/dau-goi-bioxcin-toi-den.html" },
+			{ id: "dau-goi-bioxcin-nourishing-oils", name: "Dầu Gội Nourishing Oils", brand: "BIOXCIN", img: "images/bioxcin/dau-goi-olis/dau-goi.png", link: "bioxcin/dau-goi-bioxcin-nourishing-oils.html" },
+			{ id: "dau-goi-bioxcin-classic-toc-dau", name: "Dầu Gội Classic Tóc Dầu", brand: "BIOXCIN", img: "images/bioxcin/dau-goi-toc-dau/dau-goi-ngan-rung-toc-dau .jpg", link: "bioxcin/dau-goi-bioxcin-classic-toc-dau.html" },
+			{ id: "mat-na-bioxcin-keratin", name: "Mặt Nạ Phục Hồi Keratin", brand: "BIOXCIN", img: "images/bioxcin/mat-na-phuc-hoi-argan/mat-na-duong-toc.png", link: "bioxcin/mat-na-bioxcin-keratin.html" },
+			{ id: "tinh-dau-bioxcin-keratin", name: "Tinh Dầu Phục Hồi Keratin", brand: "BIOXCIN", img: "images/bioxcin/tinh-dau-phuc-hoi-argan/dau-duong-toc-oil.jpg", link: "bioxcin/tinh-dau-bioxcin-keratin.html" },
+			{ id: "dau-goi-bioxcin-collagen", name: "Dầu Gội Phồng Tóc Collagen", brand: "BIOXCIN", img: "images/bioxcin/dau-goi-phong-toc-colagen/dau-goi-ngan-rung-toc.jpg", link: "bioxcin/dau-goi-bioxcin-collagen.html" },
+			{ id: "dau-goi-bioxcin-tri-gau", name: "Dầu Gội Giảm Gàu Thermal", brand: "BIOXCIN", img: "images/bioxcin/dau-goi-tri-gau/dau-goi-tri-gau.jpg", link: "bioxcin/dau-goi-bioxcin-tri-gau.html" },
+			{ id: "dau-xa-bioxcin-nourishing", name: "Dầu Xả Nourishing", brand: "BIOXCIN", img: "images/bioxcin/dau-xa-Nourishing-Hair-Care/dau-xa.jpg", link: "bioxcin/dau-xa-bioxcin-nourishing.html" },
+			{ id: "xit-duong-toc-bioxcin-nourishing", name: "Xịt Dưỡng Tóc Nourishing", brand: "BIOXCIN", img: "images/bioxcin/xit-duong-phong-toc/nuoc-duong-toc-dang-long.jpg", link: "bioxcin/xit-duong-toc-bioxcin-nourishing.html" },
+			{ id: "serum-bioxcin-quantum", name: "Serum Ngăn Rụng Tóc Quantum", brand: "BIOXCIN", img: "images/bioxcin/serum/serum.jpg", link: "bioxcin/serum-bioxcin-quantum.html" },
+			{ id: "xit-duong-toc-bioxcin-collagen", name: "Xịt Dưỡng Phồng Collagen", brand: "BIOXCIN", img: "images/bioxcin/xit-duong-toc-collagen/nuoc-duong-toc.jpg", link: "bioxcin/xit-duong-toc-bioxcin-collagen.html" },
+
+			// BODY&MIND (3 SẢN PHẨM)
+			{ id: "ban-chai-cha-chan", name: "Bàn Chải Chà Chân Body&Mind", brand: "BODY&MIND", img: "images/bodymind/ban-chai-cha-chan/3.jpg", link: "bodymind/ban-chai-cha-chan.html" },
+			{ id: "ban-chai-tam-xo-muop", name: "Bàn Chải Tắm Xơ Mướp Body&Mind", brand: "BODY&MIND", img: "images/bodymind/ban-chai-tam-xo-muop/8.jpg", link: "bodymind/ban-chai-tam-xo-muop.html" },
+			{ id: "bong-tam-xo-muop", name: "Bông Tắm Xơ Mướp Body&Mind", brand: "BODY&MIND", img: "images/bodymind/bong-tam-xo-muop/13.jpg", link: "bodymind/bong-tam-xo-muop.html" }
+		];
+
+		if (searchInput) {
+			searchInput.addEventListener('input', function() {
+				const keyword = this.value.toLowerCase().trim();
+				searchResults.innerHTML = '';
+				if (keyword.length === 0) return;
+
+				const filteredProducts = productDatabase.filter(product =>
+					product.name.toLowerCase().includes(keyword) ||
+					product.brand.toLowerCase().includes(keyword)
+				);
+
+				if (filteredProducts.length === 0) {
+					searchResults.innerHTML = `<p class="text-center text-muted mt-3">Không tìm thấy sản phẩm "${keyword}"</p>`;
+					return;
+				}
+
+				filteredProducts.forEach(product => {
+					const itemHTML = `
+						<a href="${product.link}" class="search-item">
+							<img src="${product.img}" alt="${product.name}">
+							<div>
+								<div class="brand">${product.brand}</div>
+								<p class="title">${product.name}</p>
+							</div>
+						</a>
+					`;
+					searchResults.insertAdjacentHTML('beforeend', itemHTML);
+				});
+			});
+		}
+
+		// 4. TRỢ LÝ CHAT AI & KẾT NỐI FORM LIÊN HỆ
+		const API_URL = "https://bot-webste.onrender.com";
+		const CHAT_KEY = "bpv_chat_history";
+		let sessionId = localStorage.getItem('bpv_user_id');
+		if (!sessionId) {
+			sessionId = 'khach_web_' + Date.now();
+			localStorage.setItem('bpv_user_id', sessionId);
+		}
+
+		function escapeHtml(str) {
+			const div = document.createElement('div');
+			div.textContent = str;
+			return div.innerHTML;
+		}
+
+		function appendMsg(sender, text, isSave = true) {
+			const chat = document.getElementById('bpvChatMessages');
+			if (!chat) return;
+
+			const msgDiv = document.createElement('div');
+			msgDiv.className = `bpv-msg ${sender}`;
+			if (sender === 'bot') {
+				msgDiv.innerHTML = escapeHtml(String(text)).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+			} else {
+				msgDiv.textContent = String(text);
+			}
+			chat.appendChild(msgDiv);
+			chat.scrollTop = chat.scrollHeight;
+
+			if (isSave) {
+				let messages = [];
+				try {
+					const history = localStorage.getItem(CHAT_KEY);
+					messages = history ? JSON.parse(history) : [];
+				} catch (e) {
+					messages = [];
+				}
+				messages.push({ sender: sender, text: String(text) });
+				if (messages.length > 30) messages = messages.slice(-30);
+				localStorage.setItem(CHAT_KEY, JSON.stringify(messages));
+			}
+		}
+
+		window.addEventListener('DOMContentLoaded', () => {
+			const chat = document.getElementById('bpvChatMessages');
+			if (!chat) return;
+			chat.innerHTML = '';
+
+			try {
+				const history = localStorage.getItem(CHAT_KEY);
+				if (history) {
+					const messages = JSON.parse(history);
+					messages.forEach(msg => appendMsg(msg.sender, msg.text, false));
+				} else {
+					appendMsg("bot", "Xin chào! Mình là trợ lý của CÔNG TY TNHH B.P.V. Mình có thể hỗ trợ thông tin sản phẩm hay đặt hàng cho bạn?", false);
+				}
+			} catch (e) {
+				appendMsg("bot", "Xin chào! Mình là trợ lý của CÔNG TY TNHH B.P.V. Mình có thể hỗ trợ thông tin sản phẩm hay đặt hàng cho bạn?", false);
+			}
+		});
+
+		function toggleBpvChat() {
+			const panel = document.getElementById('bpvChatPanel');
+			const chat = document.getElementById('bpvChatMessages');
+			if (!panel) return;
+			const isOpening = panel.style.display !== 'flex';
+			panel.style.display = isOpening ? 'flex' : 'none';
+
+			if (isOpening && chat) {
+				chat.scrollTop = chat.scrollHeight;
+				setTimeout(() => { chat.scrollTop = chat.scrollHeight; }, 50);
+			}
+		}
+
+		async function sendToBpvBot(userDisplayMsg, botPromptMsg) {
+			const inp = document.getElementById('bpvChatInput');
+			const btn = document.getElementById('bpvChatBtn');
+			const chat = document.getElementById('bpvChatMessages');
+
+			appendMsg('user', userDisplayMsg);
+			if (inp) inp.disabled = true;
+			if (btn) btn.disabled = true;
+
+			const botMsgDiv = document.createElement('div');
+			botMsgDiv.className = 'bpv-msg bot loading-msg';
+			botMsgDiv.textContent = "Bạn đợi B.P.V một chút nhé...";
+			chat.appendChild(botMsgDiv);
+			chat.scrollTop = chat.scrollHeight;
+
+			try {
+				const res = await fetch(`${API_URL}/api/chat`, {
+					method: 'POST',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({ user_id: sessionId, message: botPromptMsg })
+				});
+				const data = await res.json();
+				if (botMsgDiv.parentNode) chat.removeChild(botMsgDiv);
+				appendMsg('bot', data.reply || data.response || "Cảm ơn bạn! B.P.V đã ghi nhận thông tin và sẽ phản hồi sớm nhất.");
+			} catch (error) {
+				if (botMsgDiv.parentNode) chat.removeChild(botMsgDiv);
+				appendMsg('bot', "[Hệ thống đang bận, bạn vui lòng liên hệ Hotline +028.3519.3043 hoặc thử lại sau nhé]", false);
+			} finally {
+				if (inp) { inp.disabled = false; inp.focus(); }
+				if (btn) btn.disabled = false;
+			}
+		}
+
+		async function sendBpvMsg() {
+			const inp = document.getElementById('bpvChatInput');
+			const text = inp.value.trim();
+			if (!text) return;
+			inp.value = '';
+			await sendToBpvBot(text, text);
+		}
+
+		const formKhachHang = document.getElementById('formKhachHang');
+		if (formKhachHang) {
+			formKhachHang.addEventListener('submit', async function(e) {
+				e.preventDefault();
+				const hoTen = document.getElementById('kh_hoTen').value.trim();
+				const soDienThoai = document.getElementById('kh_soDienThoai').value.trim();
+				const noiDung = document.getElementById('kh_noiDung').value.trim();
+				const dongY = document.getElementById('kh_dongY').checked;
+
+				if (!hoTen || !soDienThoai || !noiDung) {
+					Swal.fire('Thiếu thông tin', 'Vui lòng điền đầy đủ Họ tên, Số điện thoại và Nội dung!', 'warning');
+					return;
+				}
+				if (!/^(0|\+84)[0-9]{8,10}$/.test(soDienThoai.replace(/[\s.-]/g, ''))) {
+					Swal.fire('Số điện thoại chưa hợp lệ', 'Vui lòng kiểm tra lại số điện thoại liên hệ.', 'warning');
+					return;
+				}
+				if (!dongY) {
+					Swal.fire('Xác nhận bảo mật', 'Vui lòng tích chọn đồng ý với Chính sách bảo mật thông tin.', 'warning');
+					return;
+				}
+
+				const submitBtn = formKhachHang.querySelector('button[type="submit"]');
+				const oldText = submitBtn.innerHTML;
+				submitBtn.disabled = true;
+				submitBtn.innerHTML = 'ĐANG CHUYỂN SANG TRỢ LÝ B.P.V...';
+
+				const panel = document.getElementById('bpvChatPanel');
+				if (panel && panel.style.display !== 'flex') {
+					toggleBpvChat();
+				}
+
+				const displayMsg = `Yêu cầu tư vấn: ${noiDung} (${hoTen} - ${soDienThoai})`;
+				const promptForAI = `Chào Trợ lý BPV, mình gửi yêu cầu liên hệ tư vấn từ trang chủ:\n- Họ tên: ${hoTen}\n- SĐT: ${soDienThoai}\n- Nội dung cần tư vấn: ${noiDung}\nNhờ bạn tiếp nhận và hỗ trợ giúp mình nhé!`;
+
+				formKhachHang.reset();
+				await sendToBpvBot(displayMsg, promptForAI);
+
+				submitBtn.disabled = false;
+				submitBtn.innerHTML = oldText;
+			});
+		}
+	</script>
+	<script src="bpv-policies.js"></script>
+	<script src="bpv-stock.js"></script>
+</body>
+</html>

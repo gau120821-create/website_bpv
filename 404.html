@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>404 - Không Tìm Thấy Trang | Công ty TNHH B.P.V</title>
+	<link rel="icon" type="image/png" href="/images/logo-bpv.png">
+	<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons@latest/iconfont/tabler-icons.min.css">
+	<style>
+		:root {
+			--primary-green: #00ff88;
+			--primary-dark: #008542;
+			--bg-dark: #050505;
+			--text-light: #e0e0e0;
+		}
+		body {
+			font-family: 'Open Sans', sans-serif;
+			background-color: var(--bg-dark);
+			color: var(--text-light);
+			min-height: 100vh;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			margin: 0;
+			padding: 20px;
+			overflow: hidden;
+		}
+		.liquid-bg { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; background-color: #030303; }
+		.blob { position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.45; }
+		.blob-1 { background: #008542; width: 45vw; height: 45vw; top: -10%; left: -10%; }
+		.blob-2 { background: #004F98; width: 40vw; height: 40vw; bottom: -10%; right: -5%; }
+		.blob-3 { background: #8B1A2B; width: 35vw; height: 35vw; top: 30%; left: 30%; }
+		.glass-404 {
+			max-width: 560px;
+			width: 100%;
+			padding: 45px 35px;
+			text-align: center;
+			background: rgba(20, 20, 25, 0.55);
+			backdrop-filter: blur(24px) saturate(120%);
+			-webkit-backdrop-filter: blur(24px) saturate(120%);
+			border: 1px solid rgba(255, 255, 255, 0.14);
+			border-radius: 24px;
+			box-shadow: 0 30px 60px rgba(0, 0, 0, 0.65);
+		}
+		.code-404 {
+			font-size: 5rem;
+			font-weight: 800;
+			line-height: 1;
+			background: linear-gradient(135deg, #00ff88 0%, #00d2ff 100%);
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+		}
+		.btn-home {
+			background: linear-gradient(135deg, var(--primary-dark), var(--primary-green));
+			color: #050505;
+			font-weight: 700;
+			border-radius: 30px;
+			padding: 12px 28px;
+			text-decoration: none;
+			display: inline-flex;
+			align-items: center;
+			transition: 0.3s;
+		}
+		.btn-home:hover {
+			color: #000;
+			box-shadow: 0 0 22px rgba(0, 255, 136, 0.55);
+			transform: translateY(-2px);
+		}
+		body.light-mode { background-color: #f4f7f9; color: #333; }
+		body.light-mode .liquid-bg { background-color: #eef2f5; }
+		body.light-mode .glass-404 { background: rgba(255, 255, 255, 0.88); border-color: rgba(0, 0, 0, 0.08); box-shadow: 0 15px 35px rgba(0,0,0,0.08); }
+		body.light-mode h1 { color: #1a1a1a; }
+		body.light-mode p { color: #555; }
+		body.light-mode .logo-bpv { filter: none !important; }
+		body.light-mode .code-404 { background: none; -webkit-text-fill-color: var(--primary-dark); }
+		body.light-mode .btn-home { background: var(--primary-dark); color: #fff; }
+	</style>
+</head>
+<body>
+	<div class="liquid-bg">
+		<div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div>
+	</div>
+	<div class="glass-404">
+		<img src="/images/logo-bpv.png" alt="B.P.V Logo" height="42" class="mb-4 logo-bpv" style="filter: brightness(0) invert(1);">
+		<div class="code-404 mb-2">404</div>
+		<h1 class="h4 fw-bold mb-3">Không tìm thấy đường dẫn này</h1>
+		<p class="mb-4" style="line-height: 1.7;">Trang bạn đang tìm kiếm có thể đã được cập nhật địa chỉ mới hoặc không tồn tại trên hệ thống của <strong>Công ty TNHH B.P.V</strong>.</p>
+		<a href="/index.html" class="btn-home"><i class="ti ti-home me-2"></i>Quay về Trang chủ B.P.V</a>
+	</div>
+	<script>
+		if (localStorage.getItem('theme') === 'light') {
+			document.body.classList.add('light-mode');
+		}
+	</script>
+</body>
+</html>
