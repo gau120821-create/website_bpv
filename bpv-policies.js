@@ -17,7 +17,7 @@ const bpvPolicies = {
 			<ul>
 				<li><strong>Bước 1:</strong> Khách hàng tìm kiếm, lựa chọn sản phẩm, số lượng cần mua trên website và nhấn nút <em>"Mua ngay"</em> hoặc <em>"Đặt mua"</em>.</li>
 				<li><strong>Bước 2:</strong> Điền đầy đủ thông tin người nhận (Họ tên, Số điện thoại, Địa chỉ giao hàng, Email nếu có), tích chọn đồng ý với chính sách giao dịch và nhấn gửi yêu cầu đặt hàng qua Trợ lý B.P.V.</li>
-				<li><strong>Bước 3:</strong> Hệ thống Trợ lý B.P.V tiếp nhận thông tin và phản hồi mã ghi nhận yêu cầu. Trong giờ hành chính (Thứ 2 – Thứ 7), bộ phận Chăm sóc khách hàng của B.P.V sẽ gọi điện trực tiếp để xác nhận chi tiết sản phẩm, phí vận chuyển và tổng số tiền thanh toán trước khi xuất kho.</li>
+				<li><strong>Bước 3:</strong> Hệ thống Trợ lý B.P.V tiếp nhận thông tin và phản hồi mã ghi nhận yêu cầu. Trong giờ hành chính (Thứ 2 – Thứ 6), bộ phận Chăm sóc khách hàng của B.P.V sẽ gọi điện trực tiếp để xác nhận chi tiết sản phẩm, phí vận chuyển và tổng số tiền thanh toán trước khi xuất kho.</li>
 			</ul>
 
 			<h6>3. Quy định thay đổi hoặc hủy đơn hàng</h6>
@@ -29,8 +29,8 @@ const bpvPolicies = {
 				<li><strong>Trách nhiệm của Khách hàng:</strong> Cung cấp chính xác thông tin người nhận và số điện thoại liên lạc; kiểm tra ngoại quan sản phẩm khi nhận hàng và thanh toán đầy đủ giá trị đơn hàng đã xác nhận.</li>
 			</ul>
 
-			<h6>5. Cơ chế giải quyết tranh chấp, khiếu nại</h6>
-			<p>Mọi khiếu nại, tranh chấp phát sinh từ giao dịch trên website sẽ được ưu tiên giải quyết trên tinh thần thương lượng, hòa giải giữa hai bên trong vòng 07 ngày làm việc kể từ khi tiếp nhận phản ánh qua Hotline <strong>+028.3519.3043</strong>. Trường hợp không đạt được thỏa thuận, vụ việc sẽ được đưa ra cơ quan nhà nước có thẩm quyền giải quyết theo quy định của pháp luật Việt Nam.</p>
+			<h6>5. Cơ chế tiếp nhận, giải quyết phản ánh, khiếu nại và tranh chấp</h6>
+			<p>Mọi phản ánh, yêu cầu, khiếu nại hoặc tranh chấp phát sinh từ giao dịch trên website được tiếp nhận trực tuyến qua Hotline <strong>+028.3519.3043</strong>, Email <strong>pkd.bpv@bpvco.vn</strong> hoặc khung chat Trợ lý B.P.V trên website. B.P.V cam kết <strong>phản hồi ban đầu trong vòng tối đa 24 giờ làm việc</strong> kể từ khi tiếp nhận và ưu tiên giải quyết trên tinh thần thương lượng, hòa giải giữa hai bên trong vòng <strong>07 ngày làm việc</strong> kể từ khi tiếp nhận phản ánh. Trường hợp không đạt được thỏa thuận, vụ việc sẽ được đưa ra cơ quan nhà nước có thẩm quyền giải quyết theo quy định của pháp luật Việt Nam.</p>
 		`
 	},
 	privacy: {
@@ -64,9 +64,9 @@ const bpvPolicies = {
 			<p><strong>CÔNG TY TNHH B.P.V</strong><br>
 			<strong>Mã số doanh nghiệp:</strong> 0303004765 do Phòng Đăng ký kinh doanh – Sở Kế hoạch và Đầu tư TP. Hồ Chí Minh cấp lần đầu ngày 09/07/2003, đăng ký thay đổi lần thứ 10 ngày 18/02/2025.<br>
 			<strong>Người đại diện theo pháp luật:</strong> Phạm Khánh Châu – Chức danh: Giám đốc.<br>
-			<strong>Địa chỉ trụ sở:</strong> L18-11-13, Tầng 18, Tòa nhà Vincom Center Đồng Khởi, 72 Lê Thánh Tôn, Phường Sài Gòn, TP. Hồ Chí Minh <em>(Địa chỉ theo GCN ĐKDN trước sáp nhập: Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh)</em>.<br>
+			<strong>Địa chỉ trụ sở:</strong> L18-11-13, Tầng 18, Tòa nhà Vincom Center Đồng Khởi, 72 Lê Thánh Tôn, Phường Bến Nghé, Quận 1, Thành phố Hồ Chí Minh, Việt Nam <em>(Địa danh hành chính mới sau sáp nhập: Phường Sài Gòn, TP. Hồ Chí Minh)</em>.<br>
 			<strong>Điện thoại:</strong> +028.3519.3043 | <strong>Email:</strong> pkd.bpv@bpvco.vn</p>
-			<p>Khách hàng có quyền yêu cầu kiểm tra, cập nhật, điều chỉnh hoặc xóa bỏ dữ liệu cá nhân của mình bất kỳ lúc nào bằng cách gọi điện trực tiếp tới số <strong>+028.3519.3043</strong> hoặc gửi yêu cầu qua email <strong>pkd.bpv@bpvco.vn</strong>.</p>
+			<p>Khách hàng có quyền yêu cầu xem, chỉnh sửa, <strong>hạn chế xử lý</strong> hoặc xóa, hủy dữ liệu cá nhân của mình bằng cách liên hệ Hotline <strong>+028.3519.3043</strong> hoặc Email <strong>pkd.bpv@bpvco.vn</strong>. B.P.V xác nhận tiếp nhận trong <strong>24 giờ làm việc</strong> và thực hiện chỉnh sửa, hạn chế xử lý hoặc xóa, hủy dữ liệu (trừ dữ liệu bắt buộc lưu trữ theo quy định kế toán, thuế) trong vòng <strong>03 ngày làm việc</strong>.</p>
 
 			<h6>6. Cam kết bảo mật & Cơ chế tiếp nhận, giải quyết khiếu nại về thông tin cá nhân</h6>
 			<p>Công ty TNHH B.P.V áp dụng các biện pháp kỹ thuật và phân quyền quản trị chặt chẽ nhằm bảo vệ dữ liệu cá nhân khỏi việc truy cập, đánh cắp hoặc tiết lộ trái phép.</p>
@@ -126,7 +126,7 @@ const bpvPolicies = {
 			<h6>1. Quyền lợi đồng kiểm trước khi thanh toán</h6>
 			<p>Nhằm bảo vệ tối đa quyền lợi người tiêu dùng, tất cả các đơn hàng do Công ty TNHH B.P.V gửi đi đều hỗ trợ <strong>đồng kiểm (kiểm tra ngoại quan)</strong> cùng nhân viên giao hàng của Nhất Tín Logistics hoặc nhân viên giao nhận B.P.V trước khi thanh toán tiền mặt (COD). Quý khách có quyền mở thùng carton đóng gói bên ngoài để kiểm tra:</p>
 			<ul>
-				<li>Đúng tên sản phẩm, phân loại thương hiệu (Bioxcin, Beauty Formulas, Body&Mind) và đủ số lượng theo đơn đã xác nhận.</li>
+				<li>Đúng tên sản phẩm, phân loại thương hiệu (Bioxcin, Beauty Formulas, Body&amp;Mind) và đủ số lượng theo đơn đã xác nhận.</li>
 				<li>Tình trạng bao bì sản phẩm nguyên vẹn, còn hạn sử dụng rõ ràng, có đầy đủ tem nhãn phụ tiếng Việt theo quy định nhập khẩu chính ngạch, không bị rò rỉ, nứt vỡ do va đập khi vận chuyển.</li>
 				<li>Đối chiếu chứng từ giao hàng / hóa đơn đi kèm kiện hàng (nếu có).</li>
 			</ul>
@@ -156,9 +156,22 @@ const bpvPolicies = {
 
 			<h6>3. Phương thức đổi hàng, hoàn tiền & Chi phí vận chuyển</h6>
 			<ul>
-				<li><strong>Chi phí vận chuyển đổi trả:</strong> Công ty TNHH B.P.V chịu toàn bộ chi phí vận chuyển hai chiều phát sinh đối với mọi trường hợp đổi trả do lỗi sản phẩm, lỗi đóng gói hoặc lỗi vận chuyển.</li>
+				<li><strong>Chi phí vận chuyển đổi trả:</strong> Công ty TNHH B.P.V chịu toàn bộ chi phí vận chuyển hai chiều phát sinh đối với mọi trường hợp đổi trả do lỗi sản phẩm, lỗi đóng gói hoặc lỗi vận chuyển. Trường hợp khách hàng muốn đổi sản phẩm theo nhu cầu cá nhân (sản phẩm còn nguyên seal/tem niêm phong), khách hàng thanh toán chi phí vận chuyển hai chiều phát sinh.</li>
 				<li><strong>Đổi sản phẩm mới:</strong> B.P.V gửi bù hoặc đổi lại đúng sản phẩm mới nguyên vẹn cho Quý khách ngay sau khi xác nhận yêu cầu hợp lệ.</li>
 				<li><strong>Phương thức và thời gian hoàn tiền:</strong> Trong trường hợp sản phẩm cần đổi tạm hết hàng hoặc Quý khách yêu cầu trả hàng hoàn tiền hợp lệ, B.P.V sẽ hoàn trả toàn bộ số tiền Quý khách đã thanh toán qua hình thức <strong>chuyển khoản ngân hàng</strong> theo số tài khoản Quý khách cung cấp trong vòng <strong>03 – 05 ngày làm việc</strong> kể từ ngày kho B.P.V nhận lại sản phẩm trả về.</li>
+			</ul>
+		`
+	},
+	complaint: {
+		slug: "giai-quyet-khieu-nai",
+		title: "Phương Thức Tiếp Nhận & Giải Quyết Phản Ánh, Khiếu Nại",
+		content: `
+			<h6>1. Các phương thức tiếp nhận phản ánh, yêu cầu, khiếu nại</h6>
+			<p>Công ty TNHH B.P.V tiếp nhận mọi phản ánh, yêu cầu, khiếu nại qua Email <strong>pkd.bpv@bpvco.vn</strong>, Hotline <strong>+028.3519.3043</strong> (Thứ 2 – Thứ 6), khung chat Trợ lý B.P.V trên website hoặc trực tiếp tại văn phòng <strong>CÔNG TY TNHH B.P.V</strong> (L18-11-13, Tầng 18, Tòa nhà Vincom Center Đồng Khởi, 72 Lê Thánh Tôn, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh).</p>
+			<h6>2. Trình tự, thủ tục và thời hạn xử lý</h6>
+			<ul>
+				<li><strong>Tiếp nhận &amp; xác minh:</strong> Ghi nhận thông tin đơn hàng/vận đơn và phản hồi ban đầu trong vòng tối đa <strong>24 giờ làm việc</strong> kể từ khi tiếp nhận.</li>
+				<li><strong>Giải quyết dứt điểm:</strong> Phối hợp đối soát và giải quyết trong vòng <strong>07 ngày làm việc</strong> kể từ khi tiếp nhận phản ánh; nếu không đạt được thỏa thuận sẽ chuyển cơ quan nhà nước có thẩm quyền giải quyết theo quy định pháp luật.</li>
 			</ul>
 		`
 	}
