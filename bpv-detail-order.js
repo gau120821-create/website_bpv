@@ -220,7 +220,7 @@
 							<div class="form-check mb-3">
 								<input class="form-check-input" type="checkbox" id="order_dongY" required>
 								<label class="form-check-label small" for="order_dongY" style="font-size: 0.8rem; line-height: 1.45;">
-									Tôi đã đọc và đồng ý với <a href="#dieu-kien-giao-dich" onclick="openPolicyModal('terms'); return false;" class="text-bpv-accent text-decoration-underline">Điều kiện giao dịch chung</a> &amp; <a href="#chinh-sach-bao-mat" onclick="openPolicyModal('privacy'); return false;" class="text-bpv-accent text-decoration-underline">Chính sách bảo mật</a> của B.P.V.
+									Tôi đã rà soát thông tin và đồng ý với <a href="/dieu-khoan" target="_blank" rel="noopener noreferrer" class="text-green text-decoration-underline">Điều khoản sử dụng</a>, <a href="/chinh-sach-bao-mat" target="_blank" rel="noopener noreferrer" class="text-green text-decoration-underline">Chính sách bảo mật</a>, <a href="/chinh-sach-hoan-tien-cham-dut-dich-vu" target="_blank" rel="noopener noreferrer" class="text-green text-decoration-underline">Chính sách đổi trả &amp; hoàn tiền</a> và <a href="/quyen-va-nghia-vu-cua-cac-ben" target="_blank" rel="noopener noreferrer" class="text-green text-decoration-underline">Quyền và nghĩa vụ của các bên</a>.
 								</label>
 							</div>
 

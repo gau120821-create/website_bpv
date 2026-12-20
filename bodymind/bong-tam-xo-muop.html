@@ -123,7 +123,52 @@
 			.blob-1 { top: -5%; left: -10%; } .blob-2 { bottom: -5%; right: -10%; animation-delay: -3s; } .blob-3 { top: 40%; left: 10%; animation-delay: -6s; }
 		}
 		@keyframes floatBlobMobile { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(15vw, -10vh) scale(1.1); } 100% { transform: translate(-10vw, 15vh) scale(1.2); } }
-	</style>
+	
+/* === FIX SOCIAL ICONS & FOOTER (B.P.V) === */
+footer a:not(.social-btn) { text-decoration: none !important; }
+footer a:not(.social-btn):hover { text-decoration: underline !important; }
+footer .social-btn, footer .social-btn:hover, footer .social-btn * { text-decoration: none !important; }
+body.light-mode footer img { filter: none !important; opacity: 1 !important; display: inline-block !important; }
+
+footer .social-icons { display: flex !important; align-items: center !important; gap: 15px !important; flex-wrap: wrap; }
+footer .social-btn {
+display: flex !important; align-items: center !important;
+width: 45px !important; height: 45px !important; border-radius: 45px !important;
+background: rgba(255, 255, 255, 0.06) !important; color: #fff !important;
+border: 1px solid rgba(255, 255, 255, 0.15) !important; overflow: hidden !important;
+transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) !important;
+animation: floatSocial 3s ease-in-out infinite alternate !important;
+text-decoration: none !important;
+}
+footer .social-btn.facebook { animation-delay: 0s !important; }
+footer .social-btn.tiktok { animation-delay: 0.2s !important; }
+footer .social-btn.zalo { animation-delay: 0.4s !important; }
+@keyframes floatSocial {
+0% { transform: translateY(0); }
+100% { transform: translateY(-6px); }
+}
+footer .social-btn i { font-size: 1.3rem; min-width: 45px; text-align: center; transition: all 0.4s; }
+footer .social-btn .social-text {
+font-size: 0.95rem; font-weight: 600; white-space: nowrap;
+opacity: 0; width: 0; transform: translateX(15px);
+transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+footer .social-btn:hover { width: 135px !important; border-color: transparent !important; animation-play-state: paused !important; }
+footer .social-btn:hover i { min-width: auto; margin-left: 15px; margin-right: 8px; }
+footer .social-btn:hover .social-text { opacity: 1; width: auto; transform: translateX(0); }
+footer .social-btn.facebook:hover { background: #1877F2 !important; color: #fff !important; }
+footer .social-btn.tiktok:hover { background: #111111 !important; color: #fff !important; }
+footer .social-btn.zalo:hover { background: #0068FF !important; color: #fff !important; }
+
+body.light-mode footer .social-btn {
+background: #ffffff !important; color: #333 !important;
+border-color: rgba(0, 0, 0, 0.2) !important;
+}
+body.light-mode footer .social-btn:hover { color: #fff !important; border-color: transparent !important; }
+/* === END FIX SOCIAL ICONS & FOOTER (B.P.V) === */
+
+body.light-mode footer .text-white { color: #111111 !important; }
+</style>
 </head>
 <body>
 	<div class="liquid-bg">
@@ -210,44 +255,70 @@
 	<!-- FOOTER CHUẨN PHÁP LÝ BỘ CÔNG THƯƠNG & GCN ĐKDN LẦN 10 -->
 	<footer>
 		<div class="container">
-			<div class="row g-4 align-items-start pb-4 border-bottom border-secondary border-opacity-25">
-				<div class="col-lg-5">
-					<img src="../images/logo-bpv.png" alt="BPV Logo" height="42" class="mb-3 footer-logo">
-					<h5 class="fw-bold mb-2">CÔNG TY TNHH B.P.V</h5>
-					<p class="small mb-1"><i class="ti ti-id me-2"></i><strong>Mã số doanh nghiệp:</strong> 0303004765 (Nơi cấp: Phòng ĐKKD – Sở Kế hoạch và Đầu tư TP.HCM; Cấp lần đầu: 09/07/2003, thay đổi lần 10: 18/02/2025)</p>
-					<p class="small mb-1"><i class="ti ti-user-check me-2"></i><strong>Người đại diện theo pháp luật:</strong> Phạm Khánh Châu – Chức danh: Giám đốc</p>
-					<p class="small mb-1"><i class="ti ti-map-pin me-2"></i><strong>Địa chỉ:</strong> L18-11-13, Tầng 18, Tòa nhà Vincom Center Đồng Khởi, 72 Lê Thánh Tôn, Phường Bến Nghé, Quận 1, Thành phố Hồ Chí Minh, Việt Nam <em>(Địa danh hành chính mới sau sáp nhập: Phường Sài Gòn, TP. Hồ Chí Minh)</em></p>
-					<p class="small mb-0"><i class="ti ti-phone me-2"></i><strong>Điện thoại:</strong> +028.3519.3043 | <i class="ti ti-mail ms-2 me-1"></i><strong>Email:</strong> pkd.bpv@bpvco.vn</p>
+			<div class="row g-5">
+				<!-- CỘT 1: THÔNG TIN PHÁP LÝ DOANH NGHIỆP CHUẨN BỘ CÔNG THƯƠNG -->
+				<div class="col-lg-5 col-md-12">
+					<img src="/images/logo-bpv.png" alt="BPV Logo" height="50" style="filter: brightness(0) invert(1);" class="mb-3">
+					<div style="font-size: 0.9rem; line-height: 1.65;">
+						<p class="mb-2"><strong class="text-white">CÔNG TY TNHH B.P.V</strong></p>
+						<p class="mb-1"><i class="ti ti-id me-2 text-green"></i><strong>Mã số doanh nghiệp:</strong> 0303004765 (Nơi cấp: Phòng ĐKKD – Sở Kế hoạch và Đầu tư TP.HCM; Cấp lần đầu: 09/07/2003, thay đổi lần 10: 18/02/2025)</p>
+						<p class="mb-1"><i class="ti ti-user-check me-2 text-green"></i><strong>Người đại diện theo pháp luật:</strong> Phạm Khánh Châu – Chức danh: Giám đốc</p>
+						<p class="mb-1"><i class="ti ti-map-pin me-2 text-green"></i><strong>Địa chỉ:</strong> L18-11-13, Tầng 18, Tòa nhà Vincom Center Đồng Khởi, 72 Lê Thánh Tôn, Phường Bến Nghé, Quận 1, Thành phố Hồ Chí Minh, Việt Nam <em>(Địa danh hành chính mới sau sáp nhập: Phường Sài Gòn, TP. Hồ Chí Minh)</em></p>
+						<p class="mb-1"><i class="ti ti-building-warehouse me-2 text-green"></i><strong>Văn phòng giao dịch / Kho hàng:</strong> 50A Nguyễn Bá Huân, Phường An Khánh, TP. Hồ Chí Minh</p>
+						<p class="mb-1"><i class="ti ti-phone me-2 text-green"></i><strong>Điện thoại:</strong> +028.3519.3043</p>
+						<p class="mb-0"><i class="ti ti-mail me-2 text-green"></i><strong>Email:</strong> pkd.bpv@bpvco.vn</p>
+					</div>
 				</div>
-				<div class="col-lg-3">
-					<h5 class="fw-bold mb-3 fs-6">HỆ THỐNG</h5>
-					<ul class="list-unstyled mb-0" style="font-size: 0.9rem;">
-						<li class="mb-2"><a href="../index.html" class="text-decoration-none">Trang chủ</a></li>
-						<li class="mb-2"><a href="../danh-muc-beauty.html" class="text-decoration-none">Danh mục Beauty Formulas</a></li>
-						<li class="mb-2"><a href="../danh-muc-bioxcin.html" class="text-decoration-none">Danh mục Bioxcin</a></li>
-						<li class="mb-2"><a href="../danh-muc-bodymind.html" class="text-decoration-none text-green">Danh mục Body&amp;Mind</a></li>
-						<li class="mb-2"><a href="../chinh-sach-dai-ly.html" class="text-decoration-none">Chính sách đại lý</a></li>
-						<li class="mb-0"><a href="../dich-vu-tmdt.html" class="text-decoration-none">Hỗ trợ đối tác TMĐT</a></li>
+
+				<!-- CỘT 2: HỆ THỐNG ĐIỀU HƯỚNG -->
+				<div class="col-lg-3 col-md-6">
+					<h5>HỆ THỐNG</h5>
+					<ul class="list-unstyled">
+						<li class="mb-2"><a href="/">Trang chủ</a></li>
+						<li class="mb-2"><a href="/#products">Hệ sinh thái sản phẩm</a></li>
+						<li class="mb-2"><a href="/#about-us">Hồ sơ công ty</a></li>
+						<li class="mb-2"><a href="/chinh-sach-dai-ly.html">Chính sách đại lý</a></li>
+						<li class="mb-2"><a href="/dich-vu-tmdt.html">Dịch vụ vận hành TMĐT</a></li>
 					</ul>
 				</div>
-				<div class="col-lg-4">
-					<h5 class="fw-bold mb-3 fs-6">CHÍNH SÁCH &amp; QUY ĐỊNH</h5>
-					<ul class="list-unstyled mb-0 policy-links">
-						<li><a href="#dieu-kien-giao-dich" onclick="openPolicyModal('terms'); return false;">Điều kiện giao dịch chung</a></li>
-						<li><a href="#chinh-sach-bao-mat" onclick="openPolicyModal('privacy'); return false;">Chính sách bảo mật thông tin</a></li>
-						<li><a href="#chinh-sach-thanh-toan" onclick="openPolicyModal('payment'); return false;">Chính sách thanh toán</a></li>
-						<li><a href="#chinh-sach-van-chuyen" onclick="openPolicyModal('shipping'); return false;">Chính sách vận chuyển &amp; giao nhận</a></li>
-						<li><a href="#chinh-sach-kiem-hang" onclick="openPolicyModal('inspection'); return false;">Chính sách kiểm hàng</a></li>
-						<li><a href="#chinh-sach-doi-tra" onclick="openPolicyModal('return'); return false;">Chính sách đổi trả và hoàn tiền</a></li>
-<li><a href="#giai-quyet-khieu-nai" onclick="openPolicyModal('complaint'); return false;">Phương thức tiếp nhận &amp; Giải quyết khiếu nại</a></li>
 
-
+				<!-- CỘT 3: 09 CHÍNH SÁCH PHÁP LÝ BẮT BUỘC & MẠNG XÃ HỘI -->
+				<div class="col-lg-4 col-md-6">
+					<h5>CHÍNH SÁCH &amp; QUY ĐỊNH</h5>
+					<ul class="list-unstyled mb-3 policy-links" style="font-size: 0.9rem;">
+						<li class="mb-1"><a href="/chinh-sach-bao-mat">Chính sách bảo mật thông tin</a></li>
+						<li class="mb-1"><a href="/quyen-va-nghia-vu-cua-cac-ben">Quyền và nghĩa vụ của các bên</a></li>
+						<li class="mb-1"><a href="/co-che-giai-quyet-khieu-nai">Cơ chế giải quyết khiếu nại</a></li>
+						<li class="mb-1"><a href="/chinh-sach-gia">Chính sách giá</a></li>
+						<li class="mb-1"><a href="/chinh-sach-thanh-toan">Chính sách thanh toán (COD)</a></li>
+						<li class="mb-1"><a href="/dieu-kien-cung-cap-dich-vu">Điều kiện cung cấp hàng hóa</a></li>
+						<li class="mb-1"><a href="/chinh-sach-hoan-tien-cham-dut-dich-vu">Giao hàng, đổi trả &amp; hoàn tiền</a></li>
+						<li class="mb-1"><a href="/ho-tro-truc-tuyen">Hỗ trợ trực tuyến</a></li>
+						<li class="mb-1"><a href="/dieu-khoan">Điều khoản sử dụng</a></li>
 					</ul>
+
+					<div class="social-icons d-flex mt-3" style="gap: 12px;">
+						<a href="https://www.facebook.com/profile.php?id=61592339313449" target="_blank" rel="noopener noreferrer" class="social-btn facebook" title="Facebook">
+							<i class="ti ti-brand-facebook"></i>
+							<span class="social-text">Facebook</span>
+						</a>
+						<a href="https://vt.tiktok.com/ZS9AMSM1gfwHw-vs0zx/" target="_blank" rel="noopener noreferrer" class="social-btn tiktok" title="TikTok">
+							<i class="ti ti-brand-tiktok"></i>
+							<span class="social-text">TikTok</span>
+						</a>
+						<a href="https://zalo.me/0919944443" target="_blank" rel="noopener noreferrer" class="social-btn zalo" title="Zalo hỗ trợ B.P.V">
+							<i class="ti ti-message-circle"></i>
+							<span class="social-text">Zalo</span>
+						</a>
+					</div>
 				</div>
 			</div>
-			<div class="row pt-4 align-items-center">
-				<div class="col-md-8 small footer-copy">© 2026 Công ty TNHH B.P.V. Bảo lưu mọi quyền. Giá sản phẩm niêm yết trên website đã bao gồm thuế GTGT (VAT), chưa bao gồm phí vận chuyển.</div>
-				<div class="col-md-4 text-md-end mt-3 mt-md-0">
+
+			<div class="row align-items-center mt-4 pt-4 border-top footer-copyright">
+				<div class="col-md-8 text-center text-md-start mb-3 mb-md-0">
+					<p class="small mb-0">© 2026 Công ty TNHH B.P.V. Bảo lưu mọi quyền. Giá sản phẩm niêm yết trên website đã bao gồm thuế GTGT (VAT), chưa bao gồm phí vận chuyển.</p>
+				</div>
+				<div class="col-md-4 text-center text-md-end">
 					<!-- Chỉ gắn logo Đã Thông Báo Bộ Công Thương sau khi hồ sơ trên online.gov.vn được duyệt -->
 				</div>
 			</div>

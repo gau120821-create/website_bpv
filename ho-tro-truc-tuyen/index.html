@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hình Thức Hỗ Trợ Trực Tuyến | CÔNG TY TNHH B.P.V</title>
+    <link rel="icon" type="image/png" href="/images/logo-bpv.png">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons@latest/iconfont/tabler-icons.min.css">
+    <style>
+        :root { --primary-green: #00ff88; --primary-dark: #008542; }
+        body { font-family: 'Open Sans', sans-serif; background: #000; color: #e0e0e0; margin: 0; line-height: 1.75; }
+        .top-bar { background: rgba(18,18,22,0.92); border-bottom: 1px solid rgba(255,255,255,0.12); padding: 14px 0; position: sticky; top: 0; z-index: 99; backdrop-filter: blur(12px); }
+        .top-bar img { height: 38px; filter: brightness(0) invert(1); }
+        .policy-card { background: rgba(20,20,25,0.85); border: 1px solid rgba(255,255,255,0.12); border-radius: 20px; padding: 36px; margin: 40px 0; }
+        h1 { font-size: 1.65rem; font-weight: 700; color: var(--primary-green); margin-bottom: 8px; }
+        h2 { font-size: 1.15rem; font-weight: 700; color: #fff; margin-top: 24px; margin-bottom: 10px; }
+        .issue-note { font-style: italic; font-size: 0.92rem; color: #aaa; margin-bottom: 24px; }
+        a { color: var(--primary-green); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .policy-table { color: #e0e0e0; border-color: rgba(255,255,255,0.2); }
+        .policy-table th { background: rgba(0,255,136,0.12); color: #fff; }
+        footer { background: #08080a; border-top: 1px solid rgba(255,255,255,0.12); padding: 40px 0 24px; font-size: 0.9rem; color: #aaa; }
+        footer h5 { color: #fff; font-size: 1rem; margin-bottom: 14px; }
+        footer a { color: #bbb; }
+        footer a:hover { color: var(--primary-green); }
+        body.light-mode { background: #ffffff; color: #222; }
+        body.light-mode .top-bar { background: rgba(255,255,255,0.96); border-color: rgba(0,0,0,0.1); }
+        body.light-mode .top-bar img { filter: none; }
+        body.light-mode .policy-card { background: #fff; border-color: rgba(0,0,0,0.1); box-shadow: 0 10px 30px rgba(0,0,0,0.06); }
+        body.light-mode h1, body.light-mode a { color: var(--primary-dark); }
+        body.light-mode h2 { color: #111; }
+        body.light-mode .issue-note { color: #555; }
+        body.light-mode .policy-table { color: #222; border-color: #dee2e6; }
+        body.light-mode .policy-table th { background: #eef7f2; color: #111; }
+        body.light-mode footer { background: #f8fafc; border-color: rgba(0,0,0,0.1); color: #444; }
+        body.light-mode footer h5 { color: #111; }
+        body.light-mode footer a { color: #444; }
+        body.light-mode footer a:hover { color: var(--primary-dark); }
+    
+/* === FIX SOCIAL ICONS & FOOTER (B.P.V) === */
+footer a:not(.social-btn) { text-decoration: none !important; }
+footer a:not(.social-btn):hover { text-decoration: underline !important; }
+footer .social-btn, footer .social-btn:hover, footer .social-btn * { text-decoration: none !important; }
+body.light-mode footer img { filter: none !important; opacity: 1 !important; display: inline-block !important; }
+
+footer .social-icons { display: flex !important; align-items: center !important; gap: 15px !important; flex-wrap: wrap; }
+footer .social-btn {
+display: flex !important; align-items: center !important;
+width: 45px !important; height: 45px !important; border-radius: 45px !important;
+background: rgba(255, 255, 255, 0.06) !important; color: #fff !important;
+border: 1px solid rgba(255, 255, 255, 0.15) !important; overflow: hidden !important;
+transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) !important;
+animation: floatSocial 3s ease-in-out infinite alternate !important;
+text-decoration: none !important;
+}
+footer .social-btn.facebook { animation-delay: 0s !important; }
+footer .social-btn.tiktok { animation-delay: 0.2s !important; }
+footer .social-btn.zalo { animation-delay: 0.4s !important; }
+@keyframes floatSocial {
+0% { transform: translateY(0); }
+100% { transform: translateY(-6px); }
+}
+footer .social-btn i { font-size: 1.3rem; min-width: 45px; text-align: center; transition: all 0.4s; }
+footer .social-btn .social-text {
+font-size: 0.95rem; font-weight: 600; white-space: nowrap;
+opacity: 0; width: 0; transform: translateX(15px);
+transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+footer .social-btn:hover { width: 135px !important; border-color: transparent !important; animation-play-state: paused !important; }
+footer .social-btn:hover i { min-width: auto; margin-left: 15px; margin-right: 8px; }
+footer .social-btn:hover .social-text { opacity: 1; width: auto; transform: translateX(0); }
+footer .social-btn.facebook:hover { background: #1877F2 !important; color: #fff !important; }
+footer .social-btn.tiktok:hover { background: #111111 !important; color: #fff !important; }
+footer .social-btn.zalo:hover { background: #0068FF !important; color: #fff !important; }
+
+body.light-mode footer .social-btn {
+background: #ffffff !important; color: #333 !important;
+border-color: rgba(0, 0, 0, 0.2) !important;
+}
+body.light-mode footer .social-btn:hover { color: #fff !important; border-color: transparent !important; }
+/* === END FIX SOCIAL ICONS & FOOTER (B.P.V) === */
+
+body.light-mode footer .text-white { color: #111111 !important; }
+</style>
+</head>
+<body>
+    <header class="top-bar">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="/"><img src="/images/logo-bpv.png" alt="B.P.V Logo"></a>
+            <div class="d-flex align-items-center gap-2">
+                <a href="/" class="btn btn-sm btn-outline-success rounded-pill px-3"><i class="ti ti-arrow-left me-1"></i>Về trang chủ</a>
+                <button id="themeToggle" type="button" class="btn btn-sm btn-outline-secondary rounded-circle" style="width:36px;height:36px;" title="Đổi giao diện Sáng / Tối"><i class="ti ti-sun"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <article class="policy-card">
+            <h1>Hình Thức Hỗ Trợ Trực Tuyến</h1>
+            <p class="issue-note">(Ban hành kèm theo Quyết định số 01/QĐ-BPV ngày 21 tháng 12 năm 2026 của Giám đốc CÔNG TY TNHH B.P.V)</p>
+            <h2>Điều 1. Các kênh hỗ trợ trực tuyến chính thức của B.P.V</h2>
+            <div class="table-responsive my-3">
+                <table class="table table-bordered align-middle policy-table">
+                    <thead>
+                        <tr>
+                            <th>Kênh hỗ trợ</th>
+                            <th>Thông tin liên hệ</th>
+                            <th>Thời gian tiếp nhận</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Hotline</td>
+                            <td><strong>+028.3519.3043</strong></td>
+                            <td>08:00 - 17:30 (Thứ Hai - Thứ Sáu)</td>
+                        </tr>
+                        <tr>
+                            <td>Zalo CSKH</td>
+                            <td><strong>0919.944.443</strong> (<a href="https://zalo.me/0919944443" target="_blank" rel="noopener noreferrer">zalo.me/0919944443</a>)</td>
+                            <td>08:00 - 17:30 (Thứ Hai - Thứ Sáu)</td>
+                        </tr>
+                        <tr>
+                            <td>Thư điện tử (Email)</td>
+                            <td><strong>pkd.bpv@bpvco.vn</strong></td>
+                            <td>24/7 (phản hồi trong 24 giờ làm việc)</td>
+                        </tr>
+                        <tr>
+                            <td>Trợ lý AI &amp; Form Liên hệ</td>
+                            <td>Trực tiếp trên website <strong>bpvco.vn</strong></td>
+                            <td>24/7</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Điều 2. Hiệu lực thi hành</h2>
+            <p>Quy định Quyền và nghĩa vụ của các bên được công khai tại <a href="/quyen-va-nghia-vu-cua-cac-ben">https://bpvco.vn/quyen-va-nghia-vu-cua-cac-ben</a>. Quy định này có hiệu lực kể từ ngày 21 tháng 12 năm 2026 và được công khai tại <strong>https://bpvco.vn/ho-tro-truc-tuyen</strong>.</p>
+        </article>
+    </main>
+
+    <footer>
+		<div class="container">
+			<div class="row g-5">
+				<!-- CỘT 1: THÔNG TIN PHÁP LÝ DOANH NGHIỆP CHUẨN BỘ CÔNG THƯƠNG -->
+				<div class="col-lg-5 col-md-12">
+					<img src="/images/logo-bpv.png" alt="BPV Logo" height="50" style="filter: brightness(0) invert(1);" class="mb-3">
+					<div style="font-size: 0.9rem; line-height: 1.65;">
+						<p class="mb-2"><strong class="text-white">CÔNG TY TNHH B.P.V</strong></p>
+						<p class="mb-1"><i class="ti ti-id me-2 text-green"></i><strong>Mã số doanh nghiệp:</strong> 0303004765 (Nơi cấp: Phòng ĐKKD – Sở Kế hoạch và Đầu tư TP.HCM; Cấp lần đầu: 09/07/2003, thay đổi lần 10: 18/02/2025)</p>
+						<p class="mb-1"><i class="ti ti-user-check me-2 text-green"></i><strong>Người đại diện theo pháp luật:</strong> Phạm Khánh Châu – Chức danh: Giám đốc</p>
+						<p class="mb-1"><i class="ti ti-map-pin me-2 text-green"></i><strong>Địa chỉ:</strong> L18-11-13, Tầng 18, Tòa nhà Vincom Center Đồng Khởi, 72 Lê Thánh Tôn, Phường Bến Nghé, Quận 1, Thành phố Hồ Chí Minh, Việt Nam <em>(Địa danh hành chính mới sau sáp nhập: Phường Sài Gòn, TP. Hồ Chí Minh)</em></p>
+						<p class="mb-1"><i class="ti ti-building-warehouse me-2 text-green"></i><strong>Văn phòng giao dịch / Kho hàng:</strong> 50A Nguyễn Bá Huân, Phường An Khánh, TP. Hồ Chí Minh</p>
+						<p class="mb-1"><i class="ti ti-phone me-2 text-green"></i><strong>Điện thoại:</strong> +028.3519.3043</p>
+						<p class="mb-0"><i class="ti ti-mail me-2 text-green"></i><strong>Email:</strong> pkd.bpv@bpvco.vn</p>
+					</div>
+				</div>
+
+				<!-- CỘT 2: HỆ THỐNG ĐIỀU HƯỚNG -->
+				<div class="col-lg-3 col-md-6">
+					<h5>HỆ THỐNG</h5>
+					<ul class="list-unstyled">
+						<li class="mb-2"><a href="/">Trang chủ</a></li>
+						<li class="mb-2"><a href="/#products">Hệ sinh thái sản phẩm</a></li>
+						<li class="mb-2"><a href="/#about-us">Hồ sơ công ty</a></li>
+						<li class="mb-2"><a href="/chinh-sach-dai-ly.html">Chính sách đại lý</a></li>
+						<li class="mb-2"><a href="/dich-vu-tmdt.html">Dịch vụ vận hành TMĐT</a></li>
+					</ul>
+				</div>
+
+				<!-- CỘT 3: 09 CHÍNH SÁCH PHÁP LÝ BẮT BUỘC & MẠNG XÃ HỘI -->
+				<div class="col-lg-4 col-md-6">
+					<h5>CHÍNH SÁCH &amp; QUY ĐỊNH</h5>
+					<ul class="list-unstyled mb-3 policy-links" style="font-size: 0.9rem;">
+						<li class="mb-1"><a href="/chinh-sach-bao-mat">Chính sách bảo mật thông tin</a></li>
+						<li class="mb-1"><a href="/quyen-va-nghia-vu-cua-cac-ben">Quyền và nghĩa vụ của các bên</a></li>
+						<li class="mb-1"><a href="/co-che-giai-quyet-khieu-nai">Cơ chế giải quyết khiếu nại</a></li>
+						<li class="mb-1"><a href="/chinh-sach-gia">Chính sách giá</a></li>
+						<li class="mb-1"><a href="/chinh-sach-thanh-toan">Chính sách thanh toán (COD)</a></li>
+						<li class="mb-1"><a href="/dieu-kien-cung-cap-dich-vu">Điều kiện cung cấp hàng hóa</a></li>
+						<li class="mb-1"><a href="/chinh-sach-hoan-tien-cham-dut-dich-vu">Giao hàng, đổi trả &amp; hoàn tiền</a></li>
+						<li class="mb-1"><a href="/ho-tro-truc-tuyen">Hỗ trợ trực tuyến</a></li>
+						<li class="mb-1"><a href="/dieu-khoan">Điều khoản sử dụng</a></li>
+					</ul>
+
+					<div class="social-icons d-flex mt-3" style="gap: 12px;">
+						<a href="https://www.facebook.com/profile.php?id=61592339313449" target="_blank" rel="noopener noreferrer" class="social-btn facebook" title="Facebook">
+							<i class="ti ti-brand-facebook"></i>
+							<span class="social-text">Facebook</span>
+						</a>
+						<a href="https://vt.tiktok.com/ZS9AMSM1gfwHw-vs0zx/" target="_blank" rel="noopener noreferrer" class="social-btn tiktok" title="TikTok">
+							<i class="ti ti-brand-tiktok"></i>
+							<span class="social-text">TikTok</span>
+						</a>
+						<a href="https://zalo.me/0919944443" target="_blank" rel="noopener noreferrer" class="social-btn zalo" title="Zalo hỗ trợ B.P.V">
+							<i class="ti ti-message-circle"></i>
+							<span class="social-text">Zalo</span>
+						</a>
+					</div>
+				</div>
+			</div>
+
+			<div class="row align-items-center mt-4 pt-4 border-top footer-copyright">
+				<div class="col-md-8 text-center text-md-start mb-3 mb-md-0">
+					<p class="small mb-0">© 2026 Công ty TNHH B.P.V. Bảo lưu mọi quyền. Giá sản phẩm niêm yết trên website đã bao gồm thuế GTGT (VAT), chưa bao gồm phí vận chuyển.</p>
+				</div>
+				<div class="col-md-4 text-center text-md-end">
+					<!-- Chỉ gắn logo Đã Thông Báo Bộ Công Thương sau khi hồ sơ trên online.gov.vn được duyệt -->
+				</div>
+			</div>
+		</div>
+	</footer>
+    <script>
+        const btn = document.getElementById('themeToggle');
+        const icon = btn.querySelector('i');
+        if (localStorage.getItem('theme') === 'light') { document.body.classList.add('light-mode'); icon.classList.replace('ti-sun', 'ti-moon'); }
+        btn.addEventListener('click', () => {
+            document.body.classList.toggle('light-mode');
+            const isLight = document.body.classList.contains('light-mode');
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+            icon.classList.toggle('ti-sun', !isLight);
+            icon.classList.toggle('ti-moon', isLight);
+        });
+    </script>
+</body>
+</html>
