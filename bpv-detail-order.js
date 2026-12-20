@@ -1,10 +1,48 @@
 // =========================================================================
-// MODULE ĐẶT HÀNG COD & TRỢ LÝ AI DÙNG CHUNG CHO 28 TRANG CHI TIẾT SẢN PHẨM
+// MODULE ĐẶT HÀNG COD ĐỒNG BỘ & TRỢ LÝ AI DÙNG CHUNG CHO 28 TRANG SẢN PHẨM
 // Tuân thủ Nghị định 52/2013/NĐ-CP & Nghị định 85/2021/NĐ-CP - CÔNG TY TNHH B.P.V
 // =========================================================================
 (function () {
-	const API_CHAT_URL = "https://bot-webste.onrender.com/api/chat";
+	const API_BASE = "https://bot-webste.onrender.com";
+	const API_CHAT_URL = `${API_BASE}/api/chat`;
+	const API_ORDER_URL = `${API_BASE}/api/order`;
+	const API_CANCEL_URL = `${API_BASE}/api/order/cancel`;
 	const CHAT_KEY = "bpv_chat_history";
+
+	function getCurrentSlug() {
+		const path = (window.location.pathname || "").split("?")[0].split("#")[0];
+		return path.substring(path.lastIndexOf("/") + 1).trim();
+	}
+
+	// Xuất sẵn tiện ích dùng chung nếu trang chủ hoặc script khác cần gọi
+	window.BPVOrderSync = {
+		API_BASE,
+		getCurrentSlug,
+		async submitOrder(payload) {
+			const res = await fetch(API_ORDER_URL, {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify(payload)
+			});
+			const data = await res.json().catch(() => ({}));
+			if (!res.ok || data.status !== "success") {
+				throw new Error(data.detail || data.error || "Không thể tạo đơn hàng, vui lòng thử lại.");
+			}
+			return data;
+		},
+		async cancelOrder(orderId) {
+			const res = await fetch(API_CANCEL_URL, {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({ order_id: String(orderId || "").trim().toUpperCase(), source: "Website" })
+			});
+			const data = await res.json().catch(() => ({}));
+			if (!res.ok || data.status !== "success") {
+				throw new Error(data.detail || data.error || "Không thể hủy đơn hàng.");
+			}
+			return data;
+		}
+	};
 
 	// 1. Nạp tự động SweetAlert2 nếu trang chi tiết chưa khai báo trong <head>
 	if (typeof window.Swal === "undefined") {
@@ -225,7 +263,7 @@
 							</div>
 
 							<button type="submit" class="btn btn-detail-confirm w-100 py-3" id="submitOrderBtn">
-								<i class="ti ti-robot me-2"></i> XÁC NHẬN ĐẶT HÀNG QUA TRỢ LÝ B.P.V
+								<i class="ti ti-shopping-cart-check me-2"></i> XÁC NHẬN ĐẶT HÀNG (COD)
 							</button>
 						</form>
 					</div>
@@ -425,6 +463,7 @@
 			if (e.key === "Enter") sendChatMessage();
 		});
 
+		// 5. GỬI ĐƠN TRỰC TIẾP VỀ /api/order (ĐỒNG BỘ SHEETS + KHO + TELEGRAM + EMAIL)
 		document.getElementById("formDatHangNhanh").addEventListener("submit", async function (e) {
 			e.preventDefault();
 			const hoTen = document.getElementById("order_hoTen").value.trim();
@@ -434,7 +473,8 @@
 			const ghiChu = document.getElementById("order_ghiChu").value.trim();
 			const dongY = document.getElementById("order_dongY").checked;
 			const sanPham = document.getElementById("order_sanPham").value;
-			const soLuong = document.getElementById("order_soLuong").value;
+			const soLuong = parseInt(document.getElementById("order_soLuong").value || "1", 10);
+			const currentSlug = getCurrentSlug();
 
 			if (!/^0\d{9}$/.test(soDienThoai)) {
 				showAlert("Số điện thoại chưa hợp lệ", "Vui lòng nhập số điện thoại gồm đúng 10 chữ số và bắt đầu bằng số 0.", "warning");
@@ -451,49 +491,46 @@
 
 			const submitBtn = document.getElementById("submitOrderBtn");
 			const oldText = submitBtn.innerHTML;
-			submitBtn.innerHTML = '<i class="ti ti-loader ti-spin me-2"></i> ĐANG GỬI ĐƠN HÀNG...';
+			submitBtn.innerHTML = '<i class="ti ti-loader ti-spin me-2"></i> ĐANG XỬ LÝ ĐƠN HÀNG...';
 			submitBtn.disabled = true;
 
-			let promptAI = `Chào Trợ lý BPV, mình muốn chốt đơn hàng COD sau:\n`;
-			promptAI += `- Sản phẩm: ${sanPham}\n- Số lượng: ${soLuong}\n- Người nhận: ${hoTen}\n- SĐT: ${soDienThoai}\n- Địa chỉ: ${diaChi}\n`;
-			if (email) promptAI += `- Email: ${email}\n`;
-			if (ghiChu) promptAI += `- Ghi chú: ${ghiChu}\n`;
-			promptAI += `\nBạn kiểm tra tồn kho và lên mã đơn đặt hàng giúp mình nhé. Cảm ơn!`;
-
-			this.reset();
-			orderModal.classList.remove("active");
-
-			renderChatHistoryOrWelcome();
-			aiChatOverlay.classList.add("active");
-			addChatMessage("user", `Đặt mua: ${sanPham} (SL: ${soLuong}) - Người nhận: ${hoTen} (${soDienThoai})`);
-
-			const typingDiv = document.createElement("div");
-			typingDiv.className = "ai-msg bot";
-			typingDiv.innerHTML = '<i class="ti ti-dots ti-spin"></i> Đang kiểm tra tồn kho và ghi nhận đơn hàng...';
-			aiChatMessages.appendChild(typingDiv);
-			aiChatMessages.scrollTop = aiChatMessages.scrollHeight;
-
-			aiChatInputText.disabled = true;
-			aiChatSendBtn.disabled = true;
-
 			try {
-				const resp = await fetch(API_CHAT_URL, {
-					method: "POST",
-					headers: { "Content-Type": "application/json" },
-					body: JSON.stringify({ user_id: currentUserId, message: promptAI })
+				const data = await window.BPVOrderSync.submitOrder({
+					customer_name: hoTen,
+					phone: soDienThoai,
+					email: email || "Không có",
+					address: diaChi,
+					note: ghiChu,
+					source: `Trang SP (${currentSlug || "bpvco.vn"})`,
+					slug: currentSlug,
+					product_name: sanPham,
+					quantity: soLuong
 				});
-				const data = await resp.json();
-				typingDiv.remove();
-				addChatMessage("bot", data.reply || "Hệ thống đã ghi nhận yêu cầu đặt hàng của bạn.");
+
+				const orderedItem = (data.items && data.items[0]) ? data.items[0] : { product_name: sanPham, quantity: soLuong };
+				const confirmMsg =
+					`ĐẶT HÀNG THÀNH CÔNG!\n` +
+					`Mã đơn: ${data.order_id}\n` +
+					`Sản phẩm: ${orderedItem.product_name} (SL: ${orderedItem.quantity})\n` +
+					`Tổng tiền: ${data.total_price}\n` +
+					`Người nhận: ${hoTen} - ${soDienThoai}\n` +
+					`Địa chỉ: ${diaChi}\n` +
+					`Vận chuyển: ${data.shipping_fee_note}\n` +
+					`${data.delivery_note}\n\n` +
+					`Nhân viên B.P.V sẽ sớm gọi xác nhận đơn trước khi gửi hàng. Nếu cần hủy đơn, anh/chị chỉ cần nhắn "hủy ${data.order_id}" ngay tại khung chat này hoặc gọi hotline 028.3519.3043 ạ.`;
+
+				this.reset();
+				orderModal.classList.remove("active");
+
+				renderChatHistoryOrWelcome();
+				aiChatOverlay.classList.add("active");
+				addChatMessage("user", `Đặt mua: ${orderedItem.product_name} (SL: ${orderedItem.quantity}) - Người nhận: ${hoTen} (${soDienThoai})`);
+				addChatMessage("bot", confirmMsg);
 			} catch (err) {
-				typingDiv.remove();
-				addChatMessage("bot", "Kết nối tạm thời gián đoạn, bạn vui lòng gọi Hotline +028.3519.3043 để nhân viên B.P.V hỗ trợ lên đơn ngay nhé.", false);
+				showAlert("Không thể đặt hàng", err.message || "Kết nối tạm thời gián đoạn, bạn vui lòng thử lại hoặc gọi Hotline +028.3519.3043.", "error");
 			} finally {
 				submitBtn.innerHTML = oldText;
 				submitBtn.disabled = false;
-				aiChatInputText.disabled = false;
-				aiChatSendBtn.disabled = false;
-				aiChatInputText.focus();
 			}
 		});
 	});
