@@ -1,7 +1,4 @@
-// =========================================================================
-// MODULE ĐẶT HÀNG COD ĐỒNG BỘ & TRỢ LÝ AI DÙNG CHUNG CHO 28 TRANG SẢN PHẨM
-// Tuân thủ Nghị định 52/2013/NĐ-CP & Nghị định 85/2021/NĐ-CP - CÔNG TY TNHH B.P.V
-// =========================================================================
+// Tuân thủ Luật TMĐT 2025 & Nghị định 248/2026/NĐ-CP - CÔNG TY TNHH B.P.V
 (function () {
 	const API_BASE = "https://bot-webste.onrender.com";
 	const API_CHAT_URL = `${API_BASE}/api/chat`;
